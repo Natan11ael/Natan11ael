@@ -1,0 +1,45 @@
+/* Design tokens — single source of truth for color and type.
+   Concept: "blueprint" — a technical drawing feel (hairlines, mono
+   annotations, one signal-blue accent) that fits a developer's portfolio. */
+
+:root {
+    /* Color — light theme */
+    --color-bg: #ffffff;
+    --color-bg-elevated: #f5f6f8;
+    --color-text: #0b0d10;
+    --color-text-muted: #5b6270;
+    --color-accent: #2f55ff;
+    --color-border: #e4e6eb;
+
+    /* Type */
+    --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "IBM Plex Mono", Menlo, Consolas, monospace;
+
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.5rem;
+    --text-2xl: clamp(2rem, 4vw, 2.75rem);
+    --text-hero: clamp(2.75rem, 7vw, 5rem);
+
+    --space-1: 0.5rem;
+    --space-2: 1rem;
+    --space-3: 1.5rem;
+    --space-4: 2.5rem;
+    --space-5: 4rem;
+
+    --max-width: 72rem;
+}
+
+/* Same tokens, dark values — components never branch on theme directly */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-bg: #0b0d10;
+        --color-bg-elevated: #1b1e24;
+        --color-text: #f4f5f7;
+        --color-text-muted: #9aa1ac;
+        --color-accent: #6c8cff;
+        --color-border: #23262c;
+    }
+}

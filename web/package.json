@@ -1,0 +1,27 @@
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Natan11ael/Natan11ael.git",
+    "directory": "web"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Natan11ael/Natan11ael/issues"
+  },
+  "homepage": "https://natan11ael.github.io/Natan11ael/",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.6"
+  }
+}

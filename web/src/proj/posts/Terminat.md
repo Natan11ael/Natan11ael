@@ -1,0 +1,20 @@
+---
+layout: layouts/base.njk
+title: Terminat
+date: 2026-08-01
+type: GAME
+image: https://private-user-images.githubusercontent.com/169311410/491407760-d625ed0b-eb1b-4563-b457-a906dc2db3db.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3ODY4NDM3MjMsIm5iZiI6MTc4Njg0MzQyMywicGF0aCI6Ii8xNjkzMTE0MTAvNDkxNDA3NzYwLWQ2MjVlZDBiLWViMWItNDU2My1iNDU3LWE5MDZkYzJkYjNkYi5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYwODE2JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MDgxNlQwMTIzNDNaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT1kZjY2Zjg3MTBlNzY3NmQ4Y2VmZjcxYTRkYzlhMWEzZjc1Yzc3ZDk2NjE5ZWM2YWRhMTA1MzU1OTdlZTc4MWNhJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZyZXNwb25zZS1jb250ZW50LXR5cGU9aW1hZ2UlMkZwbmcifQ.m0ayI84pzGgPpQt5A81zflrwExkTSj9WNGo2siq-Els
+permalink: /blog/{{ page.fileSlug }}/
+extraCSS: 
+ - /assets/css/blog.css
+---
+
+<section
+  id="home"
+  class="section">
+  
+# Terminat
+
+Placeholder content to confirm markdown rendering and routing.
+
+</section>

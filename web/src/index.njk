@@ -1,0 +1,249 @@
+---
+layout: layouts/base.njk
+title: Home
+permalink: /
+extraCSS: 
+ - /assets/css/home.css
+---
+<section id="home" class="section">
+  <div class="section-inner home-grid">
+    <div class="home-text">
+      <h1>{{ site.name }} de Sousa</h1>
+      <p>{{ site.role }}</p>
+    </div>
+    
+    <div class="home-image-wrapper">
+      <img
+        src="assets/imgs/me.png"
+        alt="Foto de {{ site.name }}"
+        class="home-image"
+      />
+    </div>
+  </div>
+</section>
+
+<section
+  id="about"
+  class="section">
+  <div class="section-inner">
+    <h2>About</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          Hello! I am <strong>Natanael</strong>, a software developer passionate
+          about solving problems through code. My current focus is on the
+          Full-Stack ecosystem, transforming concepts into functional user
+          interfaces and efficient back-end systems.
+        </p>
+        <p>
+          I began my journey with C/C++ and now transition seamlessly between
+          Python, JavaScript, and SQL, always adhering to the best practices of
+          clean code and optimal performance.
+        </p>
+        <p>
+          Additionally, I integrate <strong>Artificial Intelligence</strong>
+          tools into my workflow to accelerate development, utilizing advanced
+          prompt engineering and automation to optimize code generation and
+          system architecture.
+        </p>
+      </div>
+      <div class="about-stack">
+        <i class="devicon-html5-plain"></i>
+        <i class="devicon-css3-plain"></i>
+        <i class="devicon-javascript-plain"></i>
+        <i class="devicon-typescript-plain"></i>
+        <i class="devicon-nodejs-plain"></i>
+        <i class="devicon-react-original"></i>
+        <i class="devicon-python-plain"></i>
+        <i class="devicon-cplusplus-plain"></i>
+        <i class="devicon-java-plain"></i>
+        <i class="devicon-mysql-plain"></i>
+        <i class="devicon-git-plain"></i>
+        <i class="devicon-github-original"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section
+  id="projects"
+  class="section">
+  <div class="section-inner">
+    <h2>Featured projects</h2>
+    <div class="carousel-wrapper">
+      <div class="carousel-track">
+        {% set posts = collections.projs | featuredPosts(3) %}
+        {% for post in posts %}
+          <a href="{{ post.url }}">
+            <article class="card carousel-item">
+              {% if post.data.image %}
+                <img
+                  class="card-image"
+                  src="{{ post.data.image }}"
+                  alt="{{ post.data.title }} cover"
+                />
+              {% else %}
+                <div
+                  class="card-image card-image--placeholder"
+                  aria-hidden="true">
+                  Post
+                </div>
+              {% endif %}
+              <div class="card-body">
+                <span class="card-type">{{ post.date | readableDate }}</span>
+                <h3>{{ post.data.title }}</h3>
+                <p class="card-excerpt">
+                  {{ post.templateContent | excerpt(140) }}
+                </p>
+              </div>
+            </article>
+          </a>
+        {% endfor %}
+      </div>
+      <div
+        class="carousel-indicators"
+        aria-hidden="true">
+        {% for post in posts %}
+          <button
+            class="carousel-dot {% if loop.first %}is-active{% endif %}"
+            aria-label="Go to post {{ loop.index }}">
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+    <a
+      class="btn"
+      href="/projects/">Ver todos →</a>
+  </div>
+</section>
+
+<section
+  id="blog"
+  class="section">
+  <div class="section-inner">
+    <h2>Featured posts</h2>
+    <div class="carousel-wrapper">
+      <div class="carousel-track">
+        {% set posts = collections.posts | featuredPosts(3) %}
+        {% for post in posts %}
+          <a href="{{ post.url }}">
+            <article class="card carousel-item">
+              {% if post.data.image %}
+                <img
+                  class="card-image"
+                  src="{{ post.data.image }}"
+                  alt="{{ post.data.title }} cover"
+                />
+              {% else %}
+                <div
+                  class="card-image card-image--placeholder"
+                  aria-hidden="true">
+                  Post
+                </div>
+              {% endif %}
+              <div class="card-body">
+                <span class="card-type">{{ post.date | readableDate }}</span>
+                <h3>{{ post.data.title }}</h3>
+                <p class="card-excerpt">
+                  {{ post.templateContent | excerpt(140) }}
+                </p>
+              </div>
+            </article>
+          </a>
+        {% endfor %}
+      </div>
+      <div
+        class="carousel-indicators"
+        aria-hidden="true">
+        {% for post in posts %}
+          <button
+            class="carousel-dot {% if loop.first %}is-active{% endif %}"
+            aria-label="Go to post {{ loop.index }}">
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+    <a
+      class="btn"
+      href="/blog/">Ver todos →</a>
+  </div>
+</section>
+
+<section
+  id="timeline"
+  class="section">
+  <div class="section-inner">
+    <h2>Timeline</h2>
+    <ul class="timeline-list">
+      {% for timeline in site.timelines %}
+        <li class="timeline-item">
+          <time class="timeline-date">{{ timeline.data }}</time>
+          <div class="timeline-content">
+            <h3>{{ timeline.title }}</h3>
+            <span class="timeline-subtitle">{{ timeline["sub-title"] }}</span>
+            <p>{{ timeline.desc }}</p>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section
+  id="contact"
+  class="section">
+  <div class="section-inner">
+    <h2>Contact</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <ul>
+          <li>
+            <a href="mailto:{{ site.email }}"><i
+                class="fa-solid fa-envelope"></i> {{ site.email }}</a>
+          </li>
+          <li>
+            <a href="tel:{{ site.number }}"><i class="fa-solid fa-phone"></i> {{
+                site.number
+              }}</a>
+          </li>
+          <li>
+            <a href="/resume/"><i class="fa-solid fa-file-lines"></i> Resume</a>
+          </li>
+        </ul>
+      </div>
+      <form
+        class="contact-form"
+        action="https://formspree.io/f/xjgvbjrb"
+        method="POST">
+        <input
+          type="text"
+          name="username"
+          placeholder="Username"
+          required
+        />
+        <input
+          type="email"
+          name="email"
+          placeholder="Email"
+          required
+        />
+        <input
+          type="text"
+          name="subject"
+          placeholder="Subject"
+          required
+        />
+        <textarea
+          name="message"
+          rows="5"
+          placeholder="How i can help you?"
+          required></textarea>
+        <button
+          type="submit"
+          class="btn">
+          Send Message <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

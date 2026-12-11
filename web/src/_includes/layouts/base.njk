@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <meta
+      name="description"
+      content="[...]"
+    />
+
+    <meta
+      property="og:title"
+      content="[...]"
+    />
+    <meta
+      property="og:description"
+      content="[...]"
+    />
+    <meta
+      property="og:image"
+      content="https://natan11ael.github.io/Natan11ael/assets/og-image.png"
+    />
+    <meta
+      property="og:url"
+      content="https://natan11ael.github.io/Natan11ael/"
+    />
+    <meta
+      property="og:type"
+      content="website"
+    />
+
+    <link
+      rel="canonical"
+      href="https://natan11ael.github.io/Natan11ael/"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPgoJPHBhdGggZD0iTTAgMGgyNHYyNEgweiIgZmlsbD0ibm9uZSIgLz4KCTxwYXRoIGZpbGw9IiNkZWRlZGUiIGQ9Ik0xOSAzYy0xLjY1IDAtMyAxLjM1LTMgM2MwIC41LjE0Ljk3LjM1IDEuMzhsLTEuMTIgMS4zYy0uNjQtLjQzLTEuNDEtLjY5LTIuMjQtLjY5cy0xLjUzLjI0LTIuMTUuNjRsLTIuMi0xLjY1Yy4yMi0uNDUuMzUtLjk2LjM1LTEuNDljMC0xLjkzLTEuNTctMy41LTMuNS0zLjVzLTMuNSAxLjU3LTMuNSAzLjVzMS41NyAzLjUgMy41IDMuNWMuNjYgMCAxLjI4LS4yIDEuODEtLjUybDIuMTggMS42NGMtLjMuNTYtLjQ5IDEuMi0uNDkgMS44OGMwIDEgLjM4IDEuOS45OSAyLjZsLTEuNjkgMS42OWwuMDMuMDNjLS40LS4yLS44NC0uMzItMS4zMi0uMzJjLTEuNjUgMC0zIDEuMzUtMyAzczEuMzUgMyAzIDNzMy0xLjM1IDMtM2MwLS40OC0uMTItLjkyLS4zMi0xLjMybC4wMy4wM2wxLjk1LTEuOTVjLjQyLjE1Ljg3LjI1IDEuMzQuMjVjMi4yMSAwIDQtMS43OSA0LTRjMC0uNjQtLjE3LTEuMjQtLjQ0LTEuNzhsMS4yNS0xLjQ2Yy4zNi4xNi43Ni4yNSAxLjE5LjI1YzEuNjUgMCAzLTEuMzUgMy0zcy0xLjM1LTMtMy0zWm0tNiAxMWMtMS4xIDAtMi0uOS0yLTJzLjktMiAyLTJzMiAuOSAyIDJzLS45IDItMiAyIiAvPgo8L3N2Zz4K"
+    />
+
+    <title>{{ site.name }}: {{ title }}</title>
+
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
+    />
+
+    <link
+      rel="stylesheet"
+      href="/assets/css/tokens.css"
+    />
+    <link
+      rel="stylesheet"
+      href="/assets/css/base.css"
+    />
+    <link
+      rel="stylesheet"
+      href="/assets/css/components.css"
+    />
+    {% for href in extraCSS %}
+      <link
+        rel="stylesheet"
+        href="{{ href }}"
+      />
+    {% endfor %}
+  </head>
+  <body>
+    {% include "partials/header.njk" %}
+
+    <main>
+      {{ content | safe }}
+    </main>
+
+    {% include "partials/footer.njk" %}
+
+    <script>
+    document.querySelectorAll('.carousel-wrapper').forEach(wrapper => {
+        const track = wrapper.querySelector('.carousel-track');
+        const dots = wrapper.querySelectorAll('.carousel-dot');
+        
+        const originalItems = Array.from(track.children);
+        const gap = parseFloat(getComputedStyle(track).gap || 0);
+        
+        // 1. Marca os originais e cria os clones (Visualmente infinito)
+        originalItems.forEach((item, i) => item.dataset.index = i);
+        // Adiciona cópias no final
+        originalItems.forEach(item => track.appendChild(item.cloneNode(true)));
+        // Adiciona cópias no início
+        originalItems.slice().reverse().forEach(item => track.prepend(item.cloneNode(true)));
+
+        const allItems = Array.from(track.children);
+        const itemWidth = originalItems[0].clientWidth + gap;
+        const groupWidth = itemWidth * originalItems.length;
+
+        // 2. Inicia exatamente no grupo do meio (Originais)
+        requestAnimationFrame(() => {
+            const firstOriginal = allItems[originalItems.length];
+            track.scrollLeft = firstOriginal.offsetLeft - track.offsetLeft - (track.clientWidth - firstOriginal.clientWidth) / 2;
+        });
+
+        // 3. Atualiza Dots e faz o "Teleporte" Cíclico
+        const handleScroll = () => {
+            const centerPos = track.scrollLeft + (track.clientWidth / 2);
+            let activeIndex = 0;
+            let minDiff = Infinity;
+
+            allItems.forEach(item => {
+                const itemCenter = item.offsetLeft + (item.clientWidth / 2);
+                const diff = Math.abs(centerPos - itemCenter);
+                if (diff < minDiff) {
+                    minDiff = diff;
+                    activeIndex = parseInt(item.dataset.index);
+                }
+            });
+
+            dots.forEach((dot, i) => dot.classList.toggle('is-active', i === activeIndex));
+
+            // Funcionalidade do ciclo: Se chegar muito perto da ponta, teleporta silenciosamente
+            if (track.scrollLeft <= itemWidth) {
+                track.style.scrollSnapType = 'none'; // Pausa o snap para não bugar
+                track.scrollLeft += groupWidth;
+                track.style.scrollSnapType = 'x mandatory';
+            } else if (track.scrollLeft >= track.scrollWidth - track.clientWidth - itemWidth) {
+                track.style.scrollSnapType = 'none';
+                track.scrollLeft -= groupWidth;
+                track.style.scrollSnapType = 'x mandatory';
+            }
+        };
+
+        track.addEventListener('scroll', handleScroll, { passive: true });
+
+        // 4. Seus eventos de Mouse e Drag (Mantidos e compatibilizados)
+        let isDown = false, startX, scrollLeft;
+        track.addEventListener('mousedown', (e) => {
+            isDown = true;
+            track.style.scrollSnapType = 'none';
+            startX = e.pageX - track.offsetLeft;
+            scrollLeft = track.scrollLeft;
+        });
+        track.addEventListener('mouseleave', () => { isDown = false; track.style.scrollSnapType = 'x mandatory'; });
+        track.addEventListener('mouseup', () => { isDown = false; track.style.scrollSnapType = 'x mandatory'; });
+        track.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            track.scrollLeft = scrollLeft - ((e.pageX - track.offsetLeft - startX) * 1.5);
+        });
+
+        // 5. Scroll de Mouse Wheel
+        track.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            track.scrollBy({ left: e.deltaY > 0 ? itemWidth : -itemWidth, behavior: 'smooth' });
+        }, { passive: false });
+
+        // 6. Cliques nos Dots
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                // Procura o item correspondente DENTRO do grupo do meio (os originais)
+                const target = allItems.find((item, i) => i >= originalItems.length && i < originalItems.length * 2 && parseInt(item.dataset.index) === index);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                }
+            });
+        });
+    });
+    </script>
+  </body>
+</html>

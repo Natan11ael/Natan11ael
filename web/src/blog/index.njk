@@ -1,0 +1,91 @@
+---
+layout: layouts/base.njk
+title: Blog
+permalink: /blog/
+extraCSS: 
+ - /assets/css/blog.css
+---
+<section
+  id="featured-blogs"
+  class="section">
+  <div class="section-inner">
+    <h2>Featured blogs</h2>
+    <div class="carousel-wrapper">
+      <div class="carousel-track">
+        {% set posts = collections.posts | featuredPosts(3) %}
+        {% for post in posts %}
+          <a href="{{ post.url }}">
+            <article class="card carousel-item">
+              {% if post.data.image %}
+                <img
+                  class="card-image"
+                  src="{{ post.data.image }}"
+                  alt="{{ post.data.title }} cover"
+                />
+              {% else %}
+                <div
+                  class="card-image card-image--placeholder"
+                  aria-hidden="true">
+                  Post
+                </div>
+              {% endif %}
+              <div class="card-body">
+                <span class="card-type">{{ post.date | readableDate }}</span>
+                <h3>{{ post.data.title }}</h3>
+                <p class="card-excerpt">
+                  {{ post.templateContent | excerpt(140) }}
+                </p>
+              </div>
+            </article>
+          </a>
+        {% endfor %}
+      </div>
+      <div
+        class="carousel-indicators"
+        aria-hidden="true">
+        {% for post in posts %}
+          <button
+            class="carousel-dot {% if loop.first %}is-active{% endif %}"
+            aria-label="Go to post {{ loop.index }}">
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section
+  id="all-blogs"
+  class="section">
+  <div class="section-inner">
+    <h2>All Blogs</h2>
+    <div class="card-grid">
+      {% for post in collections.posts %}
+        <a href="{{ post.url }}">
+          <article class="card carousel-item">
+            {% if post.data.image %}
+              <img
+                class="card-image"
+                src="{{ post.data.image }}"
+                alt="{{ post.data.title }} cover"
+              />
+            {% else %}
+              <div
+                class="card-image card-image--placeholder"
+                aria-hidden="true">
+                Post
+              </div>
+            {% endif %}
+            <div class="card-body">
+              <span class="card-type">{{ post.date | readableDate }}</span>
+              <h3>{{ post.data.title }}</h3>
+              <p class="card-excerpt">
+                {{ post.templateContent | excerpt(140) }}
+              </p>
+            </div>
+          </article>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
