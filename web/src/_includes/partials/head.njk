@@ -29,7 +29,8 @@
 <meta property="og:title" content="{{ pageTitle }}" />
 <meta property="og:description" content="{{ pageDescription }}" />
 <meta property="og:url" content="{{ pageUrl }}" />
-<meta property="og:image" content="{{ site.url }}{{ site.image }}" />
+{# "bust" muda o endereço quando a imagem muda: WhatsApp e redes guardam a antiga pelo endereço #}
+<meta property="og:image" content="{{ site.url }}{{ site.image | bust }}" />
 <meta name="twitter:card" content="summary" />
 
 {# Troca "no-js" por "js" antes da pintura: o CSS só esconde o menu mobile se houver JS #}
