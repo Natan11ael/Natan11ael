@@ -29,8 +29,8 @@
 
   "nav": [
     { "label": "Services", "url": "/#services", "section": "services" },
+    { "label": "Achievements", "url": "/#achievements", "section": "achievements" },
     { "label": "Projects", "url": "/#projects", "section": "projects" },
-    { "label": "Timeline", "url": "/#timeline", "section": "timeline" },
     { "label": "About", "url": "/#about", "section": "about" },
     { "label": "Blog", "url": "/#blog", "section": "blog" },
     { "label": "Resume", "url": "/resume/" }

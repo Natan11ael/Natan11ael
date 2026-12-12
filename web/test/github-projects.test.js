@@ -87,6 +87,17 @@ test("texto em dois idiomas e capa dentro do repositório", async () => {
   assert.equal(en.image, "https://raw.githubusercontent.com/dono/app/main/docs/capa%201.png");
 });
 
+test("resultado e serviço são opcionais e vão para a vitrine de feitos", async () => {
+  const [app, outro] = await collect([repo("app"), repo("outro")], {
+    app: { show: true, result: { pt: "Deu certo", en: "It worked" }, service: "Sites" },
+    outro: { show: true },
+  });
+  assert.equal(app.result, "It worked");
+  assert.equal(app.service, "Sites");
+  assert.equal(outro.result, "");
+  assert.equal(outro.service, null);
+});
+
 test("links que não são https são ignorados", async () => {
   const [project] = await collect([repo("app")], {
     app: { show: true, demo: "javascript:alert(1)", cover: "http://exemplo.com/a.png" },

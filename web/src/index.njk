@@ -12,6 +12,7 @@ extraJS:
 {% from "components/section-header.njk" import sectionHeader %}
 {% from "components/carousel.njk" import carousel %}
 {% from "components/contact-card.njk" import contactCard %}
+{% from "components/achievement-card.njk" import achievementCard %}
 
 {# Hero ------------------------------------------------------------------- #}
 <section id="home" class="hero" aria-labelledby="hero-title">
@@ -76,21 +77,51 @@ extraJS:
   </div>
 </section>
 
-{# 02 · Projetos em destaque ---------------------------------------------- #}
+{# 02 · Vitrine de feitos ---------------------------------------------------
+   Feitos sem repositório vêm de _data/achievements.json. Projeto do GitHub
+   entra sozinho quando o portfolio.json dele tem "result". #}
+<section id="achievements" class="section" aria-labelledby="achievements-title">
+  <div class="container">
+    {{ sectionHeader("02", "Achievements", lead="What I delivered, what came out of it, and how to get something similar.", id="achievements-title") }}
+
+    <ul class="achievements">
+      {%- for item in achievements %}
+      {{ achievementCard(item, site.lang) }}
+      {%- endfor %}
+      {%- for project in githubProjects %}
+        {%- if project.result %}
+      {{ achievementCard({
+        type: project.type,
+        date: project.updated,
+        title: project.title,
+        context: project.client,
+        delivered: project.highlights,
+        tech: project.tech,
+        result: project.result,
+        service: project.service,
+        url: "/projects/" + project.slug + "/"
+      }, site.lang) }}
+        {%- endif %}
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+{# 03 · Projetos em destaque ---------------------------------------------- #}
 <section id="projects" class="section" aria-labelledby="projects-title">
   <div class="container">
     <div class="section-heading-row">
-      {{ sectionHeader("02", "Featured projects", id="projects-title") }}
+      {{ sectionHeader("03", "Featured projects", id="projects-title") }}
       <a class="btn" href="/projects/">View all {% icon "fa:solid/arrow-right" %}</a>
     </div>
     {{ carousel(collections.projects | featured(6), "Featured projects") }}
   </div>
 </section>
 
-{# 03 · Como eu trabalho (textos em _data/process.json) -------------------- #}
+{# 04 · Como eu trabalho (textos em _data/process.json) -------------------- #}
 <section id="process" class="section" aria-labelledby="process-title">
   <div class="container">
-    {{ sectionHeader("03", "How I work", id="process-title") }}
+    {{ sectionHeader("04", "How I work", id="process-title") }}
 
     <ol class="process">
       {%- for step in process %}
@@ -103,10 +134,10 @@ extraJS:
   </div>
 </section>
 
-{# 04 · Garantias (textos em _data/guarantees.json) ------------------------ #}
+{# 05 · Garantias (textos em _data/guarantees.json) ------------------------ #}
 <section id="guarantees" class="section" aria-labelledby="guarantees-title">
   <div class="guarantees container">
-    {{ sectionHeader("04", "What I guarantee", id="guarantees-title") }}
+    {{ sectionHeader("05", "What I guarantee", id="guarantees-title") }}
 
     <ul class="guarantees__list">
       {%- for item in guarantees %}
@@ -119,26 +150,6 @@ extraJS:
       </li>
       {%- endfor %}
     </ul>
-  </div>
-</section>
-
-{# 05 · Linha do tempo (dados em _data/timeline.json) --------------------- #}
-<section id="timeline" class="section" aria-labelledby="timeline-title">
-  <div class="container">
-    {{ sectionHeader("05", "Timeline", id="timeline-title") }}
-
-    <ol class="timeline">
-      {%- for item in timeline %}
-      <li class="timeline__item">
-        <span class="timeline__date">{{ item.date }}</span>
-        <div class="timeline__content">
-          <h3 class="timeline__title">{{ item.title }}</h3>
-          <p class="timeline__subtitle">{{ item.subtitle }}</p>
-          <p class="timeline__description">{{ item.description }}</p>
-        </div>
-      </li>
-      {%- endfor %}
-    </ol>
   </div>
 </section>
 

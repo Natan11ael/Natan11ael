@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HOME — hero, serviços, processo, garantias, about, timeline e contato.
+   HOME — hero, serviços, feitos, processo, garantias, about e contato.
    ========================================================================== */
 
 /* Revela cada seção suavemente ao entrar na tela (só em navegadores com
@@ -294,6 +294,102 @@
     }
 }
 
+/* Vitrine de feitos: cards no estilo de oferta de curso ------------------- */
+.achievements {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.achievement {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-accent);
+    background: var(--color-bg-elevated);
+}
+
+.achievement p,
+.achievement__title {
+    margin: 0;
+}
+
+.achievement__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-1);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+}
+
+.achievement__title {
+    font-size: var(--text-lg);
+    line-height: 1.2;
+}
+
+.achievement__title a:hover,
+.achievement__title a:focus-visible {
+    color: var(--color-accent);
+}
+
+.achievement__context {
+    margin-top: calc(var(--space-1) * -1);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+}
+
+.achievement__delivered {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.achievement__delivered li {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.achievement__delivered .icon {
+    flex-shrink: 0;
+    margin-top: 0.3em;
+    color: var(--color-success);
+}
+
+.achievement__result {
+    padding: var(--space-2);
+    border: 1px dashed var(--color-border);
+    background: var(--color-bg);
+}
+
+.achievement__result span {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+}
+
+.achievement__tech {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+}
+
+/* Botão sempre no pé do card, na mesma linha dos vizinhos */
+.achievement__cta {
+    margin-top: auto;
+}
+
 /* Como eu trabalho: etapas ligadas por uma linha tracejada ---------------- */
 .process {
     display: grid;
@@ -309,7 +405,7 @@
     border-top: 2px dashed var(--color-border);
 }
 
-/* Mesmo losango da timeline, sobre a linha */
+/* Marcador em losango sobre a linha */
 .process__step::before {
     content: "";
     position: absolute;
@@ -467,102 +563,6 @@
     .about {
         grid-template-columns: 1fr;
         gap: var(--space-4);
-    }
-}
-
-/* Timeline ---------------------------------------------------------------- */
-.timeline {
-    --date-col: 6rem;
-    --rail-x: calc(var(--date-col) + var(--space-3) / 2);
-    position: relative;
-    display: grid;
-    gap: var(--space-3);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-/* Linha tracejada vertical */
-.timeline::before {
-    content: "";
-    position: absolute;
-    top: 0.5rem;
-    bottom: 0.5rem;
-    left: var(--rail-x);
-    border-left: 2px dashed var(--color-border);
-    pointer-events: none;
-}
-
-.timeline__item {
-    position: relative;
-    display: grid;
-    grid-template-columns: var(--date-col) minmax(0, 1fr);
-    gap: var(--space-3);
-    padding-bottom: var(--space-3);
-    border-bottom: 1px solid var(--color-border);
-}
-
-.timeline__item:last-child {
-    padding-bottom: 0;
-    border-bottom: 0;
-}
-
-/* Marcador em losango sobre a linha */
-.timeline__item::before {
-    content: "";
-    position: absolute;
-    top: 0.35rem;
-    left: calc(var(--rail-x) + 1px);
-    width: 0.6rem;
-    height: 0.6rem;
-    border: 2px solid var(--color-accent);
-    background: var(--color-bg);
-    box-shadow: 0 0 10px 1px color-mix(in srgb, var(--color-accent) 45%, transparent);
-    transform: translateX(-50%) rotate(45deg);
-}
-
-.timeline__date {
-    color: var(--color-accent);
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-}
-
-.timeline__content {
-    padding-left: var(--space-3);
-}
-
-.timeline__title {
-    margin-bottom: 0.2rem;
-    font-size: var(--text-md);
-}
-
-.timeline__subtitle {
-    margin-bottom: var(--space-1);
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-}
-
-.timeline__description {
-    margin: 0;
-    color: var(--color-text-muted);
-}
-
-@media (max-width: 560px) {
-    .timeline {
-        --rail-x: 0.3rem;
-    }
-
-    .timeline__item {
-        grid-template-columns: 1fr;
-        gap: 0.25rem;
-        padding-left: var(--space-3);
-    }
-
-    .timeline__content {
-        padding-left: 0;
     }
 }
 

@@ -59,6 +59,8 @@ function toProject(repo, manifest, lang = "en") {
     highlights: textList(manifest.highlights?.[lang] ?? manifest.highlights),
     tech: textList(manifest.tech).length ? textList(manifest.tech) : [repo.language].filter(Boolean),
     image: cover && (/^[a-z]+:/i.test(cover) ? httpsUrl(cover) : rawUrl(repo, cover)),
+    result: localized(manifest.result, lang),
+    service: typeof manifest.service === "string" ? manifest.service : null,
     featured: manifest.featured === true,
     client: typeof manifest.client?.name === "string" ? manifest.client.name : null,
     repoUrl: repo.html_url,

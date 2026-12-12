@@ -1,0 +1,45 @@
+[
+  {
+    "type": { "pt": "Aplicativo", "en": "App" },
+    "date": "2025-11-01",
+    "title": { "pt": "Sistema web e mobile do TCC", "en": "Web and mobile system for my final project" },
+    "context": "EE República do Suriname",
+    "delivered": [
+      { "pt": "Arquitetura do sistema inteiro", "en": "Architecture of the whole system" },
+      { "pt": "Versões web e mobile", "en": "Web and mobile versions" },
+      { "pt": "Integração da interface com os dados", "en": "Interface connected to the data" }
+    ],
+    "tech": ["Flutter"],
+    "service": "Aplicativos"
+  },
+  {
+    "type": { "pt": "Site", "en": "Website" },
+    "date": "2026-12-01",
+    "title": { "pt": "Este site", "en": "This website" },
+    "context": "Cattac Softwares",
+    "delivered": [
+      { "pt": "Layout para celular, tablet e computador", "en": "Layout for phone, tablet and desktop" },
+      { "pt": "Pedido de orçamento e WhatsApp", "en": "Quote request and WhatsApp" },
+      { "pt": "Projetos buscados direto do GitHub", "en": "Projects pulled straight from GitHub" }
+    ],
+    "tech": ["Eleventy", "JavaScript", "CSS"],
+    "result": {
+      "pt": "Página inicial mais de 4 vezes mais leve que a versão anterior",
+      "en": "Home page over 4 times lighter than the previous version"
+    },
+    "service": "Sites"
+  },
+  {
+    "type": { "pt": "Prêmio", "en": "Award" },
+    "date": "2025-07-01",
+    "title": {
+      "pt": "27ª Olimpíada Brasileira de Astronomia e Astronáutica",
+      "en": "27th Brazilian Olympiad of Astronomy and Astronautics"
+    },
+    "context": "EE República do Suriname",
+    "result": {
+      "pt": "Certificado por desempenho de excelência, da Sociedade Astronômica Brasileira e da Agência Espacial Brasileira",
+      "en": "Certificate for outstanding performance, from the Brazilian Astronomical Society and the Brazilian Space Agency"
+    }
+  }
+]

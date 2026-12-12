@@ -44,14 +44,14 @@ web/
     │   ├── quoteForm.json    opções do formulário de orçamento (pt e en)
     │   ├── githubProjects.js projetos do GitHub autorizados (automático)
     │   ├── skills.json       tecnologias da seção About
-    │   └── timeline.json     itens da linha do tempo
+    │   └── achievements.json vitrine de feitos que não têm repositório (pt e en)
     │
     ├── _includes/
     │   ├── layouts/
     │   │   ├── base.njk      esqueleto de toda página
     │   │   └── post.njk      página de um projeto/artigo
     │   ├── partials/         head, header, footer, whatsapp-button
-    │   └── components/       macros: card, carousel, contact-card, section-header
+    │   └── components/       macros: card, achievement-card, carousel, contact-card...
     │
     ├── assets/
     │   ├── css/
@@ -116,11 +116,17 @@ Completo (tudo além de `show` é opcional):
   "cover": "docs/capa.png",
   "demo": "https://exemplo.com",
   "featured": true,
+  "result": { "pt": "O que o projeto alcançou", "en": "What the project achieved" },
+  "service": "Aplicativos",
   "client": { "name": "Nome do cliente", "approved": true }
 }
 ```
 
-- `summary` e `highlights` aceitam um texto/lista só ou um por idioma (`pt`, `en`).
+- `summary`, `result` e `highlights` aceitam um texto/lista só ou um por idioma (`pt`, `en`).
+- `result`: com esse campo, o projeto entra também na vitrine de feitos da Home.
+  Escreva só o que dá para comprovar.
+- `service`: título em português de um serviço (`services.json`). Mostra na
+  vitrine o botão que abre o formulário com esse serviço escolhido.
 - `cover` é um caminho dentro do repositório ou um link `https://`.
 - Sem `summary`, `tech` ou `demo`, o site usa a descrição, a linguagem e o
   site cadastrados no repositório.

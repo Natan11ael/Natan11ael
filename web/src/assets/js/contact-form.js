@@ -49,7 +49,9 @@
     const typeField = document.querySelector("[data-project-type-field]");
     document.querySelectorAll("[data-project-type]").forEach((link) => {
         link.addEventListener("click", () => {
-            if (typeField) typeField.value = link.dataset.projectType;
+            const type = link.dataset.projectType;
+            const exists = [...(typeField?.options ?? [])].some((option) => option.value === type);
+            if (exists) typeField.value = type;
         });
     });
 })();

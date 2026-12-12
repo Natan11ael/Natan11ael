@@ -50,6 +50,15 @@ module.exports = function (eleventyConfig) {
     }),
   );
 
+  // Mês e ano no idioma da página. Ex.: "Nov 2025" ou "nov. de 2025"
+  eleventyConfig.addFilter("monthYear", (date, lang) =>
+    new Date(date).toLocaleDateString(lang === "pt" ? "pt-BR" : "en-US", {
+      timeZone: "UTC",
+      year: "numeric",
+      month: "short",
+    }),
+  );
+
   // Data no formato ISO para o atributo datetime de <time>.
   eleventyConfig.addFilter("isoDate", (date) =>
     new Date(date).toISOString().slice(0, 10),
