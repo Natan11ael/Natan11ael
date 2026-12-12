@@ -1,6 +1,0 @@
-{
-  "layout": "layouts/post.njk",
-  "permalink": "/projects/{{ page.fileSlug }}/",
-  "backUrl": "/projects/",
-  "backLabel": "All projects"
-}

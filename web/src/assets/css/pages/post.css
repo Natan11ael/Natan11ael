@@ -89,7 +89,7 @@
     margin-bottom: 0;
 }
 
-.prose a {
+.prose a:not(.btn) {
     color: var(--color-accent);
     text-decoration: underline;
     text-underline-offset: 0.2em;
@@ -136,4 +136,20 @@
     border: 0;
     border-top: 1px dashed var(--color-border);
     margin-block: var(--space-4);
+}
+
+/* Projetos do GitHub: tecnologias e botões ---------------------------------- */
+.prose .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    padding: 0;
+    list-style: none;
+}
+
+.post__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
 }

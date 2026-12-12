@@ -10,6 +10,7 @@
   o card todo é clicável sem envolver o <article> num <a>.
 #}
 {% macro card(item, level=3) %}
+{%- set date = item.data.updated or item.date %}
 <article class="card">
   <div class="card__media">
     {%- if item.data.image %}
@@ -21,12 +22,12 @@
   <div class="card__body">
     <p class="card__meta">
       {%- if item.data.type %}<span class="badge">{{ item.data.type }}</span>{% endif %}
-      <time datetime="{{ item.date | isoDate }}">{{ item.date | readableDate }}</time>
+      <time datetime="{{ date | isoDate }}">{{ date | readableDate }}</time>
     </p>
     <h{{ level }} class="card__title">
       <a class="card__link" href="{{ item.url }}">{{ item.data.title }}</a>
     </h{{ level }}>
-    <p class="card__excerpt">{{ item.templateContent | excerpt(140) }}</p>
+    <p class="card__excerpt">{{ (item.data.description or ("" if item.data.project else item.templateContent)) | excerpt(140) }}</p>
     <span class="card__more" aria-hidden="true">Read more {% icon "fa:solid/arrow-right" %}</span>
   </div>
 </article>

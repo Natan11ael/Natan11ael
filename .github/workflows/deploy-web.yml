@@ -9,6 +9,11 @@ on:
             - "web/**"
             - ".github/workflows/deploy-web.yml"
 
+    # Refaz o site todo dia (06:17 em Brasília) para buscar novidades dos
+    # projetos no GitHub. O GitHub só roda agendamentos da branch main.
+    schedule:
+        - cron: "17 9 * * *"
+
     # Permite rodar o deploy manualmente pela aba Actions do GitHub
     workflow_dispatch:
 
@@ -43,8 +48,15 @@ jobs:
             - name: Install dependencies (Instalar dependências)
               run: npm ci
 
+            - name: Test (Conferir as regras de permissão dos projetos)
+              run: npm test
+
             - name: Build (Gerar pasta _site via Eleventy)
               run: npm run build
+              env:
+                  # Token automático do Actions, só leitura: evita o limite de
+                  # consultas sem login à API do GitHub.
+                  GITHUB_TOKEN: ${{ github.token }}
 
             - name: Setup Pages (Configurar ambiente do GitHub Pages)
               uses: actions/configure-pages@v5

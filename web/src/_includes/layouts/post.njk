@@ -7,14 +7,16 @@ extraCSS:
   Layout de post (blog e projetos).
   backUrl/backLabel vêm do arquivo de dados da pasta:
     src/blog/posts/posts.11tydata.json
-    src/projects/posts/posts.11tydata.json
+    src/projects/posts/posts.11tydata.js
+  Projetos do GitHub (src/projects/github.njk) também definem updated.
 #}
 <article class="post">
   <header class="post__header container container--narrow">
     <a class="post__back" href="{{ backUrl }}">{% icon "fa:solid/arrow-left" %} {{ backLabel }}</a>
     <p class="post__meta">
       {%- if type %}<span class="badge">{{ type }}</span>{% endif %}
-      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>
+      {%- set date = updated or page.date %}
+      <time datetime="{{ date | isoDate }}">{{ date | readableDate }}</time>
     </p>
     <h1 class="post__title">{{ title }}</h1>
     {%- if description %}

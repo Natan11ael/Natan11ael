@@ -9,10 +9,12 @@ Gerado com [Eleventy](https://www.11ty.dev/) (HTML estático, sem framework no n
 npm install        # instala as dependências (uma vez)
 npm start          # servidor local com recarga automática -> http://localhost:8080/Natan11ael/
 npm run build      # gera o site final em _site/
+npm test           # confere as regras de permissão dos projetos
 ```
 
 O deploy é automático: todo push na `main` que altere `web/` roda
-`.github/workflows/deploy-web.yml` e publica no GitHub Pages.
+`.github/workflows/deploy-web.yml` e publica no GitHub Pages. O mesmo workflow
+roda uma vez por dia para buscar novidades dos projetos.
 Branches de trabalho (ex.: `v2-comercial`) **não** são publicadas.
 
 ## Estrutura
@@ -24,10 +26,14 @@ web/
 │   ├── collections.js        coleções: posts do blog e projetos
 │   ├── filters.js            filtros dos templates (excerpt, datas, featured...)
 │   └── shortcodes.js         {% icon %} (SVG embutido) e {% year %}
+├── lib/github-projects.js    coletor: lê os repositórios e aplica a permissão
+├── test/                     testes do coletor
+├── docs/plano-comercial.md   o que foi aprovado e a ordem de produção
 │
 └── src/                      tudo que vira página
     ├── _data/                dados editáveis sem mexer em HTML
     │   ├── site.json         nome, cargo, contatos, redes, menu
+    │   ├── githubProjects.js projetos do GitHub autorizados (automático)
     │   ├── skills.json       tecnologias da seção About
     │   └── timeline.json     itens da linha do tempo
     │
@@ -57,15 +63,59 @@ web/
     │   └── posts/            um .md por artigo (+ posts.11tydata.json)
     ├── projects/
     │   ├── index.njk         /projects/
-    │   └── posts/            um .md por projeto (+ posts.11tydata.json)
+    │   ├── github.njk        uma página por projeto do GitHub (automático)
+    │   └── posts/            projetos manuais, um .md cada (+ posts.11tydata.js)
     ├── index.njk             / (Home)
     ├── resume.njk            /resume/
     └── 404.njk               página de erro
 ```
 
+## Projetos do GitHub
+
+O site busca sozinho os repositórios públicos de `githubUser` (em `site.json`).
+**Quem autoriza é o próprio projeto:** ele só aparece se tiver um arquivo
+`portfolio.json` na raiz da branch principal com `"show": true`.
+
+O mínimo:
+
+```json
+{ "show": true }
+```
+
+Completo (tudo além de `show` é opcional):
+
+```json
+{
+  "show": true,
+  "title": "Nome do Projeto",
+  "type": "APP",
+  "summary": { "pt": "Frase curta em português", "en": "Short sentence in English" },
+  "highlights": ["Primeiro destaque", "Segundo destaque"],
+  "tech": ["TypeScript", "Node.js"],
+  "cover": "docs/capa.png",
+  "demo": "https://exemplo.com",
+  "featured": true,
+  "client": { "name": "Nome do cliente", "approved": true }
+}
+```
+
+- `summary` e `highlights` aceitam um texto/lista só ou um por idioma (`pt`, `en`).
+- `cover` é um caminho dentro do repositório ou um link `https://`.
+- Sem `summary`, `tech` ou `demo`, o site usa a descrição, a linguagem e o
+  site cadastrados no repositório.
+- `client`: inclua em todo projeto feito para cliente. Com esse campo, o
+  projeto só aparece quando `approved` for `true`. Marque só depois que o
+  cliente autorizar.
+- Para tirar do site, troque para `"show": false` ou apague o arquivo.
+- Repositórios privados e forks nunca aparecem.
+
+A mudança entra no site na atualização diária, ou na hora em *Actions →
+Deploy do Portfolio (web) → Run workflow*. O build mostra no log, com o motivo,
+cada projeto que tem o arquivo mas ficou de fora.
+
 ## Como adicionar conteúdo
 
-**Novo projeto** — crie `src/projects/posts/nome-do-projeto.md`:
+**Projeto manual** (sem repositório público) — crie `src/projects/posts/nome-do-projeto.md`:
 
 ```markdown
 ---
@@ -82,7 +132,7 @@ Texto em Markdown...
 
 **Novo artigo** — mesmo formato em `src/blog/posts/nome-do-artigo.md` (sem `type`).
 
-Layout e endereço (`/projects/nome-do-projeto/`) vêm do `posts.11tydata.json`
+Layout e endereço (`/projects/nome-do-projeto/`) vêm do arquivo `posts.11tydata`
 da pasta — não é preciso repetir no arquivo. Use nomes de arquivo em
 minúsculas com hífen: o nome vira a URL.
 

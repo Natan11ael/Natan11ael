@@ -22,7 +22,7 @@
     <nav id="site-nav" class="site-nav" aria-label="Primary" data-site-nav>
       <ul class="site-nav__list">
         {%- for item in site.nav %}
-          {%- set isCurrent = page.url == item.url or (item.section and page.url.startsWith("/" + item.section + "/")) %}
+          {%- set isCurrent = page.url == item.url or (item.section and (page.url or "").startsWith("/" + item.section + "/")) %}
         <li>
           <a
             class="site-nav__link"
