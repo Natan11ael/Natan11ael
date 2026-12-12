@@ -9,10 +9,11 @@ on:
             - "web/**"
             - ".github/workflows/deploy-web.yml"
 
-    # Refaz o site todo dia (06:17 em Brasília) para buscar novidades dos
-    # projetos no GitHub. O GitHub só roda agendamentos da branch main.
+    # Refaz o site a cada 3 horas para buscar novidades dos projetos no GitHub.
+    # Só vale na branch main, e o GitHub desliga o agendamento após 60 dias sem
+    # atividade neste repositório (reative na aba Actions).
     schedule:
-        - cron: "17 9 * * *"
+        - cron: "17 */3 * * *"
 
     # Permite rodar o deploy manualmente pela aba Actions do GitHub
     workflow_dispatch:

@@ -1,65 +1,68 @@
 /**
  * Coletor de projetos do GitHub.
  *
- * Quem decide se um projeto aparece no site é o próprio repositório, com um
- * arquivo portfolio.json na raiz. Sem o arquivo, ou sem "show": true, o
- * projeto fica de fora. Este código não guarda lista de projetos permitidos.
+ * Quem decide se um projeto aparece no site é o próprio repositório, com uma
+ * destas flags:
+ *   - o tópico "kattec-site" (na página do repositório: About > Topics)
+ *   - um portfolio.json na raiz com "show": true
+ * Sem flag, o projeto fica de fora. Este código não guarda lista de projetos
+ * permitidos: adicionar, mudar ou tirar um projeto nunca exige mexer no site.
  *
- * Formato do portfolio.json: veja "Projetos do GitHub" no README.
+ * O que é coletado de cada projeto: lib/repo-content.js.
+ * Guia para quem cria o projeto: "Projetos do GitHub" no README.
  */
+const localUrl = require("./local-url");
 const localized = require("./localized");
+const httpsUrl = require("./https-url");
+const { collectContent } = require("./repo-content");
+const { slugify, unique } = require("./slugify");
 
+const TOPIC = "kattec-site";
 const MANIFEST = "portfolio.json";
-
-const slugify = (text) =>
-  String(text)
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-
-// Só https: impede links "javascript:" ou sem criptografia no site.
-const httpsUrl = (value) => {
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" ? url.href : null;
-  } catch {
-    return null;
-  }
-};
-
-const rawUrl = (repo, file) =>
-  `https://raw.githubusercontent.com/${repo.full_name}/${encodeURI(repo.default_branch)}/${encodeURI(file.replace(/^\.?\//, ""))}`;
 
 const textList = (value) =>
   Array.isArray(value) ? value.filter((item) => typeof item === "string" && item.trim()) : [];
 
+/** Texto do portfolio.json -> objeto. Sem arquivo: {}. Arquivo quebrado: null. */
+function parseManifest(text) {
+  if (text === null) return {};
+  try {
+    const manifest = JSON.parse(text);
+    return manifest && typeof manifest === "object" && !Array.isArray(manifest) ? manifest : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
- * Diz se o projeto pode aparecer. Só o valor exato `true` autoriza, para um
- * erro de digitação ("sim", "true") nunca publicar algo sem querer.
+ * Diz se o projeto pode aparecer. O portfolio.json manda mais que o tópico:
+ * "show": false esconde, e arquivo quebrado também, para um erro de digitação
+ * nunca publicar algo sem querer. Pelo mesmo motivo, só o valor exato `true`
+ * autoriza ("sim" e "true" entre aspas, não).
  */
-function permission(manifest) {
-  if (!manifest || typeof manifest !== "object") return { allowed: false, reason: "portfolio.json inválido" };
-  if (manifest.show !== true) return { allowed: false, reason: '"show" não é true' };
+function permission(manifest, topics = []) {
+  if (!manifest) return { allowed: false, reason: "portfolio.json inválido" };
+  const flagged = "show" in manifest ? manifest.show === true : topics.includes(TOPIC);
+  if (!flagged) return { allowed: false, reason: '"show" não é true' };
   if ("client" in manifest && manifest.client?.approved !== true) {
     return { allowed: false, reason: "cliente ainda não autorizou (client.approved)" };
   }
   return { allowed: true };
 }
 
-/** Junta os dados do repositório com os do portfolio.json. */
-function toProject(repo, manifest, lang) {
-  const cover = typeof manifest.cover === "string" ? manifest.cover : null;
+/** Junta os dados do repositório, do portfolio.json e dos arquivos encontrados. */
+function toProject({ repo, manifest, content, slug, lang }) {
+  const { readme, docs } = content.byLang[lang];
+  const description = localized(manifest.summary, lang) || repo.description || readme?.summary || "";
   return {
     lang,
-    slug: slugify(repo.name),
+    slug,
     title: localized(manifest.title, lang) || repo.name,
     type: typeof manifest.type === "string" ? manifest.type : "PROJECT",
-    description: localized(manifest.summary, lang) || repo.description || "",
+    description,
     highlights: textList(manifest.highlights?.[lang] ?? manifest.highlights),
     tech: textList(manifest.tech).length ? textList(manifest.tech) : [repo.language].filter(Boolean),
-    image: cover && (/^[a-z]+:/i.test(cover) ? httpsUrl(cover) : rawUrl(repo, cover)),
+    image: content.cover,
     result: localized(manifest.result, lang),
     service: typeof manifest.service === "string" ? manifest.service : null,
     featured: manifest.featured === true,
@@ -68,6 +71,9 @@ function toProject(repo, manifest, lang) {
     demoUrl: httpsUrl(manifest.demo) ?? httpsUrl(repo.homepage),
     stars: repo.stargazers_count,
     updated: new Date(repo.pushed_at),
+    // Muitos READMEs começam com a descrição, que a página já mostra no topo
+    readme: (readme?.html ?? "").replace(`<p>${description}</p>`, "").trim(),
+    docs,
   };
 }
 
@@ -75,60 +81,49 @@ function toProject(repo, manifest, lang) {
  * Monta a lista de projetos autorizados, do atualizado mais recentemente ao
  * mais antigo. Cada projeto aparece uma vez por idioma (campo `lang`).
  *
- * listRepos()        -> repositórios no formato da API do GitHub
- * readManifest(repo) -> texto do portfolio.json, ou null se não existir
+ * listRepos()            -> repositórios no formato da API do GitHub
+ * listFiles(repo)        -> caminhos dos arquivos (só é chamado se autorizado)
+ * readFile(repo, file)   -> texto do arquivo, ou null se não existir
  */
-async function collectProjects({ listRepos, readManifest, languages, log = () => {} }) {
+async function collectProjects({ listRepos, listFiles, readFile, languages, log = () => {} }) {
   // Fork copia os arquivos do original, inclusive a permissão: não vale como autorização.
   const repos = (await listRepos()).filter((repo) => !repo.private && !repo.fork);
 
+  const used = new Set();
+  const slugs = new Map(repos.map((repo) => [repo, unique(slugify(repo.name) || "projeto", used)]));
+
   const projects = await Promise.all(
     repos.map(async (repo) => {
-      const text = await readManifest(repo);
-      if (text === null) return [];
+      const text = await readFile(repo, MANIFEST);
+      if (text === null && !repo.topics?.includes(TOPIC)) return []; // sem nenhuma flag
 
-      let manifest = null;
-      try {
-        manifest = JSON.parse(text);
-      } catch {
-        // permission() recusa e registra o motivo
-      }
-
-      const { allowed, reason } = permission(manifest);
+      const manifest = parseManifest(text);
+      const { allowed, reason } = permission(manifest, repo.topics);
       if (!allowed) {
         log(`${repo.name}: fora do site, ${reason}`);
         return [];
       }
-      return languages.map((lang) => toProject(repo, manifest, lang));
+
+      const slug = slugs.get(repo);
+      const content = await collectContent({
+        repo,
+        manifest,
+        files: await listFiles(repo),
+        readFile,
+        languages,
+        baseUrl: (lang) => localUrl(`/projects/${slug}/`, lang),
+        log,
+      });
+
+      const { readme, docs } = content.byLang[languages[0]];
+      const found = [readme && "README", docs.length && `${docs.length} página(s) de documentação`, content.cover && "capa"];
+      log(`${repo.name}: no site com ${found.filter(Boolean).join(", ") || "os dados do repositório"}`);
+
+      return languages.map((lang) => toProject({ repo, manifest, content, slug, lang }));
     }),
   );
 
   return projects.flat().sort((a, b) => b.updated - a.updated);
 }
 
-/** Lista todos os repositórios públicos do usuário (com cache de 1h em .cache/). */
-async function listRepos(user, token) {
-  const { default: Fetch } = await import("@11ty/eleventy-fetch");
-  const headers = { accept: "application/vnd.github+json", "user-agent": "eleventy-site" };
-  if (token) headers.authorization = `Bearer ${token}`;
-
-  const repos = [];
-  for (let page = 1; ; page += 1) {
-    const batch = await Fetch(
-      `https://api.github.com/users/${user}/repos?type=owner&per_page=100&page=${page}`,
-      { duration: "1h", type: "json", fetchOptions: { headers } },
-    );
-    repos.push(...batch);
-    if (batch.length < 100) return repos;
-  }
-}
-
-/** Lê o portfolio.json. Só 404 significa "não existe"; outro erro interrompe. */
-async function readManifest(repo) {
-  const response = await fetch(rawUrl(repo, MANIFEST));
-  if (response.status === 404) return null;
-  if (!response.ok) throw new Error(`${repo.name}/${MANIFEST}: HTTP ${response.status}`);
-  return response.text();
-}
-
-module.exports = { collectProjects, listRepos, readManifest, permission, toProject };
+module.exports = { collectProjects, TOPIC };

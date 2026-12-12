@@ -1,0 +1,139 @@
+/* ==========================================================================
+   DOCS — documentação dos projetos: menu ao lado do texto.
+   No celular/tablet o menu vira um bloco que abre e fecha.
+   ========================================================================== */
+
+.docs {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: var(--space-5);
+    padding-block: calc(var(--header-height) + var(--space-5)) var(--space-6);
+}
+
+.docs__content {
+    min-width: 0;
+    max-width: var(--max-width-narrow);
+}
+
+.docs__title {
+    margin: var(--space-3) 0 var(--space-4);
+    font-size: var(--text-2xl);
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+}
+
+/* Menu ---------------------------------------------------------------------- */
+.docs-nav--desktop {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-3));
+    align-self: start;
+    max-height: calc(100vh - var(--header-height) - var(--space-5));
+    overflow-y: auto;
+}
+
+.docs-nav--mobile {
+    display: none;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-elevated);
+}
+
+.docs-nav__title,
+.docs-nav summary {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.docs-nav__title {
+    padding: 0.25rem var(--space-2);
+    color: var(--color-accent);
+}
+
+.docs-nav summary {
+    padding: var(--space-2);
+    cursor: pointer;
+}
+
+.docs-nav ul {
+    margin: var(--space-1) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.docs-nav a {
+    display: block;
+    padding: 0.35rem var(--space-2);
+    border-left: 2px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    overflow-wrap: anywhere;
+    transition: color var(--duration) var(--ease), border-color var(--duration) var(--ease);
+}
+
+.docs-nav a:hover,
+.docs-nav a:focus-visible,
+.docs-nav a[aria-current="page"] {
+    border-color: var(--color-accent);
+    color: var(--color-text);
+}
+
+.docs-nav__section {
+    padding: var(--space-2) var(--space-2) 0.35rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+}
+
+/* Rodapé do texto ------------------------------------------------------------ */
+.docs__footer {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+}
+
+.docs__pager {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+}
+
+.docs__next {
+    margin-left: auto;
+}
+
+.docs__source {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    justify-self: start;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+}
+
+.docs__source:hover,
+.docs__source:focus-visible {
+    color: var(--color-accent);
+}
+
+@media (max-width: 960px) {
+    .docs {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-3);
+    }
+
+    .docs-nav--desktop {
+        display: none;
+    }
+
+    .docs-nav--mobile {
+        display: block;
+    }
+
+    .docs-nav--mobile ul {
+        padding-bottom: var(--space-2);
+    }
+}

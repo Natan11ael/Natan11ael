@@ -29,6 +29,7 @@ module.exports = async function (eleventyConfig) {
     formats: ["avif", "webp", "auto"],
     widths: ["auto"],
     failOnError: false, // imagem remota quebrada não derruba o deploy
+    sharpOptions: { animated: true }, // GIF vira WebP animado, e não uma foto parada
     htmlOptions: {
       imgAttributes: { loading: "lazy", decoding: "async" },
     },

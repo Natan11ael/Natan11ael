@@ -132,6 +132,50 @@
     background: none;
 }
 
+/* Texto vindo dos repositórios: tabelas largas, teclas, imagens com largura */
+.prose table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+}
+
+.prose th,
+.prose td {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--color-border);
+    text-align: left;
+}
+
+.prose th {
+    background: var(--color-bg-elevated);
+}
+
+.prose img {
+    height: auto;
+}
+
+.prose [align="center"] img {
+    margin-inline: auto;
+}
+
+.prose kbd {
+    padding: 0.1em 0.4em;
+    border: 1px solid var(--color-border);
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+}
+
+.prose a,
+.prose code {
+    overflow-wrap: anywhere;
+}
+
+.prose pre code {
+    overflow-wrap: normal;
+}
+
 .prose hr {
     border: 0;
     border-top: 1px dashed var(--color-border);
@@ -145,6 +189,24 @@
     gap: var(--space-1);
     padding: 0;
     list-style: none;
+}
+
+.post__readme {
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+}
+
+.post__readme > * + * {
+    margin-top: var(--space-2);
+}
+
+.post__readme > * + :is(h2, h3, h4) {
+    margin-top: var(--space-4);
+}
+
+.post__readme > :first-child {
+    margin-top: 0;
 }
 
 .post__actions {

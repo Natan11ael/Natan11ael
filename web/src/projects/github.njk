@@ -37,5 +37,15 @@ backLabel: { pt: Todos os projetos, en: All projects }
   {%- if project.demoUrl %}
   <a class="btn btn--primary" href="{{ project.demoUrl }}" target="_blank" rel="noopener">{{ ui.openProject | t(lang) }} {% icon "fa:solid/arrow-right" %}</a>
   {%- endif %}
+  {%- if project.docs.length %}
+  <a class="btn" href="{{ project.docs[0].url }}">{% icon "fa:solid/book-open" %} {{ ui.documentation | t(lang) }}</a>
+  {%- endif %}
   <a class="btn" href="{{ project.repoUrl }}" target="_blank" rel="noopener">{% icon "fa:brands/github" %} {{ ui.viewCode | t(lang) }}</a>
 </p>
+
+{#- README do repositório, já convertido e limpo em lib/repo-markdown.js #}
+{%- if project.readme %}
+<section class="post__readme">
+  {{ project.readme | safe }}
+</section>
+{%- endif %}

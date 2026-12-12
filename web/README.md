@@ -17,7 +17,7 @@ local não recarrega esses arquivos sozinho.
 
 O deploy é automático: todo push na `main` que altere `web/` roda
 `.github/workflows/deploy-web.yml` e publica no GitHub Pages. O mesmo workflow
-roda uma vez por dia para buscar novidades dos projetos.
+roda a cada 3 horas para buscar novidades dos projetos.
 Branches de trabalho (ex.: `v2-comercial`) **não** são publicadas.
 
 ## Estrutura
@@ -30,11 +30,16 @@ web/
 │   ├── filters.js            filtros dos templates (excerpt, datas, featured...)
 │   └── shortcodes.js         {% icon %} (SVG embutido) e {% year %}
 ├── lib/
-│   ├── github-projects.js    coletor: lê os repositórios e aplica a permissão
+│   ├── github-projects.js    coletor: aplica a permissão e monta cada projeto
+│   ├── github-api.js         busca repositórios e arquivos no GitHub
+│   ├── repo-content.js       acha README, documentação e capa de um projeto
+│   ├── repo-markdown.js      converte o Markdown deles em HTML seguro
+│   ├── slugify.js            transforma nomes em endereços
+│   ├── https-url.js          aceita só links https
 │   ├── localized.js          escolhe o texto em pt ou en (filtro "t")
 │   ├── local-url.js          endereço da página em cada idioma (filtro "localUrl")
 │   └── localized-posts.js    gera cada .md nos dois idiomas
-├── test/                     testes do coletor e dos endereços por idioma
+├── test/                     testes do coletor, da documentação e dos endereços
 │
 └── src/                      tudo que vira página
     ├── _data/                dados editáveis sem mexer em HTML
@@ -62,7 +67,7 @@ web/
     │   │   ├── base.css      reset, tipografia, utilitários
     │   │   ├── layout.css    container, seções, cabeçalho, rodapé
     │   │   ├── components.css botões, cards, carrossel, formulário...
-    │   │   └── pages/        home.css, post.css (só nas páginas que usam)
+    │   │   └── pages/        home.css, post.css, docs.css (só nas páginas que usam)
     │   ├── js/
     │   │   ├── main.js       menu mobile, sombra do header, destaque da seção
     │   │   ├── carousel.js   setas, pontos e arrastar do carrossel
@@ -76,6 +81,7 @@ web/
     ├── projects/
     │   ├── index.njk         /projects/
     │   ├── github.njk        uma página por projeto do GitHub (automático)
+    │   ├── docs.njk          documentação desses projetos (automático)
     │   └── posts/            projetos manuais, um .md cada (+ posts.11tydata.js)
     ├── index.njk             / (Home)
     ├── resume.njk            /resume/
@@ -129,17 +135,49 @@ site. Para o formulário abrir com um serviço já escolhido, use
 
 ## Projetos do GitHub
 
-O site busca sozinho os repositórios públicos de `githubUser` (em `site.json`).
-**Quem autoriza é o próprio projeto:** ele só aparece se tiver um arquivo
-`portfolio.json` na raiz da branch principal com `"show": true`.
+**Nada aqui no site precisa mudar para um projeto entrar, ser atualizado ou
+sair.** O site lê os repositórios públicos de `githubUser` (em `site.json`),
+acha os que têm a flag e monta as páginas com o que encontrar neles.
 
-O mínimo:
+### 1. Ligue a flag, no repositório do projeto
 
-```json
-{ "show": true }
+Na página do repositório no GitHub, clique na engrenagem ao lado de **About** e
+adicione em **Topics** o tópico:
+
+```
+kattec-site
 ```
 
-Completo (tudo além de `show` é opcional):
+Só isso já publica o projeto. Para tirar do site, remova o tópico.
+
+### 2. O que o site encontra sozinho
+
+| No repositório | No site |
+|---|---|
+| Descrição e site (em **About**), linguagem | Resumo, botão "Abrir projeto" e tecnologia |
+| `README.md` | Texto da página do projeto |
+| Pasta `docs/` (ou `doc/`) com arquivos `.md` | Documentação com menu, uma página por arquivo |
+| `cover.png` ou `capa.png` na raiz, em `docs/` ou em `.github/` | Imagem de capa (também `.jpg`, `.webp`, `.avif`) |
+
+Na documentação:
+
+- O `# Título` do arquivo é o nome no menu. `README.md` ou `index.md` vem primeiro.
+- Para escolher a ordem, numere: `01-instalacao.md`, `02-uso.md`. O número não
+  aparece no endereço.
+- Subpastas viram grupos no menu.
+- Links entre os arquivos (`[guia](docs/guia.md)`) funcionam no GitHub e no site.
+
+Dois idiomas: `README.md` e `README.en.md`, `guia.md` e `guia.en.md`, ou uma
+pasta `docs/en/`. Sem a versão em inglês, o mesmo texto aparece nos dois.
+
+Por segurança e privacidade, o site remove do texto: scripts, vídeos
+incorporados, formulários e imagens de outros sites (como os selos de status).
+Imagens do próprio repositório aparecem, inclusive GIFs.
+
+### 3. Para mais controle: `portfolio.json`
+
+Opcional, na raiz do repositório. Com `"show": true` ele autoriza o projeto
+mesmo sem o tópico. Todos os campos são opcionais:
 
 ```json
 {
@@ -149,8 +187,10 @@ Completo (tudo além de `show` é opcional):
   "summary": { "pt": "Frase curta em português", "en": "Short sentence in English" },
   "highlights": ["Primeiro destaque", "Segundo destaque"],
   "tech": ["TypeScript", "Node.js"],
-  "cover": "docs/capa.png",
+  "cover": "imagens/tela.png",
   "demo": "https://exemplo.com",
+  "readme": true,
+  "docs": "manual",
   "featured": true,
   "result": { "pt": "O que o projeto alcançou", "en": "What the project achieved" },
   "service": "Aplicativos",
@@ -159,22 +199,30 @@ Completo (tudo além de `show` é opcional):
 ```
 
 - `summary`, `result` e `highlights` aceitam um texto/lista só ou um por idioma (`pt`, `en`).
+- `cover` é um caminho dentro do repositório ou um link `https://`.
+- `readme`: `false` não mostra o README. `docs`: `false` não mostra a
+  documentação, e um nome usa outra pasta.
 - `result`: com esse campo, o projeto entra também na vitrine de feitos da Home.
   Escreva só o que dá para comprovar.
 - `service`: título em português de um serviço (`services.json`). Mostra na
   vitrine o botão que abre o formulário com esse serviço escolhido.
-- `cover` é um caminho dentro do repositório ou um link `https://`.
-- Sem `summary`, `tech` ou `demo`, o site usa a descrição, a linguagem e o
-  site cadastrados no repositório.
 - `client`: inclua em todo projeto feito para cliente. Com esse campo, o
   projeto só aparece quando `approved` for `true`. Marque só depois que o
   cliente autorizar.
-- Para tirar do site, troque para `"show": false` ou apague o arquivo.
-- Repositórios privados e forks nunca aparecem.
 
-A mudança entra no site na atualização diária, ou na hora em *Actions →
-Deploy do Portfolio (web) → Run workflow*. O build mostra no log, com o motivo,
-cada projeto que tem o arquivo mas ficou de fora.
+O arquivo manda mais que o tópico: `"show": false`, ou um JSON com erro de
+digitação, deixa o projeto fora do site. Repositórios privados e forks nunca
+aparecem, com ou sem flag.
+
+### 4. Quando aparece
+
+O site se atualiza sozinho a cada 3 horas. Para ver na hora: neste repositório,
+*Actions → Deploy do Portfolio (web) → Run workflow*. O log do passo **Build**
+diz o que foi encontrado em cada projeto, ou por que ele ficou de fora.
+
+> O GitHub desliga atualizações agendadas de repositórios públicos que passam 60
+> dias sem nenhuma atividade. Se acontecer, abra a aba *Actions* deste
+> repositório, escolha o workflow e clique em **Enable workflow**.
 
 ## Como adicionar conteúdo
 

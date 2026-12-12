@@ -2,15 +2,18 @@
  * {{ githubProjects }} — projetos do GitHub que autorizaram aparecer no site.
  * As regras estão em lib/github-projects.js.
  */
-const { collectProjects, listRepos, readManifest } = require("../../lib/github-projects");
+const { listRepos, listFiles, readFile } = require("../../lib/github-api");
+const { collectProjects } = require("../../lib/github-projects");
 const site = require("./site.json");
 
 module.exports = async function () {
   const log = (message) => console.log(`[projetos] ${message}`);
+  const token = process.env.GITHUB_TOKEN;
   try {
     const projects = await collectProjects({
-      listRepos: () => listRepos(site.githubUser, process.env.GITHUB_TOKEN),
-      readManifest,
+      listRepos: () => listRepos(site.githubUser, token),
+      listFiles: (repo) => listFiles(repo, token),
+      readFile,
       languages: site.languages,
       log,
     });

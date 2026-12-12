@@ -61,6 +61,8 @@
   "highlights": { "pt": "Destaques", "en": "Highlights" },
   "technologies": { "pt": "Tecnologias", "en": "Technologies" },
   "openProject": { "pt": "Abrir projeto", "en": "Open project" },
+  "documentation": { "pt": "Documentação", "en": "Documentation" },
+  "viewOnGithub": { "pt": "Ver no GitHub", "en": "View on GitHub" },
   "viewCode": { "pt": "Ver código", "en": "View code" },
 
   "process": { "pt": "Como eu trabalho", "en": "How I work" },

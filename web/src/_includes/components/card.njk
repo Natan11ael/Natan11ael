@@ -16,7 +16,7 @@
 <article class="card">
   <div class="card__media">
     {%- if item.data.image %}
-    <img class="card__image" src="{{ item.data.image }}" alt="" />
+    <img class="card__image" src="{{ item.data.image }}" alt="" eleventy:optional />
     {%- else %}
     <div class="card__placeholder" aria-hidden="true"><span>{{ item.data.type or "Post" }}</span></div>
     {%- endif %}

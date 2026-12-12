@@ -1,0 +1,59 @@
+---
+# Gera /projects/<repositorio>/docs/... para cada .md da pasta docs/ dos
+# projetos autorizados (lib/repo-content.js).
+layout: layouts/base.njk
+pagination:
+  data: githubProjects
+  size: 1
+  alias: doc
+permalink: "{{ doc.url }}"
+extraCSS:
+  - /assets/css/pages/post.css
+  - /assets/css/pages/docs.css
+---
+{% set project = doc.project %}
+{% macro docLinks() %}
+  {%- set section = "" %}
+      <ul>
+  {%- for item in project.docs %}
+    {%- if item.section != section %}
+      {%- set section = item.section %}
+        <li class="docs-nav__section">{{ section }}</li>
+    {%- endif %}
+        <li><a href="{{ item.url }}"{% if item.url == doc.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+  {%- endfor %}
+      </ul>
+{% endmacro %}
+<div class="docs container">
+  {# No celular o menu fica fechado, acima do texto #}
+  <details class="docs-nav docs-nav--mobile">
+    <summary>{{ ui.documentation | t(lang) }} · {{ project.title }}</summary>
+    {{ docLinks() }}
+  </details>
+
+  <nav class="docs-nav docs-nav--desktop" aria-label="{{ ui.documentation | t(lang) }}">
+    <p class="docs-nav__title">{{ project.title }}</p>
+    {{ docLinks() }}
+  </nav>
+
+  <article class="docs__content">
+    <a class="post__back" href="{{ ('/projects/' + project.slug + '/') | localUrl(lang) }}">{% icon "fa:solid/arrow-left" %} {{ project.title }}</a>
+    <h1 class="docs__title">{{ doc.title }}</h1>
+
+    <div class="prose">
+      {{ doc.html | safe }}
+    </div>
+
+    <footer class="docs__footer">
+      <p class="docs__pager">
+        {%- if doc.previous %}
+        <a class="btn" href="{{ doc.previous.url }}" rel="prev">{% icon "fa:solid/arrow-left" %} {{ doc.previous.title }}</a>
+        {%- endif %}
+        {%- if doc.next %}
+        <a class="btn docs__next" href="{{ doc.next.url }}" rel="next">{{ doc.next.title }} {% icon "fa:solid/arrow-right" %}</a>
+        {%- endif %}
+      </p>
+      <a class="docs__source" href="{{ doc.sourceUrl }}" target="_blank" rel="noopener">{% icon "fa:brands/github" %} {{ ui.viewOnGithub | t(lang) }}</a>
+    </footer>
+  </article>
+</div>
