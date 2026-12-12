@@ -2,15 +2,15 @@
   Card da vitrine de feitos, no estilo de oferta de curso.
 
   Uso:
-    {% from "components/achievement-card.njk" import achievementCard %}
-    {{ achievementCard(item, site.lang) }}
+    {% from "components/achievement-card.njk" import achievementCard with context %}
+    {{ achievementCard(item) }}
 
   item: type, date, title e, se houver, context, delivered, tech, result,
         url (página do projeto) e service (título em português do serviço).
-  O botão "I want something like this" só aparece com `service`, e abre o
+  O botão "Quero algo assim" só aparece com `service`, e abre o
   formulário já com esse serviço escolhido (contact-form.js).
 #}
-{% macro achievementCard(item, lang) %}
+{% macro achievementCard(item) %}
 <li class="achievement">
   <p class="achievement__meta">
     <span class="badge">{{ item.type | t(lang) }}</span>
@@ -24,7 +24,7 @@
   {%- endif %}
 
   {%- if item.delivered and item.delivered.length %}
-  <ul class="achievement__delivered" aria-label="What was delivered">
+  <ul class="achievement__delivered" aria-label="{{ ui.delivered | t(lang) }}">
     {%- for text in item.delivered %}
     <li>{% icon "fa:solid/check" %} <span>{{ text | t(lang) }}</span></li>
     {%- endfor %}
@@ -32,7 +32,7 @@
   {%- endif %}
 
   {%- if item.result %}
-  <p class="achievement__result"><span>Result</span> {{ item.result | t(lang) }}</p>
+  <p class="achievement__result"><span>{{ ui.result | t(lang) }}</span> {{ item.result | t(lang) }}</p>
   {%- endif %}
 
   {%- if item.tech and item.tech.length %}
@@ -40,7 +40,7 @@
   {%- endif %}
 
   {%- if item.service %}
-  <a class="btn achievement__cta" href="#contact" data-project-type="{{ item.service }}">I want something like this</a>
+  <a class="btn achievement__cta" href="#contact" data-project-type="{{ item.service }}">{{ ui.wantSimilar | t(lang) }}</a>
   {%- endif %}
 </li>
 {% endmacro %}

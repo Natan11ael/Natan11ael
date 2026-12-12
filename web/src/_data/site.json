@@ -1,14 +1,21 @@
 {
-  "lang": "en",
+  "languages": ["pt", "en"],
+  "locales": { "pt": "pt-BR", "en": "en" },
   "url": "https://natan11ael.github.io/Natan11ael",
 
   "githubUser": "Natan11ael",
 
   "brand": "Cattac Softwares",
   "fullName": "Natanael de Sousa",
-  "role": "Software Engineer",
-  "tagline": "Building Full-Stack solutions with a focus on performance and user experience.",
-  "description": "Cattac Softwares: websites, web systems, mobile apps, games and automation, made by software engineer Natanael de Sousa.",
+  "role": { "pt": "Engenharia de software", "en": "Software Engineer" },
+  "tagline": {
+    "pt": "Soluções full-stack com foco em desempenho e boa experiência de uso.",
+    "en": "Building Full-Stack solutions with a focus on performance and user experience."
+  },
+  "description": {
+    "pt": "Cattac Softwares: sites, sistemas web, aplicativos, jogos e automação, feitos por Natanael de Sousa.",
+    "en": "Cattac Softwares: websites, web systems, mobile apps, games and automation, made by software engineer Natanael de Sousa."
+  },
   "image": "/assets/img/me.png",
 
   "email": "natannakenoael@gmail.com",
@@ -28,12 +35,12 @@
   "resume": "/assets/files/resume.pdf",
 
   "nav": [
-    { "label": "Services", "url": "/#services", "section": "services" },
-    { "label": "Achievements", "url": "/#achievements", "section": "achievements" },
-    { "label": "Projects", "url": "/#projects", "section": "projects" },
-    { "label": "About", "url": "/#about", "section": "about" },
+    { "label": { "pt": "Serviços", "en": "Services" }, "url": "/#services", "section": "services" },
+    { "label": { "pt": "Feitos", "en": "Achievements" }, "url": "/#achievements", "section": "achievements" },
+    { "label": { "pt": "Projetos", "en": "Projects" }, "url": "/#projects", "section": "projects" },
+    { "label": { "pt": "Sobre", "en": "About" }, "url": "/#about", "section": "about" },
     { "label": "Blog", "url": "/#blog", "section": "blog" },
-    { "label": "Resume", "url": "/resume/" }
+    { "label": { "pt": "Currículo", "en": "Resume" }, "url": "/resume/" }
   ],
 
   "social": [

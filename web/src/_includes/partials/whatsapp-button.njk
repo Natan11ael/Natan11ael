@@ -2,8 +2,8 @@
    o canal já aparece e o botão cobriria o formulário. #}
 <a
   class="whatsapp-button"
-  href="{{ site.whatsapp | whatsappUrl(site.lang) }}"
+  href="{{ site.whatsapp | whatsappUrl(lang) }}"
   target="_blank"
   rel="noopener"
-  aria-label="Chat on WhatsApp"
+  aria-label="{{ ui.whatsappButton | t(lang) }}"
   data-whatsapp-button>{% icon "fa:brands/whatsapp" %}</a>

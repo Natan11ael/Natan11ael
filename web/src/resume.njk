@@ -1,17 +1,23 @@
 ---
 layout: layouts/base.njk
-title: Resume
-description: Resume of Natanael de Sousa — Software Engineer.
-permalink: /resume/
+title: { pt: Currículo, en: Resume }
+description:
+  pt: Currículo de Natanael de Sousa, engenharia de software.
+  en: Resume of Natanael de Sousa, Software Engineer.
+pagination: # uma página por idioma
+  data: site.languages
+  size: 1
+  alias: lang
+permalink: "{{ '/resume/' | localUrl(lang) }}"
 ---
 <section class="page-hero">
   <div class="container">
-    <p class="eyebrow">Curriculum</p>
-    <h1 class="page-hero__title">Resume</h1>
-    <p class="page-hero__lead">A structured version is on the way. Meanwhile, view or download the PDF.</p>
+    <p class="eyebrow">{{ site.fullName }}</p>
+    <h1 class="page-hero__title">{{ ui.resume | t(lang) }}</h1>
+    <p class="page-hero__lead">{{ ui.resumeLead | t(lang) }}</p>
     <div class="page-hero__actions">
-      <a class="btn btn--primary" href="{{ site.resume }}" download>Download PDF {% icon "fa:solid/download" %}</a>
-      <a class="btn" href="{{ site.resume }}" target="_blank" rel="noopener">Open in new tab {% icon "fa:solid/up-right-from-square" %}</a>
+      <a class="btn btn--primary" href="{{ site.resume }}" download>{{ ui.downloadPdf | t(lang) }} {% icon "fa:solid/download" %}</a>
+      <a class="btn" href="{{ site.resume }}" target="_blank" rel="noopener">{{ ui.openNewTab | t(lang) }} {% icon "fa:solid/up-right-from-square" %}</a>
     </div>
   </div>
 </section>
@@ -19,6 +25,6 @@ permalink: /resume/
 {# Visualizador embutido: só no tablet/desktop (no celular o PDF abre melhor em nova aba) #}
 <section class="section section--compact pdf-section">
   <div class="container">
-    <iframe class="pdf-viewer" src="{{ site.resume }}" title="Resume (PDF)" loading="lazy"></iframe>
+    <iframe class="pdf-viewer" src="{{ site.resume }}" title="{{ ui.resume | t(lang) }} (PDF)" loading="lazy"></iframe>
   </div>
 </section>

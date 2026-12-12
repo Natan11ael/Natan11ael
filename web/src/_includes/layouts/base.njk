@@ -2,19 +2,22 @@
   Layout raiz: toda página passa por aqui.
 
   Front matter aceito pelas páginas:
+    lang         idioma da página ("pt" ou "en"); vem da paginação por idioma
+    onlyLang     a página só existe nesse idioma
     title        título da aba e das prévias de compartilhamento
     description  resumo para SEO (padrão: site.description)
     bodyClass    classe extra no <body> (ex.: "page-home")
     extraCSS     lista de CSS só daquela página
     extraJS      lista de scripts só daquela página (carregados com defer)
+  title e description aceitam um texto só ou { pt: ..., en: ... }.
 #}
 <!DOCTYPE html>
-<html lang="{{ site.lang }}" class="no-js">
+<html lang="{{ site.locales[lang] }}" class="no-js">
   <head>
     {% include "partials/head.njk" %}
   </head>
   <body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{{ ui.skipToContent | t(lang) }}</a>
 
     {% include "partials/header.njk" %}
 

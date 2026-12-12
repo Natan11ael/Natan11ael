@@ -5,6 +5,9 @@ const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const localized = require("../lib/localized");
+const localUrl = require("../lib/local-url");
+
+const dateLocale = (lang) => (lang === "pt" ? "pt-BR" : "en-US");
 
 module.exports = function (eleventyConfig) {
   // Versão do arquivo na URL: "/assets/css/base.css" -> "/assets/css/base.css?v=1a2b3c4d".
@@ -21,8 +24,16 @@ module.exports = function (eleventyConfig) {
     }
   });
 
-  // Texto no idioma da página: {{ service.title | t(site.lang) }}
+  // Texto no idioma da página: {{ service.title | t(lang) }}
   eleventyConfig.addFilter("t", localized);
+
+  // Link no idioma da página: {{ "/projects/" | localUrl(lang) }}
+  eleventyConfig.addFilter("localUrl", localUrl);
+
+  // Só os itens no idioma da página: {{ collections.posts | ofLang(lang) }}
+  eleventyConfig.addFilter("ofLang", (items = [], lang) =>
+    items.filter((item) => (item.data ?? item).lang === lang),
+  );
 
   // Link do WhatsApp com a mensagem pronta no idioma da página.
   eleventyConfig.addFilter(
@@ -40,9 +51,9 @@ module.exports = function (eleventyConfig) {
     return text.length > length ? `${text.slice(0, length).trim()}…` : text;
   });
 
-  // Data legível no card/post. Ex.: "Aug 1, 2026"
-  eleventyConfig.addFilter("readableDate", (date) =>
-    new Date(date).toLocaleDateString("en-US", {
+  // Data legível no card/post. Ex.: "Aug 1, 2026" ou "1 de ago. de 2026"
+  eleventyConfig.addFilter("readableDate", (date, lang) =>
+    new Date(date).toLocaleDateString(dateLocale(lang), {
       timeZone: "UTC",
       year: "numeric",
       month: "short",
@@ -52,7 +63,7 @@ module.exports = function (eleventyConfig) {
 
   // Mês e ano no idioma da página. Ex.: "Nov 2025" ou "nov. de 2025"
   eleventyConfig.addFilter("monthYear", (date, lang) =>
-    new Date(date).toLocaleDateString(lang === "pt" ? "pt-BR" : "en-US", {
+    new Date(date).toLocaleDateString(dateLocale(lang), {
       timeZone: "UTC",
       year: "numeric",
       month: "short",

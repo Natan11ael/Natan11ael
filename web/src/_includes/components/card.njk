@@ -2,9 +2,11 @@
   Card de conteúdo (projeto ou post do blog).
 
   Uso:
-    {% from "components/card.njk" import card %}
+    {% from "components/card.njk" import card with context %}
     {{ card(item) }}               item = entrada de uma coleção
     {{ card(item, level=2) }}      nível do título (padrão h3)
+
+  "with context" é obrigatório: o card usa lang e ui da página.
 
   O link do título "estica" sobre o card inteiro (.card__link::after), então
   o card todo é clicável sem envolver o <article> num <a>.
@@ -22,13 +24,13 @@
   <div class="card__body">
     <p class="card__meta">
       {%- if item.data.type %}<span class="badge">{{ item.data.type }}</span>{% endif %}
-      <time datetime="{{ date | isoDate }}">{{ date | readableDate }}</time>
+      <time datetime="{{ date | isoDate }}">{{ date | readableDate(lang) }}</time>
     </p>
     <h{{ level }} class="card__title">
-      <a class="card__link" href="{{ item.url }}">{{ item.data.title }}</a>
+      <a class="card__link" href="{{ item.url }}">{{ item.data.title | t(lang) }}</a>
     </h{{ level }}>
-    <p class="card__excerpt">{{ (item.data.description or ("" if item.data.project else item.templateContent)) | excerpt(140) }}</p>
-    <span class="card__more" aria-hidden="true">Read more {% icon "fa:solid/arrow-right" %}</span>
+    <p class="card__excerpt">{{ ((item.data.description | t(lang)) or ("" if item.data.project else item.templateContent)) | excerpt(140) }}</p>
+    <span class="card__more" aria-hidden="true">{{ ui.readMore | t(lang) }} {% icon "fa:solid/arrow-right" %}</span>
   </div>
 </article>
 {% endmacro %}

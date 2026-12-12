@@ -2,22 +2,22 @@
 <footer class="site-footer">
   <div class="site-footer__inner container">
     <div class="site-footer__brand">
-      <a class="logo logo--sm" href="/" aria-label="{{ site.brand }} — home">{{ site.brand }}</a>
-      <p>{{ site.tagline }}</p>
+      <a class="logo logo--sm" href="{{ "/" | localUrl(lang) }}" aria-label="{{ site.brand }} — {{ ui.home | t(lang) }}">{{ site.brand }}</a>
+      <p>{{ site.tagline | t(lang) }}</p>
     </div>
 
     <div class="site-footer__col">
-      <h2 class="site-footer__title">Contact</h2>
+      <h2 class="site-footer__title">{{ ui.contact | t(lang) }}</h2>
       <ul class="link-list">
-        <li><a href="{{ site.whatsapp | whatsappUrl(site.lang) }}" target="_blank" rel="noopener">{% icon "fa:brands/whatsapp" %} WhatsApp</a></li>
+        <li><a href="{{ site.whatsapp | whatsappUrl(lang) }}" target="_blank" rel="noopener">{% icon "fa:brands/whatsapp" %} WhatsApp</a></li>
         <li><a href="mailto:{{ site.email }}">{% icon "fa:solid/envelope" %} {{ site.email }}</a></li>
         <li><a href="tel:{{ site.phone.href }}">{% icon "fa:solid/phone" %} {{ site.phone.display }}</a></li>
-        <li><a href="/resume/">{% icon "fa:solid/file-lines" %} Resume</a></li>
+        <li><a href="{{ "/resume/" | localUrl(lang) }}">{% icon "fa:solid/file-lines" %} {{ ui.resume | t(lang) }}</a></li>
       </ul>
     </div>
 
     <div class="site-footer__col">
-      <h2 class="site-footer__title">Elsewhere</h2>
+      <h2 class="site-footer__title">{{ ui.elsewhere | t(lang) }}</h2>
       <ul class="link-list">
         {%- for item in site.social %}
         <li><a href="{{ item.url }}" target="_blank" rel="noopener">{% icon item.icon %} {{ item.label }}</a></li>
@@ -27,8 +27,8 @@
   </div>
 
   <div class="site-footer__bottom container">
-    <p>&copy; {% year %} {{ site.fullName }}. All rights reserved.</p>
-    <a class="site-footer__top" href="#main">Back to top {% icon "fa:solid/arrow-up" %}</a>
+    <p>&copy; {% year %} {{ site.fullName }}. {{ ui.rights | t(lang) }}</p>
+    <a class="site-footer__top" href="#main">{{ ui.backToTop | t(lang) }} {% icon "fa:solid/arrow-up" %}</a>
   </div>
   <!-- Ícones: Font Awesome Free (CC BY 4.0, fontawesome.com) · Devicon (MIT, devicon.dev) -->
 </footer>

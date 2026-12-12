@@ -1,16 +1,21 @@
 ---
+# O GitHub Pages usa este arquivo para qualquer endereço errado, em qualquer
+# idioma: por isso a página é uma só, com os dois textos.
 layout: layouts/base.njk
-title: Page not found
+title: Página não encontrada
 permalink: 404.html
+lang: pt
+onlyLang: pt
 ---
 <section class="page-hero page-hero--full">
   <div class="container">
-    <p class="eyebrow">Error 404</p>
-    <h1 class="page-hero__title">Page not found</h1>
-    <p class="page-hero__lead">The page you're looking for doesn't exist or was moved.</p>
+    <p class="eyebrow">Erro 404</p>
+    <h1 class="page-hero__title">Página não encontrada</h1>
+    <p class="page-hero__lead">Este endereço não existe ou mudou de lugar.</p>
+    <p class="page-hero__lead" lang="en">Page not found. This address doesn't exist or was moved.</p>
     <div class="page-hero__actions">
-      <a class="btn btn--primary" href="/">{% icon "fa:solid/arrow-left" %} Back to home</a>
-      <a class="btn" href="/projects/">See projects</a>
+      <a class="btn btn--primary" href="/">{% icon "fa:solid/arrow-left" %} Voltar ao início</a>
+      <a class="btn" href="/en/" lang="en">Home in English</a>
     </div>
   </div>
 </section>

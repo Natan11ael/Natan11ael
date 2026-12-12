@@ -1,21 +1,22 @@
 ---
-# Gera /projects/<repositorio>/ para cada projeto autorizado (lib/github-projects.js).
+# Gera /projects/<repositorio>/ e /en/projects/<repositorio>/ para cada projeto
+# autorizado (lib/github-projects.js).
 layout: layouts/post.njk
 pagination:
   data: githubProjects
   size: 1
   alias: project
   addAllPagesToCollections: true
-permalink: "/projects/{{ project.slug }}/"
+permalink: "{{ ('/projects/' + project.slug + '/') | localUrl(project.lang) }}"
 backUrl: /projects/
-backLabel: All projects
+backLabel: { pt: Todos os projetos, en: All projects }
 ---
 {%- if project.client %}
-<p>Made for <strong>{{ project.client }}</strong>, shown with the client's permission.</p>
+<p>{{ ui.madeFor | t(lang) }} <strong>{{ project.client }}</strong>, {{ ui.withPermission | t(lang) }}</p>
 {%- endif %}
 
 {%- if project.highlights.length %}
-<h2>Highlights</h2>
+<h2>{{ ui.highlights | t(lang) }}</h2>
 <ul>
   {%- for highlight in project.highlights %}
   <li>{{ highlight }}</li>
@@ -24,7 +25,7 @@ backLabel: All projects
 {%- endif %}
 
 {%- if project.tech.length %}
-<h2>Technologies</h2>
+<h2>{{ ui.technologies | t(lang) }}</h2>
 <ul class="tag-list">
   {%- for name in project.tech %}
   <li class="badge">{{ name }}</li>
@@ -34,7 +35,7 @@ backLabel: All projects
 
 <p class="post__actions">
   {%- if project.demoUrl %}
-  <a class="btn btn--primary" href="{{ project.demoUrl }}" target="_blank" rel="noopener">Open project {% icon "fa:solid/arrow-right" %}</a>
+  <a class="btn btn--primary" href="{{ project.demoUrl }}" target="_blank" rel="noopener">{{ ui.openProject | t(lang) }} {% icon "fa:solid/arrow-right" %}</a>
   {%- endif %}
-  <a class="btn" href="{{ project.repoUrl }}" target="_blank" rel="noopener">{% icon "fa:brands/github" %} View code</a>
+  <a class="btn" href="{{ project.repoUrl }}" target="_blank" rel="noopener">{% icon "fa:brands/github" %} {{ ui.viewCode | t(lang) }}</a>
 </p>

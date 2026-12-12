@@ -1,36 +1,44 @@
 ---
 layout: layouts/base.njk
 title: Blog
-description: Articles and notes by Natanael de Sousa about C/C++, Python, JavaScript and graphics programming.
-permalink: /blog/
+description:
+  pt: Artigos e anotações de Natanael de Sousa sobre C/C++, Python, JavaScript e programação gráfica.
+  en: Articles and notes by Natanael de Sousa about C/C++, Python, JavaScript and graphics programming.
+pagination: # uma página por idioma
+  data: site.languages
+  size: 1
+  alias: lang
+permalink: "{{ '/blog/' | localUrl(lang) }}"
 extraJS:
   - /assets/js/carousel.js
 ---
-{% from "components/card.njk" import card %}
-{% from "components/carousel.njk" import carousel %}
+{% from "components/card.njk" import card with context %}
+{% from "components/carousel.njk" import carousel with context %}
+
+{% set items = collections.posts | ofLang(lang) %}
 
 <section class="page-hero">
   <div class="container">
     <p class="eyebrow">Blog</p>
-    <h1 class="page-hero__title">Articles &amp; notes</h1>
-    <p class="page-hero__lead">What I'm learning and building — languages, graphics and tools.</p>
+    <h1 class="page-hero__title">{{ ui.blogTitle | t(lang) }}</h1>
+    <p class="page-hero__lead">{{ ui.blogLead | t(lang) }}</p>
   </div>
 </section>
 
 <section class="section section--compact" aria-labelledby="featured-title">
   <div class="container">
-    <h2 class="section-header__title section-header__title--sm" id="featured-title">Featured</h2>
-    {{ carousel(collections.posts | featured(4), "Featured posts") }}
+    <h2 class="section-header__title section-header__title--sm" id="featured-title">{{ ui.featured | t(lang) }}</h2>
+    {{ carousel(items | featured(4), ui.featuredPosts | t(lang)) }}
   </div>
 </section>
 
 <section class="section section--compact" aria-labelledby="all-title">
   <div class="container">
     <h2 class="section-header__title section-header__title--sm" id="all-title">
-      All posts <span class="count">{{ collections.posts.length }}</span>
+      {{ ui.allPosts | t(lang) }} <span class="count">{{ items.length }}</span>
     </h2>
     <div class="card-grid">
-      {%- for item in collections.posts %}
+      {%- for item in items %}
       {{ card(item) }}
       {%- endfor %}
     </div>

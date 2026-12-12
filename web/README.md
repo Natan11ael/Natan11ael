@@ -31,8 +31,10 @@ web/
 │   └── shortcodes.js         {% icon %} (SVG embutido) e {% year %}
 ├── lib/
 │   ├── github-projects.js    coletor: lê os repositórios e aplica a permissão
-│   └── localized.js          escolhe o texto em pt ou en (filtro "t")
-├── test/                     testes do coletor
+│   ├── localized.js          escolhe o texto em pt ou en (filtro "t")
+│   ├── local-url.js          endereço da página em cada idioma (filtro "localUrl")
+│   └── localized-posts.js    gera cada .md nos dois idiomas
+├── test/                     testes do coletor e dos endereços por idioma
 ├── docs/plano-comercial.md   o que foi aprovado e a ordem de produção
 │
 └── src/                      tudo que vira página
@@ -42,6 +44,7 @@ web/
     │   ├── process.json      etapas de "Como eu trabalho" (pt e en)
     │   ├── guarantees.json   garantias ao cliente (pt e en)
     │   ├── quoteForm.json    opções do formulário de orçamento (pt e en)
+    │   ├── ui.json           textos fixos: botões, títulos, campos (pt e en)
     │   ├── githubProjects.js projetos do GitHub autorizados (automático)
     │   ├── skills.json       tecnologias da seção About
     │   └── achievements.json vitrine de feitos que não têm repositório (pt e en)
@@ -69,7 +72,7 @@ web/
     │
     ├── blog/
     │   ├── index.njk         /blog/
-    │   └── posts/            um .md por artigo (+ posts.11tydata.json)
+    │   └── posts/            um .md por artigo (+ posts.11tydata.js)
     ├── projects/
     │   ├── index.njk         /projects/
     │   ├── github.njk        uma página por projeto do GitHub (automático)
@@ -78,6 +81,20 @@ web/
     ├── resume.njk            /resume/
     └── 404.njk               página de erro
 ```
+
+## Idiomas
+
+Português fica no endereço principal (`/projects/`) e inglês em `/en/`
+(`/en/projects/`). Cada página é um arquivo só, gerado uma vez por idioma.
+
+- **Textos fixos** (botões, títulos): `src/_data/ui.json`, sempre com `pt` e `en`.
+- **Nos templates**: `{{ ui.contact | t(lang) }}` para textos e
+  `{{ "/projects/" | localUrl(lang) }}` para links.
+- **Componentes**: importe com `with context`, para a macro saber o idioma:
+  `{% from "components/card.njk" import card with context %}`.
+- **Artigos e projetos manuais** saem nos dois idiomas. `title` e `description`
+  aceitam `{ pt: ..., en: ... }`. Se o texto existe só em português, ponha
+  `onlyLang: pt` e ele não aparece no site em inglês.
 
 ## Contato
 
@@ -152,6 +169,7 @@ type: GAME            # aparece como etiqueta (GAME, APP, API, AI, OS...)
 image: /assets/img/projects/nome.png   # opcional (capa); sem ela usa a capa padrão
 featured: true        # opcional: aparece primeiro nos destaques
 description: Frase curta que aparece abaixo do título.   # opcional
+onlyLang: pt          # opcional: não aparece no outro idioma
 ---
 
 Texto em Markdown...
@@ -172,7 +190,7 @@ minúsculas com hífen: o nome vira a URL.
 - **Links**: sempre a partir da raiz (`/projects/`, `/assets/...`). O prefixo
   `/Natan11ael/` é adicionado no build — não escreva ele à mão.
 - **Dois idiomas**: textos `{ "pt": "...", "en": "..." }` passam pelo filtro
-  `t`: `{{ service.title | t(site.lang) }}`. Edite sempre os dois.
+  `t`: `{{ service.title | t(lang) }}`. Edite sempre os dois.
 - **CSS (BEM simplificado)**: `.bloco`, `.bloco__parte`, `.bloco--variação`,
   `.is-estado` (classes ligadas/desligadas pelo JS). Cores e medidas só via
   variáveis de `tokens.css`.

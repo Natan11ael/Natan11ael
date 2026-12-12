@@ -2,25 +2,21 @@
  * Formulário de contato:
  *   1. Envia para o Formspree sem sair da página e mostra o resultado
  *      (enviando / enviado / erro) ao lado do botão.
+ *      As mensagens vêm dos atributos data-sending, data-sent e data-error do
+ *      <form>, no idioma da página.
  *   2. Links com data-project-type="Sites" já deixam essa opção escolhida.
  *
  * Sem JS, o formulário é enviado normalmente e o Formspree exibe a própria
  * página de confirmação.
  */
 (() => {
-    const MESSAGES = {
-        sending: "Sending…",
-        success: "Request sent! I'll get back to you soon.",
-        error: "Couldn't send right now. Please try again or email me directly.",
-    };
-
     document.querySelectorAll("[data-contact-form]").forEach((form) => {
         const status = form.querySelector("[data-form-status]");
         const button = form.querySelector('button[type="submit"]');
 
         const setStatus = (state) => {
             status.dataset.state = state;
-            status.textContent = MESSAGES[state];
+            status.textContent = form.dataset[state];
         };
 
         form.addEventListener("submit", async (event) => {
@@ -37,7 +33,7 @@
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
                 form.reset();
-                setStatus("success");
+                setStatus("sent");
             } catch {
                 setStatus("error");
             } finally {

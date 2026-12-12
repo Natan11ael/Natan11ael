@@ -1,10 +1,10 @@
 {#- Conteúdo do <head>: metadados, SEO, prévias de compartilhamento e CSS. -#}
-{%- if title and title != "Home" -%}
-  {%- set pageTitle = title + " · " + site.brand -%}
+{%- if title -%}
+  {%- set pageTitle = (title | t(lang)) + " · " + site.brand -%}
 {%- else -%}
   {%- set pageTitle = site.brand + " · " + site.fullName -%}
 {%- endif -%}
-{%- set pageDescription = description or site.description -%}
+{%- set pageDescription = (description | t(lang)) or (site.description | t(lang)) -%}
 {%- set pageUrl = site.url + page.url -%}
 
 <meta charset="UTF-8" />
@@ -12,6 +12,12 @@
 <title>{{ pageTitle }}</title>
 <meta name="description" content="{{ pageDescription }}" />
 <link rel="canonical" href="{{ pageUrl }}" />
+{#- Mostra ao Google que as versões em cada idioma são a mesma página #}
+{%- if page.url and not onlyLang %}
+  {%- for code in site.languages %}
+<link rel="alternate" hreflang="{{ site.locales[code] }}" href="{{ site.url }}{{ page.url | localUrl(code) }}" />
+  {%- endfor %}
+{%- endif %}
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)" />
 <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
@@ -19,6 +25,7 @@
 {# Prévia ao compartilhar o link (WhatsApp, LinkedIn, Discord...) #}
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="{{ site.brand }}" />
+<meta property="og:locale" content="{{ 'pt_BR' if lang == 'pt' else 'en_US' }}" />
 <meta property="og:title" content="{{ pageTitle }}" />
 <meta property="og:description" content="{{ pageDescription }}" />
 <meta property="og:url" content="{{ pageUrl }}" />

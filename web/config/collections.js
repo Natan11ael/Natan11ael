@@ -10,7 +10,7 @@ const byNewest = (a, b) => b.date - a.date;
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.addCollection("posts", (api) =>
-    api.getFilteredByGlob("src/blog/posts/*.md").sort(byNewest),
+    api.getFilteredByGlob("src/blog/posts/*.md").filter((item) => item.url).sort(byNewest),
   );
 
   eleventyConfig.addCollection("projects", (api) => [

@@ -4,6 +4,7 @@ const field = (name) => (data) => data.project?.[name];
 
 module.exports = {
   eleventyComputed: {
+    lang: field("lang"),
     title: field("title"),
     description: field("description"),
     type: field("type"),

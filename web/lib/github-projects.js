@@ -49,9 +49,10 @@ function permission(manifest) {
 }
 
 /** Junta os dados do repositório com os do portfolio.json. */
-function toProject(repo, manifest, lang = "en") {
+function toProject(repo, manifest, lang) {
   const cover = typeof manifest.cover === "string" ? manifest.cover : null;
   return {
+    lang,
     slug: slugify(repo.name),
     title: localized(manifest.title, lang) || repo.name,
     type: typeof manifest.type === "string" ? manifest.type : "PROJECT",
@@ -71,19 +72,20 @@ function toProject(repo, manifest, lang = "en") {
 }
 
 /**
- * Monta a lista de projetos autorizados, do atualizado mais recentemente ao mais antigo.
+ * Monta a lista de projetos autorizados, do atualizado mais recentemente ao
+ * mais antigo. Cada projeto aparece uma vez por idioma (campo `lang`).
  *
  * listRepos()        -> repositórios no formato da API do GitHub
  * readManifest(repo) -> texto do portfolio.json, ou null se não existir
  */
-async function collectProjects({ listRepos, readManifest, lang, log = () => {} }) {
+async function collectProjects({ listRepos, readManifest, languages, log = () => {} }) {
   // Fork copia os arquivos do original, inclusive a permissão: não vale como autorização.
   const repos = (await listRepos()).filter((repo) => !repo.private && !repo.fork);
 
   const projects = await Promise.all(
     repos.map(async (repo) => {
       const text = await readManifest(repo);
-      if (text === null) return null;
+      if (text === null) return [];
 
       let manifest = null;
       try {
@@ -95,13 +97,13 @@ async function collectProjects({ listRepos, readManifest, lang, log = () => {} }
       const { allowed, reason } = permission(manifest);
       if (!allowed) {
         log(`${repo.name}: fora do site, ${reason}`);
-        return null;
+        return [];
       }
-      return toProject(repo, manifest, lang);
+      return languages.map((lang) => toProject(repo, manifest, lang));
     }),
   );
 
-  return projects.filter(Boolean).sort((a, b) => b.updated - a.updated);
+  return projects.flat().sort((a, b) => b.updated - a.updated);
 }
 
 /** Lista todos os repositórios públicos do usuário (com cache de 1h em .cache/). */

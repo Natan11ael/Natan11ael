@@ -1,7 +1,10 @@
 ---
 layout: layouts/base.njk
-title: Home
-permalink: /
+pagination: # uma página por idioma
+  data: site.languages
+  size: 1
+  alias: lang
+permalink: "{{ '/' | localUrl(lang) }}"
 bodyClass: page-home
 extraCSS:
   - /assets/css/pages/home.css
@@ -10,24 +13,24 @@ extraJS:
   - /assets/js/contact-form.js
 ---
 {% from "components/section-header.njk" import sectionHeader %}
-{% from "components/carousel.njk" import carousel %}
+{% from "components/carousel.njk" import carousel with context %}
 {% from "components/contact-card.njk" import contactCard %}
-{% from "components/achievement-card.njk" import achievementCard %}
+{% from "components/achievement-card.njk" import achievementCard with context %}
 
 {# Hero ------------------------------------------------------------------- #}
 <section id="home" class="hero" aria-labelledby="hero-title">
   <div class="hero__grid container">
     <div class="hero__text">
-      <p class="eyebrow">{{ site.fullName }} · {{ site.role }}</p>
+      <p class="eyebrow">{{ site.fullName }} · {{ site.role | t(lang) }}</p>
       <h1 class="hero__title" id="hero-title">{{ site.brand }}</h1>
-      <p class="hero__lead">{{ site.tagline }}</p>
+      <p class="hero__lead">{{ site.tagline | t(lang) }}</p>
 
       <div class="hero__actions">
-        <a class="btn btn--primary" href="#projects">View projects {% icon "fa:solid/arrow-right" %}</a>
-        <a class="btn" href="#contact">Get in touch</a>
+        <a class="btn btn--primary" href="#projects">{{ ui.viewProjects | t(lang) }} {% icon "fa:solid/arrow-right" %}</a>
+        <a class="btn" href="#contact">{{ ui.getInTouch | t(lang) }}</a>
       </div>
 
-      <ul class="social-list" aria-label="Social links">
+      <ul class="social-list" aria-label="{{ ui.socialLinks | t(lang) }}">
         {%- for item in site.social %}
         <li>
           <a class="social-list__link" href="{{ item.url }}" target="_blank" rel="noopener" aria-label="{{ item.label }}">{% icon item.icon %}</a>
@@ -40,7 +43,7 @@ extraJS:
       <img
         class="hero__photo"
         src="/assets/img/me.png"
-        alt="Photo of {{ site.fullName }}"
+        alt="{{ ui.photoOf | t(lang) }} {{ site.fullName }}"
         eleventy:widths="320,640"
         sizes="(max-width: 720px) 14rem, 20rem"
         loading="eager"
@@ -48,30 +51,30 @@ extraJS:
     </figure>
   </div>
 
-  <a class="hero__scroll" href="#services" aria-label="Scroll to Services">{% icon "fa:solid/arrow-down" %}</a>
+  <a class="hero__scroll" href="#services" aria-label="{{ ui.scrollToServices | t(lang) }}">{% icon "fa:solid/arrow-down" %}</a>
 </section>
 
 {# 01 · Serviços (textos em _data/services.json) ----------------------------
    Clicar num serviço leva ao formulário já com ele escolhido (contact-form.js). #}
 <section id="services" class="section" aria-labelledby="services-title">
   <div class="container">
-    {{ sectionHeader("01", "Services", id="services-title") }}
+    {{ sectionHeader("01", ui.services | t(lang), id="services-title") }}
 
     <ul class="services">
       {%- for service in services %}
       <li class="service">
         <span class="service__icon">{% icon service.icon %}</span>
         <h3 class="service__title">
-          <a class="service__link" href="#contact" data-project-type="{{ service.title.pt }}">{{ service.title | t(site.lang) }}</a>
+          <a class="service__link" href="#contact" data-project-type="{{ service.title.pt }}">{{ service.title | t(lang) }}</a>
         </h3>
-        <p class="service__description">{{ service.description | t(site.lang) }}</p>
-        <p class="service__audience"><span>For</span> {{ service.audience | t(site.lang) }}</p>
+        <p class="service__description">{{ service.description | t(lang) }}</p>
+        <p class="service__audience"><span>{{ ui.for | t(lang) }}</span> {{ service.audience | t(lang) }}</p>
       </li>
       {%- endfor %}
       <li class="service service--quote">
-        <h3 class="service__title">Price on request</h3>
-        <p class="service__description">Every project is different. Tell me what you need and I'll reply with a proposal.</p>
-        <a class="btn btn--primary" href="#contact">Ask for a quote {% icon "fa:solid/arrow-right" %}</a>
+        <h3 class="service__title">{{ ui.priceOnRequest | t(lang) }}</h3>
+        <p class="service__description">{{ ui.priceText | t(lang) }}</p>
+        <a class="btn btn--primary" href="#contact">{{ ui.askQuote | t(lang) }} {% icon "fa:solid/arrow-right" %}</a>
       </li>
     </ul>
   </div>
@@ -82,13 +85,13 @@ extraJS:
    entra sozinho quando o portfolio.json dele tem "result". #}
 <section id="achievements" class="section" aria-labelledby="achievements-title">
   <div class="container">
-    {{ sectionHeader("02", "Achievements", lead="What I delivered, what came out of it, and how to get something similar.", id="achievements-title") }}
+    {{ sectionHeader("02", ui.achievements | t(lang), lead=ui.achievementsLead | t(lang), id="achievements-title") }}
 
     <ul class="achievements">
       {%- for item in achievements %}
-      {{ achievementCard(item, site.lang) }}
+      {{ achievementCard(item) }}
       {%- endfor %}
-      {%- for project in githubProjects %}
+      {%- for project in githubProjects | ofLang(lang) %}
         {%- if project.result %}
       {{ achievementCard({
         type: project.type,
@@ -99,8 +102,8 @@ extraJS:
         tech: project.tech,
         result: project.result,
         service: project.service,
-        url: "/projects/" + project.slug + "/"
-      }, site.lang) }}
+        url: ("/projects/" + project.slug + "/") | localUrl(lang)
+      }) }}
         {%- endif %}
       {%- endfor %}
     </ul>
@@ -111,23 +114,23 @@ extraJS:
 <section id="projects" class="section" aria-labelledby="projects-title">
   <div class="container">
     <div class="section-heading-row">
-      {{ sectionHeader("03", "Featured projects", id="projects-title") }}
-      <a class="btn" href="/projects/">View all {% icon "fa:solid/arrow-right" %}</a>
+      {{ sectionHeader("03", ui.featuredProjects | t(lang), id="projects-title") }}
+      <a class="btn" href="{{ "/projects/" | localUrl(lang) }}">{{ ui.viewAll | t(lang) }} {% icon "fa:solid/arrow-right" %}</a>
     </div>
-    {{ carousel(collections.projects | featured(6), "Featured projects") }}
+    {{ carousel(collections.projects | ofLang(lang) | featured(6), ui.featuredProjects | t(lang)) }}
   </div>
 </section>
 
 {# 04 · Como eu trabalho (textos em _data/process.json) -------------------- #}
 <section id="process" class="section" aria-labelledby="process-title">
   <div class="container">
-    {{ sectionHeader("04", "How I work", id="process-title") }}
+    {{ sectionHeader("04", ui.process | t(lang), id="process-title") }}
 
     <ol class="process">
       {%- for step in process %}
       <li class="process__step">
-        <h3 class="process__title">{{ step.title | t(site.lang) }}</h3>
-        <p class="process__description">{{ step.description | t(site.lang) }}</p>
+        <h3 class="process__title">{{ step.title | t(lang) }}</h3>
+        <p class="process__description">{{ step.description | t(lang) }}</p>
       </li>
       {%- endfor %}
     </ol>
@@ -137,15 +140,15 @@ extraJS:
 {# 05 · Garantias (textos em _data/guarantees.json) ------------------------ #}
 <section id="guarantees" class="section" aria-labelledby="guarantees-title">
   <div class="guarantees container">
-    {{ sectionHeader("05", "What I guarantee", id="guarantees-title") }}
+    {{ sectionHeader("05", ui.guarantees | t(lang), id="guarantees-title") }}
 
     <ul class="guarantees__list">
       {%- for item in guarantees %}
       <li class="guarantee">
         <span class="guarantee__icon">{% icon "fa:solid/check" %}</span>
         <div>
-          <h3 class="guarantee__title">{{ item.title | t(site.lang) }}</h3>
-          <p class="guarantee__description">{{ item.description | t(site.lang) }}</p>
+          <h3 class="guarantee__title">{{ item.title | t(lang) }}</h3>
+          <p class="guarantee__description">{{ item.description | t(lang) }}</p>
         </div>
       </li>
       {%- endfor %}
@@ -156,10 +159,27 @@ extraJS:
 {# 06 · About -------------------------------------------------------------- #}
 <section id="about" class="section" aria-labelledby="about-title">
   <div class="container">
-    {{ sectionHeader("06", "About", id="about-title") }}
+    {{ sectionHeader("06", ui.about | t(lang), id="about-title") }}
 
     <div class="about">
       <div class="about__text">
+        {%- if lang == "pt" %}
+        <p>
+          Olá! Eu sou <strong>Natanael</strong> e desenvolvo software na
+          {{ site.brand }}. Gosto de resolver problemas com código. Hoje meu
+          foco é full-stack: transformar ideias em telas que funcionam e em
+          sistemas eficientes por trás delas.
+        </p>
+        <p>
+          Comecei com C/C++ e hoje também trabalho com Python, JavaScript e SQL,
+          sempre buscando código limpo e bom desempenho.
+        </p>
+        <p>
+          Também uso <strong>inteligência artificial</strong> no dia a dia para
+          acelerar o desenvolvimento, da escrita do código à arquitetura do
+          sistema.
+        </p>
+        {%- else %}
         <p>
           Hello! I am <strong>Natanael</strong>, the developer behind
           {{ site.brand }}, passionate about solving problems through code. My current focus is on the
@@ -177,9 +197,10 @@ extraJS:
           prompt engineering and automation to optimize code generation and
           system architecture.
         </p>
+        {%- endif %}
       </div>
 
-      <ul class="skill-grid" aria-label="Tech stack">
+      <ul class="skill-grid" aria-label="{{ ui.techStack | t(lang) }}">
         {%- for skill in skills %}
         <li class="skill">
           <span class="skill__icon">{% icon skill.icon %}</span>
@@ -195,10 +216,10 @@ extraJS:
 <section id="blog" class="section" aria-labelledby="blog-title">
   <div class="container">
     <div class="section-heading-row">
-      {{ sectionHeader("07", "Featured posts", id="blog-title") }}
-      <a class="btn" href="/blog/">View all {% icon "fa:solid/arrow-right" %}</a>
+      {{ sectionHeader("07", ui.featuredPosts | t(lang), id="blog-title") }}
+      <a class="btn" href="{{ "/blog/" | localUrl(lang) }}">{{ ui.viewAll | t(lang) }} {% icon "fa:solid/arrow-right" %}</a>
     </div>
-    {{ carousel(collections.posts | featured(4), "Featured posts") }}
+    {{ carousel(collections.posts | ofLang(lang) | featured(4), ui.featuredPosts | t(lang)) }}
   </div>
 </section>
 
@@ -207,77 +228,78 @@ extraJS:
    assim que chegam no e-mail. Opções em _data/quoteForm.json. #}
 {% macro quoteOptions(options) %}
   {%- for option in options %}
-              <option value="{{ option.pt }}">{{ option | t(site.lang) }}</option>
+              <option value="{{ option.pt }}">{{ option | t(lang) }}</option>
   {%- endfor %}
 {% endmacro %}
 <section id="contact" class="section" aria-labelledby="contact-title">
   <div class="container">
-    {{ sectionHeader("08", "Contact", lead="Tell me about your project in the form, or use the channel you prefer.", id="contact-title") }}
+    {{ sectionHeader("08", ui.contact | t(lang), lead=ui.contactLead | t(lang), id="contact-title") }}
 
     <div class="contact">
       <ul class="contact__list">
-        {{ contactCard("fa:brands/whatsapp", "WhatsApp", "Start a chat", site.whatsapp | whatsappUrl(site.lang), external=true) }}
+        {{ contactCard("fa:brands/whatsapp", "WhatsApp", ui.startChat | t(lang), site.whatsapp | whatsappUrl(lang), external=true) }}
         {%- if site.booking %}
-        {{ contactCard("fa:solid/calendar-check", "Video call", "Pick a time", site.booking, external=true) }}
+        {{ contactCard("fa:solid/calendar-check", ui.videoCall | t(lang), ui.pickTime | t(lang), site.booking, external=true) }}
         {%- endif %}
-        {{ contactCard("fa:solid/phone", "Phone", site.phone.display, "tel:" + site.phone.href) }}
-        {{ contactCard("fa:solid/envelope", "Email", site.email, "mailto:" + site.email) }}
+        {{ contactCard("fa:solid/phone", ui.phone | t(lang), site.phone.display, "tel:" + site.phone.href) }}
+        {{ contactCard("fa:solid/envelope", ui.email | t(lang), site.email, "mailto:" + site.email) }}
         {%- for item in site.social %}
           {%- if item.label == "LinkedIn" %}
-        {{ contactCard(item.icon, item.label, "View profile", item.url, external=true) }}
+        {{ contactCard(item.icon, item.label, ui.viewProfile | t(lang), item.url, external=true) }}
           {%- endif %}
         {%- endfor %}
       </ul>
 
-      <form class="form" action="{{ site.contactForm }}" method="POST" data-contact-form>
+      <form class="form" action="{{ site.contactForm }}" method="POST" data-contact-form
+        data-sending="{{ ui.sending | t(lang) }}" data-sent="{{ ui.sent | t(lang) }}" data-error="{{ ui.sendError | t(lang) }}">
         <input type="hidden" name="_subject" value="Pedido pelo site da {{ site.brand }}" />
 
         <div class="form__row">
           <label class="field">
-            <span class="field__label">Name</span>
+            <span class="field__label">{{ ui.fieldName | t(lang) }}</span>
             <input class="field__input" type="text" name="name" autocomplete="name" required />
           </label>
           <label class="field">
-            <span class="field__label">Email</span>
+            <span class="field__label">{{ ui.email | t(lang) }}</span>
             <input class="field__input" type="email" name="email" autocomplete="email" required />
           </label>
         </div>
         <label class="field">
-          <span class="field__label">What do you need?</span>
+          <span class="field__label">{{ ui.fieldType | t(lang) }}</span>
           <select class="field__input" name="tipo_de_projeto" required data-project-type-field>
-            <option value="">Choose an option</option>
+            <option value="">{{ ui.chooseOption | t(lang) }}</option>
             {%- for service in services %}
-            <option value="{{ service.title.pt }}">{{ service.title | t(site.lang) }}</option>
+            <option value="{{ service.title.pt }}">{{ service.title | t(lang) }}</option>
             {%- endfor %}
             {{- quoteOptions(quoteForm.extraTypes) }}
           </select>
         </label>
         <div class="form__row">
           <label class="field">
-            <span class="field__label">Deadline (optional)</span>
+            <span class="field__label">{{ ui.fieldDeadline | t(lang) }}</span>
             <select class="field__input" name="prazo">
-              <option value="">Choose an option</option>
+              <option value="">{{ ui.chooseOption | t(lang) }}</option>
               {{- quoteOptions(quoteForm.deadlines) }}
             </select>
           </label>
           <label class="field">
-            <span class="field__label">Budget (optional)</span>
+            <span class="field__label">{{ ui.fieldBudget | t(lang) }}</span>
             <select class="field__input" name="faixa_de_valor">
-              <option value="">Choose an option</option>
+              <option value="">{{ ui.chooseOption | t(lang) }}</option>
               {{- quoteOptions(quoteForm.budgets) }}
             </select>
           </label>
         </div>
         <label class="field">
-          <span class="field__label">Message</span>
-          <textarea class="field__input" name="message" rows="5" placeholder="What is the project for, and what should it do?" required></textarea>
+          <span class="field__label">{{ ui.fieldMessage | t(lang) }}</span>
+          <textarea class="field__input" name="message" rows="5" placeholder="{{ ui.messagePlaceholder | t(lang) }}" required></textarea>
         </label>
 
         {# Anti-spam do Formspree: campo invisível que só robôs preenchem #}
         <input class="visually-hidden" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
         <div class="form__footer">
-          <button class="btn btn--primary" type="submit">Send request {% icon "fa:solid/paper-plane" %}</button>
+          <button class="btn btn--primary" type="submit">{{ ui.sendRequest | t(lang) }} {% icon "fa:solid/paper-plane" %}</button>
           <p class="form__status" role="status" aria-live="polite" data-form-status></p>
         </div>
       </form>

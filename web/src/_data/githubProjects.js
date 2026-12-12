@@ -11,10 +11,10 @@ module.exports = async function () {
     const projects = await collectProjects({
       listRepos: () => listRepos(site.githubUser, process.env.GITHUB_TOKEN),
       readManifest,
-      lang: site.lang,
+      languages: site.languages,
       log,
     });
-    log(`${projects.length} autorizado(s) a aparecer`);
+    log(`${projects.length / site.languages.length} autorizado(s) a aparecer`);
     return projects;
   } catch (error) {
     // No deploy, falhar mantém no ar a última versão boa, em vez de publicar

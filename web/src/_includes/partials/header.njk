@@ -3,11 +3,13 @@
   - Desktop: links em linha + botão "Contact".
   - Celular/tablet (<= 960px): os links viram um painel aberto pelo botão de
     menu (assets/js/main.js). Sem JS, o menu continua visível e rolável.
+  - O botão de idioma leva à mesma página no outro idioma (ou ao início, se
+    ela só existir em um) e fica sempre visível, também no celular.
   - Na Home, o link da seção visível fica destacado (scrollspy em main.js).
 #}
 <header class="site-header" data-site-header>
   <div class="site-header__inner container">
-    <a class="logo" href="/" aria-label="{{ site.brand }} — home">{{ site.brand }}</a>
+    <a class="logo" href="{{ "/" | localUrl(lang) }}" aria-label="{{ site.brand }} — {{ ui.home | t(lang) }}">{{ site.brand }}</a>
 
     <button
       class="nav-toggle"
@@ -16,23 +18,36 @@
       aria-controls="site-nav"
       data-nav-toggle>
       <span class="nav-toggle__bar" aria-hidden="true"></span>
-      <span class="visually-hidden">Menu</span>
+      <span class="visually-hidden">{{ ui.menu | t(lang) }}</span>
     </button>
 
-    <nav id="site-nav" class="site-nav" aria-label="Primary" data-site-nav>
+    <nav id="site-nav" class="site-nav" aria-label="{{ ui.mainNav | t(lang) }}" data-site-nav>
       <ul class="site-nav__list">
         {%- for item in site.nav %}
-          {%- set isCurrent = page.url == item.url or (item.section and (page.url or "").startsWith("/" + item.section + "/")) %}
+          {%- set itemUrl = item.url | localUrl(lang) %}
+          {%- set sectionUrl = ("/" + item.section + "/") | localUrl(lang) %}
+          {%- set isCurrent = page.url == itemUrl or (item.section and (page.url or "").startsWith(sectionUrl)) %}
         <li>
           <a
             class="site-nav__link"
-            href="{{ item.url }}"
+            href="{{ itemUrl }}"
             {%- if item.section %} data-section="{{ item.section }}"{% endif %}
-            {%- if isCurrent %} aria-current="page"{% endif %}>{{ item.label }}</a>
+            {%- if isCurrent %} aria-current="page"{% endif %}>{{ item.label | t(lang) }}</a>
         </li>
         {%- endfor %}
       </ul>
-      <a class="btn btn--primary btn--sm site-nav__cta" href="/#contact">Contact</a>
+      <a class="btn btn--primary btn--sm site-nav__cta" href="{{ "/#contact" | localUrl(lang) }}">{{ ui.contact | t(lang) }}</a>
     </nav>
+
+    {%- for code in site.languages %}
+      {%- if code != lang %}
+    <a
+      class="lang-switch"
+      href="{{ ("/" if onlyLang else page.url) | localUrl(code) }}"
+      hreflang="{{ site.locales[code] }}"
+      lang="{{ site.locales[code] }}"
+      aria-label="{{ code | upper }}: {{ ui.switchLanguage | t(lang) }}">{{ code | upper }}</a>
+      {%- endif %}
+    {%- endfor %}
   </div>
 </header>

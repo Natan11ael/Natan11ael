@@ -1,0 +1,110 @@
+{
+  "skipToContent": { "pt": "Pular para o conteúdo", "en": "Skip to content" },
+  "home": { "pt": "início", "en": "home" },
+  "menu": { "pt": "Menu", "en": "Menu" },
+  "mainNav": { "pt": "Principal", "en": "Primary" },
+  "switchLanguage": { "pt": "Read this site in English", "en": "Ver este site em português" },
+  "backToTop": { "pt": "Voltar ao topo", "en": "Back to top" },
+  "elsewhere": { "pt": "Redes", "en": "Elsewhere" },
+  "rights": { "pt": "Todos os direitos reservados.", "en": "All rights reserved." },
+  "whatsappButton": { "pt": "Conversar pelo WhatsApp", "en": "Chat on WhatsApp" },
+
+  "viewProjects": { "pt": "Ver projetos", "en": "View projects" },
+  "getInTouch": { "pt": "Falar comigo", "en": "Get in touch" },
+  "socialLinks": { "pt": "Redes sociais", "en": "Social links" },
+  "photoOf": { "pt": "Foto de", "en": "Photo of" },
+  "scrollToServices": { "pt": "Ir para Serviços", "en": "Scroll to Services" },
+
+  "services": { "pt": "Serviços", "en": "Services" },
+  "for": { "pt": "Para", "en": "For" },
+  "priceOnRequest": { "pt": "Preço sob consulta", "en": "Price on request" },
+  "priceText": {
+    "pt": "Cada projeto é diferente. Conte o que você precisa e eu respondo com uma proposta.",
+    "en": "Every project is different. Tell me what you need and I'll reply with a proposal."
+  },
+  "askQuote": { "pt": "Pedir orçamento", "en": "Ask for a quote" },
+
+  "achievements": { "pt": "Feitos", "en": "Achievements" },
+  "achievementsLead": {
+    "pt": "O que entreguei, o que resultou disso e como ter algo parecido.",
+    "en": "What I delivered, what came out of it, and how to get something similar."
+  },
+  "delivered": { "pt": "O que foi entregue", "en": "What was delivered" },
+  "result": { "pt": "Resultado", "en": "Result" },
+  "wantSimilar": { "pt": "Quero algo assim", "en": "I want something like this" },
+
+  "projects": { "pt": "Projetos", "en": "Projects" },
+  "projectsLead": {
+    "pt": "Jogos, aplicativos, ferramentas e experimentos que eu fiz.",
+    "en": "Games, apps, tools and experiments I've built."
+  },
+  "featuredProjects": { "pt": "Projetos em destaque", "en": "Featured projects" },
+  "allProjects": { "pt": "Todos os projetos", "en": "All projects" },
+  "featured": { "pt": "Destaques", "en": "Featured" },
+  "viewAll": { "pt": "Ver todos", "en": "View all" },
+  "readMore": { "pt": "Ver mais", "en": "Read more" },
+  "previous": { "pt": "Anterior", "en": "Previous" },
+  "next": { "pt": "Próximo", "en": "Next" },
+  "goTo": { "pt": "Ir para", "en": "Go to" },
+  "of": { "pt": "de", "en": "of" },
+  "carousel": { "pt": "carrossel", "en": "carousel" },
+  "slide": { "pt": "item", "en": "slide" },
+
+  "madeFor": { "pt": "Feito para", "en": "Made for" },
+  "withPermission": { "pt": "exibido com a permissão do cliente.", "en": "shown with the client's permission." },
+  "highlights": { "pt": "Destaques", "en": "Highlights" },
+  "technologies": { "pt": "Tecnologias", "en": "Technologies" },
+  "openProject": { "pt": "Abrir projeto", "en": "Open project" },
+  "viewCode": { "pt": "Ver código", "en": "View code" },
+
+  "process": { "pt": "Como eu trabalho", "en": "How I work" },
+  "guarantees": { "pt": "O que eu garanto", "en": "What I guarantee" },
+  "about": { "pt": "Sobre", "en": "About" },
+  "techStack": { "pt": "Tecnologias que uso", "en": "Tech stack" },
+
+  "featuredPosts": { "pt": "Artigos em destaque", "en": "Featured posts" },
+  "allPosts": { "pt": "Todos os artigos", "en": "All posts" },
+  "blogTitle": { "pt": "Artigos e anotações", "en": "Articles and notes" },
+  "blogLead": {
+    "pt": "O que estou aprendendo e construindo: linguagens, gráficos e ferramentas.",
+    "en": "What I'm learning and building: languages, graphics and tools."
+  },
+
+  "resume": { "pt": "Currículo", "en": "Resume" },
+  "resumeLead": {
+    "pt": "Veja aqui ou baixe o PDF.",
+    "en": "View it here or download the PDF."
+  },
+  "downloadPdf": { "pt": "Baixar PDF", "en": "Download PDF" },
+  "openNewTab": { "pt": "Abrir em nova aba", "en": "Open in new tab" },
+
+  "contact": { "pt": "Contato", "en": "Contact" },
+  "contactLead": {
+    "pt": "Conte sobre o seu projeto no formulário ou use o canal que preferir.",
+    "en": "Tell me about your project in the form, or use the channel you prefer."
+  },
+  "startChat": { "pt": "Iniciar conversa", "en": "Start a chat" },
+  "videoCall": { "pt": "Chamada de vídeo", "en": "Video call" },
+  "pickTime": { "pt": "Escolher horário", "en": "Pick a time" },
+  "phone": { "pt": "Telefone", "en": "Phone" },
+  "email": { "pt": "E-mail", "en": "Email" },
+  "viewProfile": { "pt": "Ver perfil", "en": "View profile" },
+
+  "fieldName": { "pt": "Nome", "en": "Name" },
+  "fieldType": { "pt": "Do que você precisa?", "en": "What do you need?" },
+  "fieldDeadline": { "pt": "Prazo (opcional)", "en": "Deadline (optional)" },
+  "fieldBudget": { "pt": "Faixa de valor (opcional)", "en": "Budget (optional)" },
+  "fieldMessage": { "pt": "Mensagem", "en": "Message" },
+  "chooseOption": { "pt": "Escolha uma opção", "en": "Choose an option" },
+  "messagePlaceholder": {
+    "pt": "Para que serve o projeto e o que ele precisa fazer?",
+    "en": "What is the project for, and what should it do?"
+  },
+  "sendRequest": { "pt": "Enviar pedido", "en": "Send request" },
+  "sending": { "pt": "Enviando…", "en": "Sending…" },
+  "sent": { "pt": "Pedido enviado! Respondo em breve.", "en": "Request sent! I'll get back to you soon." },
+  "sendError": {
+    "pt": "Não foi possível enviar agora. Tente de novo ou me escreva por e-mail.",
+    "en": "Couldn't send right now. Please try again or email me directly."
+  }
+}

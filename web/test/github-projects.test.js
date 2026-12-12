@@ -20,6 +20,7 @@ const repo = (name, extra = {}) => ({
 // manifests: { nomeDoRepo: objeto | texto }. Ausente = repositório sem portfolio.json.
 const collect = (repos, manifests, options = {}) =>
   collectProjects({
+    languages: ["en"],
     listRepos: async () => repos,
     readManifest: async ({ name }) => {
       if (!(name in manifests)) return null;
@@ -80,8 +81,8 @@ test("usa os dados do repositório quando o portfolio.json só autoriza", async 
 
 test("texto em dois idiomas e capa dentro do repositório", async () => {
   const manifest = { show: true, summary: { pt: "Olá", en: "Hello" }, cover: "./docs/capa 1.png" };
-  const [pt] = await collect([repo("app")], { app: manifest }, { lang: "pt" });
-  const [en] = await collect([repo("app")], { app: manifest }, { lang: "en" });
+  const [pt, en] = await collect([repo("app")], { app: manifest }, { languages: ["pt", "en"] });
+  assert.deepEqual([pt.lang, en.lang], ["pt", "en"]);
   assert.equal(pt.description, "Olá");
   assert.equal(en.description, "Hello");
   assert.equal(en.image, "https://raw.githubusercontent.com/dono/app/main/docs/capa%201.png");

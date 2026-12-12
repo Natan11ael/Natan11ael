@@ -608,7 +608,7 @@ select.field__input {
     color: var(--color-text-muted);
 }
 
-.form__status[data-state="success"] {
+.form__status[data-state="sent"] {
     color: var(--color-success);
 }
 
