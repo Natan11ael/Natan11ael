@@ -28,7 +28,8 @@
 
   <div class="site-footer__bottom container">
     <p>&copy; {% year %} {{ site.fullName }}. {{ ui.rights | t(lang) }}</p>
+    <a href="{{ "/privacy/" | localUrl(lang) }}">{{ ui.privacy | t(lang) }}</a>
     <a class="site-footer__top" href="#main">{{ ui.backToTop | t(lang) }} {% icon "fa:solid/arrow-up" %}</a>
   </div>
-  <!-- Ícones: Font Awesome Free (CC BY 4.0, fontawesome.com) · Devicon (MIT, devicon.dev) -->
+  <!-- Ícones: Font Awesome Free (CC BY 4.0, fontawesome.com) · Devicon (MIT, devicon.dev) · Fonte: Space Grotesk (OFL 1.1) -->
 </footer>

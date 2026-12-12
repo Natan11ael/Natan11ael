@@ -25,6 +25,7 @@
     "@11ty/eleventy": "^3.1.6",
     "@11ty/eleventy-fetch": "^6.0.1",
     "@11ty/eleventy-img": "^7.1.1",
+    "@fontsource/space-grotesk": "^5.3.1",
     "@fortawesome/fontawesome-free": "^7.3.1",
     "devicon": "^2.18.0"
   }

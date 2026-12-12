@@ -70,6 +70,12 @@
     "en": "What I'm learning and building: languages, graphics and tools."
   },
 
+  "privacy": { "pt": "Política de privacidade", "en": "Privacy policy" },
+  "privacyNote": {
+    "pt": "Uso os seus dados só para responder ao pedido.",
+    "en": "I only use your data to reply to your request."
+  },
+
   "resume": { "pt": "Currículo", "en": "Resume" },
   "resumeLead": {
     "pt": "Veja aqui ou baixe o PDF.",

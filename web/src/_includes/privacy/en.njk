@@ -1,0 +1,76 @@
+{#- Tradução de pt.njk: mude sempre os dois. -#}
+<p>
+  This site asks for little data, uses no cookies and has no ads. Here is what
+  happens to your information, under Brazil's General Data Protection Law
+  (LGPD).
+</p>
+
+<h2>Who is responsible for the data</h2>
+<p>
+  <strong>{{ site.fullName }}</strong>, working under the name
+  {{ site.brand }}. For anything about your data, write to
+  <a href="mailto:{{ site.email }}">{{ site.email }}</a>.
+</p>
+
+<h2>When you ask for a quote</h2>
+<ul>
+  <li><strong>What I receive:</strong> name, email, project type and message. Deadline and budget are optional.</li>
+  <li><strong>What it is for:</strong> replying to you and preparing the proposal. I don't sell your data or use it for advertising.</li>
+  <li><strong>Where it goes:</strong> the request is sent through <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">Formspree</a> and reaches my email, on <a href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener">Gmail</a>. Formspree may also record technical data, such as your IP address and browser.</li>
+  <li><strong>How long it is kept:</strong> while we are talking or working on the project. After that I delete what is no longer needed, except what the law requires me to keep.</li>
+</ul>
+<p>Please don't send passwords, documents or card details through the form.</p>
+
+<h2>When you just visit the site</h2>
+<p>
+  The site is hosted on GitHub Pages, which
+  <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">logs the IP address</a>
+  of visitors for security. I have no access to that log.
+</p>
+{%- if site.analyticsToken %}
+<p>
+  To know how many people visit the site, I use
+  <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analytics</a>.
+  It shows the page visited, the site the person came from, the country, the
+  browser and the type of device. It uses no cookies and doesn't identify
+  visitors.
+</p>
+{%- else %}
+<p>This site doesn't count visits or track what you do on it.</p>
+{%- endif %}
+
+<h2>When you use another channel</h2>
+<p>
+  WhatsApp, LinkedIn, GitHub and the other networks have their own privacy
+  rules.{% if site.booking %} Calls are booked through
+  <a href="https://cal.com/privacy" target="_blank" rel="noopener">Cal.com</a>, which receives the details you fill in there.{% endif %}
+  I use the messages you send me there only to talk with you.
+</p>
+
+<h2>Legal basis</h2>
+<p>
+  I use the data in a quote request because it is needed to prepare a proposal
+  you asked for (LGPD, art. 7, V). Security logs{% if site.analyticsToken %} and visit counts{% endif %} rely on the
+  legitimate interest of keeping the site working well (art. 7, IX). The
+  companies mentioned here may store data outside Brazil, such as in the United
+  States.
+</p>
+
+<h2>Your rights</h2>
+<p>Under article 18 of the LGPD you can, at any time and free of charge:</p>
+<ul>
+  <li>find out whether I have data about you and get a copy;</li>
+  <li>correct wrong or outdated data;</li>
+  <li>ask me to delete, block or anonymize data that isn't needed;</li>
+  <li>ask to take your data to another provider;</li>
+  <li>know who the data was shared with;</li>
+  <li>withdraw a permission you gave, or object to the use of your data.</li>
+</ul>
+<p>
+  Just write to <a href="mailto:{{ site.email }}">{{ site.email }}</a>. I reply
+  within 15 days. If you are not happy with the answer, you can complain to
+  Brazil's <a href="https://www.gov.br/anpd/pt-br" target="_blank" rel="noopener">National Data Protection Authority (ANPD)</a>.
+</p>
+
+<h2>Changes to this page</h2>
+<p>If anything changes, I update this text and the date at the top.</p>

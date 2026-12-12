@@ -599,6 +599,23 @@ select.field__input {
     gap: var(--space-2);
 }
 
+.form__note {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+}
+
+.form__note a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.form__note a:hover,
+.form__note a:focus-visible {
+    color: var(--color-text);
+}
+
 .form__status {
     margin: 0;
     font-size: var(--text-sm);

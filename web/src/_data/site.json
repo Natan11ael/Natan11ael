@@ -31,6 +31,7 @@
     }
   },
   "booking": "",
+  "analyticsToken": "",
   "contactForm": "https://formspree.io/f/xjgvbjrb",
   "resume": "/assets/files/resume.pdf",
 

@@ -1,0 +1,19 @@
+---
+# Política de privacidade. O texto fica em _includes/privacy/<idioma>.njk.
+# Mudou o formulário, o contador de visitas ou algum serviço? Atualize os dois
+# textos e a data abaixo.
+layout: layouts/post.njk
+title: { pt: Política de privacidade, en: Privacy policy }
+description:
+  pt: Que dados este site recebe, para que servem e como pedir para apagar.
+  en: What data this site receives, what it is used for, and how to have it deleted.
+updated: 2026-12-11
+backUrl: /
+backLabel: { pt: Início, en: Home }
+pagination: # uma página por idioma
+  data: site.languages
+  size: 1
+  alias: lang
+permalink: "{{ '/privacy/' | localUrl(lang) }}"
+---
+{% include "privacy/" + lang + ".njk" %}

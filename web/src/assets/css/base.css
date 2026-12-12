@@ -2,6 +2,22 @@
    BASE — reset, tipografia global e utilitários.
    ========================================================================== */
 
+/* Fonte servida pelo próprio site (copiada do npm em eleventy.config.js): mais
+   rápida, e o endereço IP de quem visita não vai para o Google Fonts. */
+@font-face {
+    font-family: "Space Grotesk";
+    font-weight: 500;
+    font-display: swap;
+    src: url("../fonts/space-grotesk-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Space Grotesk";
+    font-weight: 700;
+    font-display: swap;
+    src: url("../fonts/space-grotesk-latin-700-normal.woff2") format("woff2");
+}
+
 *,
 *::before,
 *::after {

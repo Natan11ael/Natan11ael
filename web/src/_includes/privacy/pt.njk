@@ -1,0 +1,76 @@
+{#- Os trechos com "if" acompanham o site.json: só falam do contador de visitas
+    e da agenda quando eles estão ligados. -#}
+<p>
+  Este site pede poucos dados, não usa cookies e não tem anúncios. Aqui está o
+  que acontece com as suas informações, conforme a Lei Geral de Proteção de
+  Dados (LGPD).
+</p>
+
+<h2>Quem responde pelos dados</h2>
+<p>
+  <strong>{{ site.fullName }}</strong>, que trabalha com o nome
+  {{ site.brand }}. Para qualquer assunto sobre os seus dados, escreva para
+  <a href="mailto:{{ site.email }}">{{ site.email }}</a>.
+</p>
+
+<h2>Quando você pede um orçamento</h2>
+<ul>
+  <li><strong>O que eu recebo:</strong> nome, e-mail, tipo de projeto e mensagem. Prazo e faixa de valor são opcionais.</li>
+  <li><strong>Para que serve:</strong> responder a você e preparar a proposta. Não vendo os seus dados nem uso para propaganda.</li>
+  <li><strong>Por onde passa:</strong> o pedido é enviado pelo <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">Formspree</a> e chega ao meu e-mail, no <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noopener">Gmail</a>. O Formspree também pode registrar dados técnicos, como o endereço IP e o navegador.</li>
+  <li><strong>Por quanto tempo fica guardado:</strong> enquanto estivermos conversando ou trabalhando no projeto. Depois, apago o que não for mais necessário, menos o que a lei mandar guardar.</li>
+</ul>
+<p>Não envie senhas, documentos ou dados de cartão pelo formulário.</p>
+
+<h2>Quando você só visita o site</h2>
+<p>
+  O site fica hospedado no GitHub Pages, que
+  <a href="https://docs.github.com/pt/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">registra o endereço IP</a>
+  de quem visita, por segurança. Eu não tenho acesso a esse registro.
+</p>
+{%- if site.analyticsToken %}
+<p>
+  Para saber quantas pessoas visitam o site, uso o
+  <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analytics</a>.
+  Ele mostra a página visitada, o site de onde a pessoa veio, o país, o
+  navegador e o tipo de aparelho. Não usa cookies e não identifica quem visitou.
+</p>
+{%- else %}
+<p>Este site não conta visitas nem acompanha o que você faz nele.</p>
+{%- endif %}
+
+<h2>Quando você usa outro canal</h2>
+<p>
+  WhatsApp, LinkedIn, GitHub e as outras redes têm regras próprias de
+  privacidade.{% if site.booking %} O agendamento de chamadas é feito pelo
+  <a href="https://cal.com/privacy" target="_blank" rel="noopener">Cal.com</a>, que recebe os dados que você preencher lá.{% endif %}
+  Uso as mensagens que você me enviar por esses canais só para falar com você.
+</p>
+
+<h2>O que a lei permite</h2>
+<p>
+  Uso os dados do pedido de orçamento porque são necessários para preparar uma
+  proposta que você pediu (LGPD, art. 7º, V). Os registros de segurança{% if site.analyticsToken %} e a
+  contagem de visitas{% endif %} se apoiam no legítimo interesse de manter o site
+  funcionando bem (art. 7º, IX). As empresas citadas aqui podem guardar dados
+  fora do Brasil, como nos Estados Unidos.
+</p>
+
+<h2>Seus direitos</h2>
+<p>Pelo art. 18 da LGPD, você pode, a qualquer momento e sem custo:</p>
+<ul>
+  <li>saber se eu tenho dados seus e receber uma cópia;</li>
+  <li>corrigir dados errados ou desatualizados;</li>
+  <li>pedir para apagar, bloquear ou anonimizar dados que não sejam necessários;</li>
+  <li>pedir para levar os seus dados a outro fornecedor;</li>
+  <li>saber com quem os dados foram compartilhados;</li>
+  <li>retirar uma autorização que você tenha dado, ou se opor ao uso dos dados.</li>
+</ul>
+<p>
+  Basta escrever para <a href="mailto:{{ site.email }}">{{ site.email }}</a>.
+  Respondo em até 15 dias. Se não ficar satisfeito com a resposta, você pode
+  reclamar à <a href="https://www.gov.br/anpd/pt-br" target="_blank" rel="noopener">Autoridade Nacional de Proteção de Dados (ANPD)</a>.
+</p>
+
+<h2>Mudanças nesta página</h2>
+<p>Se algo mudar, atualizo este texto e a data no topo.</p>

@@ -302,6 +302,8 @@ extraJS:
           <button class="btn btn--primary" type="submit">{{ ui.sendRequest | t(lang) }} {% icon "fa:solid/paper-plane" %}</button>
           <p class="form__status" role="status" aria-live="polite" data-form-status></p>
         </div>
+
+        <p class="form__note">{{ ui.privacyNote | t(lang) }} <a href="{{ "/privacy/" | localUrl(lang) }}">{{ ui.privacy | t(lang) }}</a></p>
       </form>
     </div>
   </div>

@@ -54,6 +54,7 @@ web/
     │   │   ├── base.njk      esqueleto de toda página
     │   │   └── post.njk      página de um projeto/artigo
     │   ├── partials/         head, header, footer, whatsapp-button
+    │   ├── privacy/          texto da política de privacidade (pt e en)
     │   └── components/       macros: card, achievement-card, carousel, contact-card...
     │
     ├── assets/
@@ -79,6 +80,7 @@ web/
     │   └── posts/            projetos manuais, um .md cada (+ posts.11tydata.js)
     ├── index.njk             / (Home)
     ├── resume.njk            /resume/
+    ├── privacy.njk           /privacy/
     └── 404.njk               página de erro
 ```
 
@@ -107,6 +109,24 @@ Tudo em `src/_data/site.json`:
 Os pedidos chegam no e-mail com os campos em português, em qualquer idioma do
 site. Para o formulário abrir com um serviço já escolhido, use
 `<a href="#contact" data-project-type="Sites">` na Home.
+
+## Privacidade e estatísticas
+
+- **Política de privacidade:** `/privacy/` e `/en/privacy/`. O texto fica em
+  `src/_includes/privacy/pt.njk` e `en.njk`; a data, em `src/privacy.njk`.
+  Mudou o formulário ou entrou um serviço novo? Atualize os três.
+- **Contador de visitas** (Cloudflare Web Analytics, grátis e sem cookies):
+  1. Crie a conta em <https://dash.cloudflare.com> e abra **Web Analytics**.
+  2. **Add a site**, com o endereço `natan11ael.github.io`.
+  3. Em **Manage site**, copie só o valor de `"token"` do código mostrado.
+  4. Cole em `analyticsToken`, no `src/_data/site.json`.
+
+  Vazio, o contador não é carregado e a política diz que o site não conta
+  visitas. O valor aparece no HTML de todas as páginas: não é uma senha. Ele só
+  entra no site publicado, não no `npm start`.
+- **Sem arquivos de terceiros:** a fonte e os ícones saem do próprio site. Antes
+  de incluir vídeo, mapa ou fonte de outro endereço, lembre que o IP de quem
+  visita vai para lá, e a política precisa dizer isso.
 
 ## Projetos do GitHub
 
@@ -205,4 +225,5 @@ minúsculas com hífen: o nome vira a URL.
 ## Créditos
 
 Ícones: [Font Awesome Free](https://fontawesome.com) (CC BY 4.0) e
-[Devicon](https://devicon.dev) (MIT). Fonte: Space Grotesk (Google Fonts).
+[Devicon](https://devicon.dev) (MIT). Fonte:
+[Space Grotesk](https://github.com/floriankarsten/space-grotesk) (OFL 1.1).

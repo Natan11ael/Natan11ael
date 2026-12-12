@@ -32,5 +32,10 @@
     {%- for src in extraJS %}
     <script src="{{ src | bust }}" defer></script>
     {%- endfor %}
+
+    {#- Contador de visitas sem cookies. Fora do "npm start", para os seus testes não contarem. #}
+    {%- if site.analyticsToken and eleventy.env.runMode == "build" %}
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ site.analyticsToken }}"}'></script>
+    {%- endif %}
   </body>
 </html>

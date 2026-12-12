@@ -41,6 +41,13 @@ module.exports = async function (eleventyConfig) {
   // Arquivos copiados como estão para o site final
   eleventyConfig.addPassthroughCopy("src/assets");
 
+  // Fonte dos títulos, do npm para o próprio site (usada em base.css)
+  const font = "node_modules/@fontsource/space-grotesk";
+  eleventyConfig.addPassthroughCopy({
+    [`${font}/files/space-grotesk-latin-{500,700}-normal.woff2`]: "assets/fonts",
+    [`${font}/LICENSE`]: "assets/fonts/space-grotesk-LICENSE.txt",
+  });
+
   return {
     pathPrefix: "/Natan11ael/",
     dir: {
