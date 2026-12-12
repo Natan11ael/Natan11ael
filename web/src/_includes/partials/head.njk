@@ -32,10 +32,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" />
 
-<link rel="stylesheet" href="/assets/css/tokens.css" />
-<link rel="stylesheet" href="/assets/css/base.css" />
-<link rel="stylesheet" href="/assets/css/layout.css" />
-<link rel="stylesheet" href="/assets/css/components.css" />
+{# "| bust" adiciona ?v=<hash> para o navegador nunca misturar CSS antigo com HTML novo #}
+<link rel="stylesheet" href="{{ '/assets/css/tokens.css' | bust }}" />
+<link rel="stylesheet" href="{{ '/assets/css/base.css' | bust }}" />
+<link rel="stylesheet" href="{{ '/assets/css/layout.css' | bust }}" />
+<link rel="stylesheet" href="{{ '/assets/css/components.css' | bust }}" />
 {%- for href in extraCSS %}
-<link rel="stylesheet" href="{{ href }}" />
+<link rel="stylesheet" href="{{ href | bust }}" />
 {%- endfor %}

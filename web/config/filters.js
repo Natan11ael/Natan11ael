@@ -1,7 +1,25 @@
 /**
  * Filtros dos templates Nunjucks: {{ valor | nomeDoFiltro(args) }}
  */
+const crypto = require("node:crypto");
+const fs = require("node:fs");
+const path = require("node:path");
+
 module.exports = function (eleventyConfig) {
+  // Versão do arquivo na URL: "/assets/css/base.css" -> "/assets/css/base.css?v=1a2b3c4d".
+  // O GitHub Pages deixa CSS/JS em cache por 10 min; sem isso, quem voltou ao
+  // site logo após um deploy recebia o HTML novo com o CSS antigo (página quebrada).
+  // O hash muda só quando o conteúdo do arquivo muda.
+  eleventyConfig.addFilter("bust", (url) => {
+    const file = path.join(__dirname, "..", "src", url);
+    try {
+      const hash = crypto.createHash("md5").update(fs.readFileSync(file)).digest("hex").slice(0, 8);
+      return `${url}?v=${hash}`;
+    } catch {
+      return url;
+    }
+  });
+
   // Texto curto e limpo (sem HTML) para a prévia dos cards.
   eleventyConfig.addFilter("excerpt", (content, length = 140) => {
     const text = String(content ?? "")

@@ -24,9 +24,9 @@
 
     {% include "partials/footer.njk" %}
 
-    <script src="/assets/js/main.js" defer></script>
+    <script src="{{ '/assets/js/main.js' | bust }}" defer></script>
     {%- for src in extraJS %}
-    <script src="{{ src }}" defer></script>
+    <script src="{{ src | bust }}" defer></script>
     {%- endfor %}
   </body>
 </html>
