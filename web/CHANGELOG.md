@@ -2,6 +2,26 @@
 
 Mudanças relevantes do site publicado em <https://natan11ael.github.io/Natan11ael/>.
 
+## 2.1.0 — 12 de dezembro de 2026
+
+Esta versão renova a paleta de cores do site, com tons mais quentes e fundo mais escuro, e automatiza a publicação das versões no GitHub.
+
+### Novidades
+
+- Publicação automática das versões na aba Releases, a partir das tags do repositório.
+
+### Melhorias
+
+- Nova paleta de cores, com tons quentes e azul suave, nos temas claro e escuro.
+- Fundo mais escuro e levemente avermelhado no tema escuro, com iluminação mais discreta na abertura da página inicial.
+- Fotografia de perfil integrada ao fundo do site, sem o painel quadriculado.
+- Imagem de compartilhamento de links atualizada com as novas cores.
+- Instruções para o lançamento de novas versões incluídas na documentação.
+
+### Acessibilidade
+
+- Contraste dos textos verificado na nova paleta, com ajuste do verde de confirmação no tema claro.
+
 ## 2.0.0 — 12 de dezembro de 2026
 
 Esta versão transforma o portfólio pessoal no site comercial da Kattec Softwares. As principais novidades são a apresentação de serviços, o conteúdo em português e inglês e a publicação automática de projetos a partir dos respectivos repositórios no GitHub.
