@@ -35,7 +35,6 @@ web/
 │   ├── local-url.js          endereço da página em cada idioma (filtro "localUrl")
 │   └── localized-posts.js    gera cada .md nos dois idiomas
 ├── test/                     testes do coletor e dos endereços por idioma
-├── docs/plano-comercial.md   o que foi aprovado e a ordem de produção
 │
 └── src/                      tudo que vira página
     ├── _data/                dados editáveis sem mexer em HTML
