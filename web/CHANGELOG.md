@@ -2,6 +2,15 @@
 
 Mudanças relevantes do site publicado em <https://natan11ael.github.io/Natan11ael/>.
 
+## 2.1.2 — 12 de dezembro de 2026
+
+Esta versão refina a aparência do site, com fundo mais limpo e cartões em tom mais neutro.
+
+### Melhorias
+
+- Quadriculado de fundo quase imperceptível, nos temas claro e escuro.
+- Fundo e bordas dos cartões em tom mais neutro, com menos vermelho.
+
 ## 2.1.1 — 12 de dezembro de 2026
 
 Esta versão atualiza a imagem exibida ao compartilhar os links do site.
