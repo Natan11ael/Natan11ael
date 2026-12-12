@@ -1,0 +1,30 @@
+[
+  {
+    "title": { "pt": "Preço combinado antes", "en": "Price agreed up front" },
+    "description": {
+      "pt": "O valor da proposta não muda sem você aprovar. Pedido novo vira orçamento novo.",
+      "en": "The proposal price doesn't change without your approval. New requests get a new quote."
+    }
+  },
+  {
+    "title": { "pt": "30 dias de correções", "en": "30 days of fixes" },
+    "description": {
+      "pt": "Se algo do que foi combinado falhar nos 30 dias após a entrega, corrijo sem custo.",
+      "en": "If anything we agreed on fails within 30 days of delivery, I fix it at no cost."
+    }
+  },
+  {
+    "title": { "pt": "O código é seu", "en": "The code is yours" },
+    "description": {
+      "pt": "Com o projeto pago, você recebe o código-fonte e pode seguir com quem quiser.",
+      "en": "Once the project is paid, you get the source code and can continue with anyone you like."
+    }
+  },
+  {
+    "title": { "pt": "Nada exposto sem permissão", "en": "Nothing shown without permission" },
+    "description": {
+      "pt": "Seu projeto só aparece neste site se você autorizar.",
+      "en": "Your project only appears on this site if you authorize it."
+    }
+  }
+]

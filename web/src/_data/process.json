@@ -1,0 +1,30 @@
+[
+  {
+    "title": { "pt": "Conversa", "en": "Talk" },
+    "description": {
+      "pt": "Você conta o que precisa. Eu faço perguntas e digo se consigo ajudar.",
+      "en": "You tell me what you need. I ask questions and say whether I can help."
+    }
+  },
+  {
+    "title": { "pt": "Proposta", "en": "Proposal" },
+    "description": {
+      "pt": "Você recebe por escrito o que será feito, o prazo e o preço. Só começo depois do seu sim.",
+      "en": "You get the scope, deadline and price in writing. I only start after you say yes."
+    }
+  },
+  {
+    "title": { "pt": "Desenvolvimento", "en": "Development" },
+    "description": {
+      "pt": "Você acompanha por prévias e pede ajustes enquanto o projeto toma forma.",
+      "en": "You follow along through previews and ask for changes while the project takes shape."
+    }
+  },
+  {
+    "title": { "pt": "Entrega", "en": "Delivery" },
+    "description": {
+      "pt": "Coloco o projeto para funcionar, entrego os arquivos e mostro como usar.",
+      "en": "I put the project to work, hand over the files and show you how to use it."
+    }
+  }
+]

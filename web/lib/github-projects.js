@@ -7,6 +7,8 @@
  *
  * Formato do portfolio.json: veja "Projetos do GitHub" no README.
  */
+const localized = require("./localized");
+
 const MANIFEST = "portfolio.json";
 
 const slugify = (text) =>
@@ -29,13 +31,6 @@ const httpsUrl = (value) => {
 
 const rawUrl = (repo, file) =>
   `https://raw.githubusercontent.com/${repo.full_name}/${encodeURI(repo.default_branch)}/${encodeURI(file.replace(/^\.?\//, ""))}`;
-
-// Aceita "texto" ou { "pt": "...", "en": "..." }.
-const localized = (value, lang) => {
-  if (typeof value === "string") return value.trim();
-  if (value && typeof value === "object") return value[lang] ?? value.en ?? value.pt ?? "";
-  return "";
-};
 
 const textList = (value) =>
   Array.isArray(value) ? value.filter((item) => typeof item === "string" && item.trim()) : [];

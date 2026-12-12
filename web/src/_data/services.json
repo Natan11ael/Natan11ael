@@ -1,0 +1,47 @@
+[
+  {
+    "icon": "fa:solid/globe",
+    "title": { "pt": "Sites", "en": "Websites" },
+    "description": {
+      "pt": "Página da sua empresa ou do seu trabalho, rápida e feita para funcionar bem no celular.",
+      "en": "A page for your business or your work, fast and built to work well on phones."
+    },
+    "audience": { "pt": "Negócios locais, profissionais e criadores", "en": "Local businesses, professionals and creators" }
+  },
+  {
+    "icon": "fa:solid/window-restore",
+    "title": { "pt": "Sistemas web", "en": "Web systems" },
+    "description": {
+      "pt": "Cadastros, painéis e controles que abrem no navegador e guardam os dados do seu negócio.",
+      "en": "Records, dashboards and controls that run in the browser and keep your business data."
+    },
+    "audience": { "pt": "Quem controla tudo em planilha ou papel", "en": "Teams still running on spreadsheets or paper" }
+  },
+  {
+    "icon": "fa:solid/mobile-screen-button",
+    "title": { "pt": "Aplicativos", "en": "Mobile apps" },
+    "description": {
+      "pt": "Aplicativo para celular feito em Flutter, da tela até a integração com os dados.",
+      "en": "Phone apps built with Flutter, from the interface to the data behind it."
+    },
+    "audience": { "pt": "Quem precisa estar no celular do cliente", "en": "Anyone who needs to be on their customer's phone" }
+  },
+  {
+    "icon": "fa:solid/gamepad",
+    "title": { "pt": "Jogos e gráficos", "en": "Games and graphics" },
+    "description": {
+      "pt": "Jogos 2D, interfaces para GameMaker e programação gráfica com C++ e OpenGL.",
+      "en": "2D games, GameMaker interfaces and graphics programming with C++ and OpenGL."
+    },
+    "audience": { "pt": "Criadores e estúdios pequenos", "en": "Creators and small studios" }
+  },
+  {
+    "icon": "fa:solid/gears",
+    "title": { "pt": "Automação", "en": "Automation" },
+    "description": {
+      "pt": "Programas que fazem sozinhos as tarefas repetidas do dia a dia, com apoio de IA quando ajuda.",
+      "en": "Programs that take over repetitive daily tasks, with AI where it actually helps."
+    },
+    "audience": { "pt": "Quem perde horas com trabalho manual", "en": "Anyone losing hours to manual work" }
+  }
+]

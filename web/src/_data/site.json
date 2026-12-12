@@ -4,11 +4,11 @@
 
   "githubUser": "Natan11ael",
 
-  "name": "Natanael",
+  "brand": "Cattac Softwares",
   "fullName": "Natanael de Sousa",
   "role": "Software Engineer",
   "tagline": "Building Full-Stack solutions with a focus on performance and user experience.",
-  "description": "Natanael de Sousa — Software Engineer. Full-Stack projects, games, tools and articles about C/C++, Python, JavaScript and graphics programming.",
+  "description": "Cattac Softwares: websites, web systems, mobile apps, games and automation, made by software engineer Natanael de Sousa.",
   "image": "/assets/img/me.png",
 
   "email": "natannakenoael@gmail.com",
@@ -20,11 +20,11 @@
   "resume": "/assets/files/resume.pdf",
 
   "nav": [
-    { "label": "Home", "url": "/#home", "section": "home" },
-    { "label": "About", "url": "/#about", "section": "about" },
+    { "label": "Services", "url": "/#services", "section": "services" },
     { "label": "Projects", "url": "/#projects", "section": "projects" },
-    { "label": "Blog", "url": "/#blog", "section": "blog" },
     { "label": "Timeline", "url": "/#timeline", "section": "timeline" },
+    { "label": "About", "url": "/#about", "section": "about" },
+    { "label": "Blog", "url": "/#blog", "section": "blog" },
     { "label": "Resume", "url": "/resume/" }
   ],
 

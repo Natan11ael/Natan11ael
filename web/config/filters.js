@@ -4,6 +4,7 @@
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
+const localized = require("../lib/localized");
 
 module.exports = function (eleventyConfig) {
   // Versão do arquivo na URL: "/assets/css/base.css" -> "/assets/css/base.css?v=1a2b3c4d".
@@ -19,6 +20,9 @@ module.exports = function (eleventyConfig) {
       return url;
     }
   });
+
+  // Texto no idioma da página: {{ service.title | t(site.lang) }}
+  eleventyConfig.addFilter("t", localized);
 
   // Texto curto e limpo (sem HTML) para a prévia dos cards.
   eleventyConfig.addFilter("excerpt", (content, length = 140) => {

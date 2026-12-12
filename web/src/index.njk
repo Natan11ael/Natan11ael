@@ -16,8 +16,8 @@ extraJS:
 <section id="home" class="hero" aria-labelledby="hero-title">
   <div class="hero__grid container">
     <div class="hero__text">
-      <p class="eyebrow">{{ site.role }}</p>
-      <h1 class="hero__title" id="hero-title">{{ site.fullName }}</h1>
+      <p class="eyebrow">{{ site.fullName }} · {{ site.role }}</p>
+      <h1 class="hero__title" id="hero-title">{{ site.brand }}</h1>
       <p class="hero__lead">{{ site.tagline }}</p>
 
       <div class="hero__actions">
@@ -46,19 +46,108 @@ extraJS:
     </figure>
   </div>
 
-  <a class="hero__scroll" href="#about" aria-label="Scroll to About">{% icon "fa:solid/arrow-down" %}</a>
+  <a class="hero__scroll" href="#services" aria-label="Scroll to Services">{% icon "fa:solid/arrow-down" %}</a>
 </section>
 
-{# 01 · About -------------------------------------------------------------- #}
+{# 01 · Serviços (textos em _data/services.json) -------------------------- #}
+<section id="services" class="section" aria-labelledby="services-title">
+  <div class="container">
+    {{ sectionHeader("01", "Services", id="services-title") }}
+
+    <ul class="services">
+      {%- for service in services %}
+      <li class="service">
+        <span class="service__icon">{% icon service.icon %}</span>
+        <h3 class="service__title">{{ service.title | t(site.lang) }}</h3>
+        <p class="service__description">{{ service.description | t(site.lang) }}</p>
+        <p class="service__audience"><span>For</span> {{ service.audience | t(site.lang) }}</p>
+      </li>
+      {%- endfor %}
+      <li class="service service--quote">
+        <h3 class="service__title">Price on request</h3>
+        <p class="service__description">Every project is different. Tell me what you need and I'll reply with a proposal.</p>
+        <a class="btn btn--primary" href="#contact">Ask for a quote {% icon "fa:solid/arrow-right" %}</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+{# 02 · Projetos em destaque ---------------------------------------------- #}
+<section id="projects" class="section" aria-labelledby="projects-title">
+  <div class="container">
+    <div class="section-heading-row">
+      {{ sectionHeader("02", "Featured projects", id="projects-title") }}
+      <a class="btn" href="/projects/">View all {% icon "fa:solid/arrow-right" %}</a>
+    </div>
+    {{ carousel(collections.projects | featured(6), "Featured projects") }}
+  </div>
+</section>
+
+{# 03 · Como eu trabalho (textos em _data/process.json) -------------------- #}
+<section id="process" class="section" aria-labelledby="process-title">
+  <div class="container">
+    {{ sectionHeader("03", "How I work", id="process-title") }}
+
+    <ol class="process">
+      {%- for step in process %}
+      <li class="process__step">
+        <h3 class="process__title">{{ step.title | t(site.lang) }}</h3>
+        <p class="process__description">{{ step.description | t(site.lang) }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+{# 04 · Garantias (textos em _data/guarantees.json) ------------------------ #}
+<section id="guarantees" class="section" aria-labelledby="guarantees-title">
+  <div class="guarantees container">
+    {{ sectionHeader("04", "What I guarantee", id="guarantees-title") }}
+
+    <ul class="guarantees__list">
+      {%- for item in guarantees %}
+      <li class="guarantee">
+        <span class="guarantee__icon">{% icon "fa:solid/check" %}</span>
+        <div>
+          <h3 class="guarantee__title">{{ item.title | t(site.lang) }}</h3>
+          <p class="guarantee__description">{{ item.description | t(site.lang) }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+{# 05 · Linha do tempo (dados em _data/timeline.json) --------------------- #}
+<section id="timeline" class="section" aria-labelledby="timeline-title">
+  <div class="container">
+    {{ sectionHeader("05", "Timeline", id="timeline-title") }}
+
+    <ol class="timeline">
+      {%- for item in timeline %}
+      <li class="timeline__item">
+        <span class="timeline__date">{{ item.date }}</span>
+        <div class="timeline__content">
+          <h3 class="timeline__title">{{ item.title }}</h3>
+          <p class="timeline__subtitle">{{ item.subtitle }}</p>
+          <p class="timeline__description">{{ item.description }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+{# 06 · About -------------------------------------------------------------- #}
 <section id="about" class="section" aria-labelledby="about-title">
   <div class="container">
-    {{ sectionHeader("01", "About", id="about-title") }}
+    {{ sectionHeader("06", "About", id="about-title") }}
 
     <div class="about">
       <div class="about__text">
         <p>
-          Hello! I am <strong>Natanael</strong>, a software developer passionate
-          about solving problems through code. My current focus is on the
+          Hello! I am <strong>Natanael</strong>, the developer behind
+          {{ site.brand }}, passionate about solving problems through code. My current focus is on the
           Full-Stack ecosystem, transforming concepts into functional user
           interfaces and efficient back-end systems.
         </p>
@@ -87,52 +176,21 @@ extraJS:
   </div>
 </section>
 
-{# 02 · Projetos em destaque ---------------------------------------------- #}
-<section id="projects" class="section" aria-labelledby="projects-title">
-  <div class="container">
-    <div class="section-heading-row">
-      {{ sectionHeader("02", "Featured projects", id="projects-title") }}
-      <a class="btn" href="/projects/">View all {% icon "fa:solid/arrow-right" %}</a>
-    </div>
-    {{ carousel(collections.projects | featured(6), "Featured projects") }}
-  </div>
-</section>
-
-{# 03 · Posts em destaque ------------------------------------------------- #}
+{# 07 · Posts em destaque ------------------------------------------------- #}
 <section id="blog" class="section" aria-labelledby="blog-title">
   <div class="container">
     <div class="section-heading-row">
-      {{ sectionHeader("03", "Featured posts", id="blog-title") }}
+      {{ sectionHeader("07", "Featured posts", id="blog-title") }}
       <a class="btn" href="/blog/">View all {% icon "fa:solid/arrow-right" %}</a>
     </div>
     {{ carousel(collections.posts | featured(4), "Featured posts") }}
   </div>
 </section>
 
-{# 04 · Linha do tempo (dados em _data/timeline.json) --------------------- #}
-<section id="timeline" class="section" aria-labelledby="timeline-title">
-  <div class="container">
-    {{ sectionHeader("04", "Timeline", id="timeline-title") }}
-
-    <ol class="timeline">
-      {%- for item in timeline %}
-      <li class="timeline__item">
-        <span class="timeline__date">{{ item.date }}</span>
-        <div class="timeline__content">
-          <h3 class="timeline__title">{{ item.title }}</h3>
-          <p class="timeline__subtitle">{{ item.subtitle }}</p>
-          <p class="timeline__description">{{ item.description }}</p>
-        </div>
-      </li>
-      {%- endfor %}
-    </ol>
-  </div>
-</section>
-
-{# 05 · Contato (formulário via Formspree; envio em assets/js/contact-form.js) #}
+{# 08 · Contato (formulário via Formspree; envio em assets/js/contact-form.js) #}
 <section id="contact" class="section" aria-labelledby="contact-title">
   <div class="container">
-    {{ sectionHeader("05", "Contact", lead="Have a project or an opportunity in mind? Send me a message.", id="contact-title") }}
+    {{ sectionHeader("08", "Contact", lead="Have a project or an opportunity in mind? Send me a message.", id="contact-title") }}
 
     <div class="contact">
       <ul class="contact__list">

@@ -1,8 +1,8 @@
 {#- Conteúdo do <head>: metadados, SEO, prévias de compartilhamento e CSS. -#}
 {%- if title and title != "Home" -%}
-  {%- set pageTitle = title + " · " + site.fullName -%}
+  {%- set pageTitle = title + " · " + site.brand -%}
 {%- else -%}
-  {%- set pageTitle = site.fullName + " · " + site.role -%}
+  {%- set pageTitle = site.brand + " · " + site.fullName -%}
 {%- endif -%}
 {%- set pageDescription = description or site.description -%}
 {%- set pageUrl = site.url + page.url -%}
@@ -18,7 +18,7 @@
 
 {# Prévia ao compartilhar o link (WhatsApp, LinkedIn, Discord...) #}
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content="{{ site.fullName }}" />
+<meta property="og:site_name" content="{{ site.brand }}" />
 <meta property="og:title" content="{{ pageTitle }}" />
 <meta property="og:description" content="{{ pageDescription }}" />
 <meta property="og:url" content="{{ pageUrl }}" />

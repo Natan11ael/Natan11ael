@@ -26,13 +26,18 @@ web/
 │   ├── collections.js        coleções: posts do blog e projetos
 │   ├── filters.js            filtros dos templates (excerpt, datas, featured...)
 │   └── shortcodes.js         {% icon %} (SVG embutido) e {% year %}
-├── lib/github-projects.js    coletor: lê os repositórios e aplica a permissão
+├── lib/
+│   ├── github-projects.js    coletor: lê os repositórios e aplica a permissão
+│   └── localized.js          escolhe o texto em pt ou en (filtro "t")
 ├── test/                     testes do coletor
 ├── docs/plano-comercial.md   o que foi aprovado e a ordem de produção
 │
 └── src/                      tudo que vira página
     ├── _data/                dados editáveis sem mexer em HTML
-    │   ├── site.json         nome, cargo, contatos, redes, menu
+    │   ├── site.json         marca, nome, cargo, contatos, redes, menu
+    │   ├── services.json     serviços oferecidos (textos em pt e en)
+    │   ├── process.json      etapas de "Como eu trabalho" (pt e en)
+    │   ├── guarantees.json   garantias ao cliente (pt e en)
     │   ├── githubProjects.js projetos do GitHub autorizados (automático)
     │   ├── skills.json       tecnologias da seção About
     │   └── timeline.json     itens da linha do tempo
@@ -144,6 +149,8 @@ minúsculas com hífen: o nome vira a URL.
 
 - **Links**: sempre a partir da raiz (`/projects/`, `/assets/...`). O prefixo
   `/Natan11ael/` é adicionado no build — não escreva ele à mão.
+- **Dois idiomas**: textos `{ "pt": "...", "en": "..." }` passam pelo filtro
+  `t`: `{{ service.title | t(site.lang) }}`. Edite sempre os dois.
 - **CSS (BEM simplificado)**: `.bloco`, `.bloco__parte`, `.bloco--variação`,
   `.is-estado` (classes ligadas/desligadas pelo JS). Cores e medidas só via
   variáveis de `tokens.css`.
