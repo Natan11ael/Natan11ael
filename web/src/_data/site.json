@@ -16,6 +16,14 @@
     "display": "+55 (11) 94762-9302",
     "href": "+5511947629302"
   },
+  "whatsapp": {
+    "number": "5511947629302",
+    "message": {
+      "pt": "Olá, Natanael! Vim pelo site da Cattac Softwares e quero falar sobre um projeto.",
+      "en": "Hi Natanael! I found you through the Cattac Softwares website and want to talk about a project."
+    }
+  },
+  "booking": "",
   "contactForm": "https://formspree.io/f/xjgvbjrb",
   "resume": "/assets/files/resume.pdf",
 

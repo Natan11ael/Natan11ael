@@ -11,6 +11,7 @@ extraJS:
 ---
 {% from "components/section-header.njk" import sectionHeader %}
 {% from "components/carousel.njk" import carousel %}
+{% from "components/contact-card.njk" import contactCard %}
 
 {# Hero ------------------------------------------------------------------- #}
 <section id="home" class="hero" aria-labelledby="hero-title">
@@ -49,7 +50,8 @@ extraJS:
   <a class="hero__scroll" href="#services" aria-label="Scroll to Services">{% icon "fa:solid/arrow-down" %}</a>
 </section>
 
-{# 01 · Serviços (textos em _data/services.json) -------------------------- #}
+{# 01 · Serviços (textos em _data/services.json) ----------------------------
+   Clicar num serviço leva ao formulário já com ele escolhido (contact-form.js). #}
 <section id="services" class="section" aria-labelledby="services-title">
   <div class="container">
     {{ sectionHeader("01", "Services", id="services-title") }}
@@ -58,7 +60,9 @@ extraJS:
       {%- for service in services %}
       <li class="service">
         <span class="service__icon">{% icon service.icon %}</span>
-        <h3 class="service__title">{{ service.title | t(site.lang) }}</h3>
+        <h3 class="service__title">
+          <a class="service__link" href="#contact" data-project-type="{{ service.title.pt }}">{{ service.title | t(site.lang) }}</a>
+        </h3>
         <p class="service__description">{{ service.description | t(site.lang) }}</p>
         <p class="service__audience"><span>For</span> {{ service.audience | t(site.lang) }}</p>
       </li>
@@ -187,43 +191,36 @@ extraJS:
   </div>
 </section>
 
-{# 08 · Contato (formulário via Formspree; envio em assets/js/contact-form.js) #}
+{# 08 · Contato (formulário via Formspree; envio em assets/js/contact-form.js).
+   Os nomes dos campos e os valores das opções ficam em português porque é
+   assim que chegam no e-mail. Opções em _data/quoteForm.json. #}
+{% macro quoteOptions(options) %}
+  {%- for option in options %}
+              <option value="{{ option.pt }}">{{ option | t(site.lang) }}</option>
+  {%- endfor %}
+{% endmacro %}
 <section id="contact" class="section" aria-labelledby="contact-title">
   <div class="container">
-    {{ sectionHeader("08", "Contact", lead="Have a project or an opportunity in mind? Send me a message.", id="contact-title") }}
+    {{ sectionHeader("08", "Contact", lead="Tell me about your project in the form, or use the channel you prefer.", id="contact-title") }}
 
     <div class="contact">
       <ul class="contact__list">
-        <li>
-          <a class="contact-card" href="mailto:{{ site.email }}">
-            <span class="contact-card__icon">{% icon "fa:solid/envelope" %}</span>
-            <span class="contact-card__text">
-              <span class="contact-card__label">Email</span>
-              <span class="contact-card__value">{{ site.email }}</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="contact-card" href="tel:{{ site.phone.href }}">
-            <span class="contact-card__icon">{% icon "fa:solid/phone" %}</span>
-            <span class="contact-card__text">
-              <span class="contact-card__label">Phone</span>
-              <span class="contact-card__value">{{ site.phone.display }}</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="contact-card" href="/resume/">
-            <span class="contact-card__icon">{% icon "fa:solid/file-lines" %}</span>
-            <span class="contact-card__text">
-              <span class="contact-card__label">Resume</span>
-              <span class="contact-card__value">View or download</span>
-            </span>
-          </a>
-        </li>
+        {{ contactCard("fa:brands/whatsapp", "WhatsApp", "Start a chat", site.whatsapp | whatsappUrl(site.lang), external=true) }}
+        {%- if site.booking %}
+        {{ contactCard("fa:solid/calendar-check", "Video call", "Pick a time", site.booking, external=true) }}
+        {%- endif %}
+        {{ contactCard("fa:solid/phone", "Phone", site.phone.display, "tel:" + site.phone.href) }}
+        {{ contactCard("fa:solid/envelope", "Email", site.email, "mailto:" + site.email) }}
+        {%- for item in site.social %}
+          {%- if item.label == "LinkedIn" %}
+        {{ contactCard(item.icon, item.label, "View profile", item.url, external=true) }}
+          {%- endif %}
+        {%- endfor %}
       </ul>
 
       <form class="form" action="{{ site.contactForm }}" method="POST" data-contact-form>
+        <input type="hidden" name="_subject" value="Pedido pelo site da {{ site.brand }}" />
+
         <div class="form__row">
           <label class="field">
             <span class="field__label">Name</span>
@@ -235,19 +232,41 @@ extraJS:
           </label>
         </div>
         <label class="field">
-          <span class="field__label">Subject</span>
-          <input class="field__input" type="text" name="subject" required />
+          <span class="field__label">What do you need?</span>
+          <select class="field__input" name="tipo_de_projeto" required data-project-type-field>
+            <option value="">Choose an option</option>
+            {%- for service in services %}
+            <option value="{{ service.title.pt }}">{{ service.title | t(site.lang) }}</option>
+            {%- endfor %}
+            {{- quoteOptions(quoteForm.extraTypes) }}
+          </select>
         </label>
+        <div class="form__row">
+          <label class="field">
+            <span class="field__label">Deadline (optional)</span>
+            <select class="field__input" name="prazo">
+              <option value="">Choose an option</option>
+              {{- quoteOptions(quoteForm.deadlines) }}
+            </select>
+          </label>
+          <label class="field">
+            <span class="field__label">Budget (optional)</span>
+            <select class="field__input" name="faixa_de_valor">
+              <option value="">Choose an option</option>
+              {{- quoteOptions(quoteForm.budgets) }}
+            </select>
+          </label>
+        </div>
         <label class="field">
           <span class="field__label">Message</span>
-          <textarea class="field__input" name="message" rows="5" placeholder="How can I help you?" required></textarea>
+          <textarea class="field__input" name="message" rows="5" placeholder="What is the project for, and what should it do?" required></textarea>
         </label>
 
         {# Anti-spam do Formspree: campo invisível que só robôs preenchem #}
         <input class="visually-hidden" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
         <div class="form__footer">
-          <button class="btn btn--primary" type="submit">Send message {% icon "fa:solid/paper-plane" %}</button>
+          <button class="btn btn--primary" type="submit">Send request {% icon "fa:solid/paper-plane" %}</button>
           <p class="form__status" role="status" aria-live="polite" data-form-status></p>
         </div>
       </form>

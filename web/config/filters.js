@@ -24,6 +24,13 @@ module.exports = function (eleventyConfig) {
   // Texto no idioma da página: {{ service.title | t(site.lang) }}
   eleventyConfig.addFilter("t", localized);
 
+  // Link do WhatsApp com a mensagem pronta no idioma da página.
+  eleventyConfig.addFilter(
+    "whatsappUrl",
+    ({ number, message }, lang) =>
+      `https://wa.me/${number}?text=${encodeURIComponent(localized(message, lang))}`,
+  );
+
   // Texto curto e limpo (sem HTML) para a prévia dos cards.
   eleventyConfig.addFilter("excerpt", (content, length = 140) => {
     const text = String(content ?? "")

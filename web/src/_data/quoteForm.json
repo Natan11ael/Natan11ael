@@ -1,0 +1,19 @@
+{
+  "extraTypes": [
+    { "pt": "Outro projeto", "en": "Other project" },
+    { "pt": "Vaga de emprego", "en": "Job opportunity" }
+  ],
+  "deadlines": [
+    { "pt": "O quanto antes", "en": "As soon as possible" },
+    { "pt": "Em até 1 mês", "en": "Within 1 month" },
+    { "pt": "De 1 a 3 meses", "en": "1 to 3 months" },
+    { "pt": "Sem pressa", "en": "No rush" }
+  ],
+  "budgets": [
+    { "pt": "Até R$ 1.000", "en": "Up to R$ 1,000" },
+    { "pt": "De R$ 1.000 a R$ 3.000", "en": "R$ 1,000 to R$ 3,000" },
+    { "pt": "De R$ 3.000 a R$ 10.000", "en": "R$ 3,000 to R$ 10,000" },
+    { "pt": "Acima de R$ 10.000", "en": "Over R$ 10,000" },
+    { "pt": "Ainda não sei", "en": "Not sure yet" }
+  ]
+}

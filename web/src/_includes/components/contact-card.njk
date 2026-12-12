@@ -1,0 +1,19 @@
+{#
+  Cartão de canal de contato (ícone, rótulo e valor).
+
+  Uso:
+    {% from "components/contact-card.njk" import contactCard %}
+    {{ contactCard("fa:solid/envelope", "Email", site.email, "mailto:" + site.email) }}
+    {{ contactCard("fa:brands/linkedin", "LinkedIn", "Ver perfil", url, external=true) }}
+#}
+{% macro contactCard(iconRef, label, value, url, external=false) %}
+<li>
+  <a class="contact-card" href="{{ url }}"{% if external %} target="_blank" rel="noopener"{% endif %}>
+    <span class="contact-card__icon">{% icon iconRef %}</span>
+    <span class="contact-card__text">
+      <span class="contact-card__label">{{ label }}</span>
+      <span class="contact-card__value">{{ value }}</span>
+    </span>
+  </a>
+</li>
+{% endmacro %}

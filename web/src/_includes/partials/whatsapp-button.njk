@@ -1,0 +1,9 @@
+{# Botão fixo do WhatsApp. Some perto do contato e do rodapé (main.js), onde
+   o canal já aparece e o botão cobriria o formulário. #}
+<a
+  class="whatsapp-button"
+  href="{{ site.whatsapp | whatsappUrl(site.lang) }}"
+  target="_blank"
+  rel="noopener"
+  aria-label="Chat on WhatsApp"
+  data-whatsapp-button>{% icon "fa:brands/whatsapp" %}</a>

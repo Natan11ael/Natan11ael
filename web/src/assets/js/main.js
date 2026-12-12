@@ -2,7 +2,8 @@
  * Comportamentos globais (todas as páginas):
  *   1. Menu do celular/tablet: abre/fecha, fecha com Esc ou ao escolher um link
  *   2. Sombra no cabeçalho depois de rolar a página
- *   3. Na Home, destaca no menu o link da seção que está na tela
+ *   3. Esconde o botão do WhatsApp perto do contato e do rodapé
+ *   4. Na Home, destaca no menu o link da seção que está na tela
  */
 (() => {
     const header = document.querySelector("[data-site-header]");
@@ -43,7 +44,18 @@
     updateShadow();
     window.addEventListener("scroll", updateShadow, { passive: true });
 
-    /* 3. Destaque da seção visível (scrollspy) ----------------------------- */
+    /* 3. Botão do WhatsApp -------------------------------------------------- */
+    const whatsapp = document.querySelector("[data-whatsapp-button]");
+    const visible = new Set();
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting }) =>
+            isIntersecting ? visible.add(target) : visible.delete(target),
+        );
+        whatsapp.classList.toggle("is-hidden", visible.size > 0);
+    });
+    document.querySelectorAll("#contact, .site-footer").forEach((area) => observer.observe(area));
+
+    /* 4. Destaque da seção visível (scrollspy) ----------------------------- */
     const links = [...header.querySelectorAll("[data-section]")];
     const sections = links
         .map((link) => document.getElementById(link.dataset.section))

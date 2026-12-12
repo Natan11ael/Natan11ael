@@ -22,6 +22,10 @@
     --color-success: #12805c;
     --color-danger: #c8342b;
 
+    /* Cores da marca WhatsApp, iguais nos dois temas */
+    --color-whatsapp: #25d366;
+    --color-on-whatsapp: #0b0d10;
+
     /* Tipografia */
     --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
     --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;

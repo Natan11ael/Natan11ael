@@ -215,6 +215,7 @@
 }
 
 .service {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -234,6 +235,22 @@
 .service__title {
     margin-bottom: var(--space-1);
     font-size: var(--text-md);
+}
+
+/* O link cobre a célula inteira */
+.service__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.service__link:focus-visible {
+    outline: none;
+}
+
+.service:has(.service__link:hover),
+.service:has(.service__link:focus-visible) {
+    box-shadow: inset 0 0 0 1px var(--color-accent);
 }
 
 .service__description {

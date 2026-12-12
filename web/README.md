@@ -12,6 +12,9 @@ npm run build      # gera o site final em _site/
 npm test           # confere as regras de permissão dos projetos
 ```
 
+Mudou algo em `config/` ou `lib/`? Pare e rode `npm start` de novo: o servidor
+local não recarrega esses arquivos sozinho.
+
 O deploy é automático: todo push na `main` que altere `web/` roda
 `.github/workflows/deploy-web.yml` e publica no GitHub Pages. O mesmo workflow
 roda uma vez por dia para buscar novidades dos projetos.
@@ -38,6 +41,7 @@ web/
     │   ├── services.json     serviços oferecidos (textos em pt e en)
     │   ├── process.json      etapas de "Como eu trabalho" (pt e en)
     │   ├── guarantees.json   garantias ao cliente (pt e en)
+    │   ├── quoteForm.json    opções do formulário de orçamento (pt e en)
     │   ├── githubProjects.js projetos do GitHub autorizados (automático)
     │   ├── skills.json       tecnologias da seção About
     │   └── timeline.json     itens da linha do tempo
@@ -46,8 +50,8 @@ web/
     │   ├── layouts/
     │   │   ├── base.njk      esqueleto de toda página
     │   │   └── post.njk      página de um projeto/artigo
-    │   ├── partials/         head.njk, header.njk, footer.njk
-    │   └── components/       macros reutilizáveis: card, carousel, section-header
+    │   ├── partials/         head, header, footer, whatsapp-button
+    │   └── components/       macros: card, carousel, contact-card, section-header
     │
     ├── assets/
     │   ├── css/
@@ -74,6 +78,18 @@ web/
     ├── resume.njk            /resume/
     └── 404.njk               página de erro
 ```
+
+## Contato
+
+Tudo em `src/_data/site.json`:
+
+- `whatsapp`: número (com 55 e DDD, só dígitos) e a mensagem pronta em pt e en.
+- `booking`: link do Cal.com. Vazio, o cartão da agenda não aparece.
+- `contactForm`: endereço do Formspree que recebe os pedidos de orçamento.
+
+Os pedidos chegam no e-mail com os campos em português, em qualquer idioma do
+site. Para o formulário abrir com um serviço já escolhido, use
+`<a href="#contact" data-project-type="Sites">` na Home.
 
 ## Projetos do GitHub
 

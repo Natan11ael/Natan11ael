@@ -162,6 +162,42 @@
     cursor: progress;
 }
 
+/* Botão fixo do WhatsApp -------------------------------------------------- */
+.whatsapp-button {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 15; /* abaixo do cabeçalho e do menu mobile (20) */
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    background: var(--color-whatsapp);
+    color: var(--color-on-whatsapp);
+    font-size: 1.75rem;
+    box-shadow: var(--shadow-lift);
+    transition:
+        opacity var(--duration) var(--ease),
+        transform var(--duration) var(--ease),
+        visibility var(--duration);
+}
+
+.whatsapp-button:hover {
+    transform: translateY(-2px);
+}
+
+.whatsapp-button.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(1rem);
+}
+
+@media print {
+    .whatsapp-button {
+        display: none;
+    }
+}
+
 /* Etiqueta (tipo do projeto: GAME, APP, AI...) --------------------------- */
 .badge {
     display: inline-block;
@@ -526,6 +562,20 @@
 textarea.field__input {
     min-height: 8rem;
     resize: vertical;
+}
+
+/* Seta própria: a nativa muda de tamanho e cor em cada navegador */
+select.field__input {
+    appearance: none;
+    padding-right: 2.5rem;
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--color-accent) 50%),
+        linear-gradient(-45deg, transparent 50%, var(--color-accent) 50%);
+    background-position:
+        right 1.25rem center,
+        right 0.9rem center;
+    background-repeat: no-repeat;
+    background-size: 0.36rem 0.36rem;
 }
 
 .field__input::placeholder {

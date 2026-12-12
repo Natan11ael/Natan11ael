@@ -9,6 +9,7 @@
     <div class="site-footer__col">
       <h2 class="site-footer__title">Contact</h2>
       <ul class="link-list">
+        <li><a href="{{ site.whatsapp | whatsappUrl(site.lang) }}" target="_blank" rel="noopener">{% icon "fa:brands/whatsapp" %} WhatsApp</a></li>
         <li><a href="mailto:{{ site.email }}">{% icon "fa:solid/envelope" %} {{ site.email }}</a></li>
         <li><a href="tel:{{ site.phone.href }}">{% icon "fa:solid/phone" %} {{ site.phone.display }}</a></li>
         <li><a href="/resume/">{% icon "fa:solid/file-lines" %} Resume</a></li>
