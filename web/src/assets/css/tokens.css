@@ -1,7 +1,9 @@
 /* ==========================================================================
    TOKENS — fonte única de cores, tipografia, espaçamento e medidas.
    Conceito visual "blueprint": desenho técnico (linhas finas, anotações em
-   fonte mono, grade de fundo e um único azul de destaque).
+   fonte mono, grade de fundo e uma única cor de destaque).
+   Os tons são quentes: pretos avermelhados e um violeta no lugar do azul, como
+   a tela fica com a luz noturna do Windows ligada.
    Componentes nunca usam cores fixas: sempre estas variáveis, então o tema
    escuro só precisa trocar os valores abaixo.
    ========================================================================== */
@@ -10,16 +12,16 @@
     color-scheme: light dark;
 
     /* Cores — tema claro */
-    --color-bg: #ffffff;
-    --color-bg-elevated: #f5f6f8;
-    --color-text: #0b0d10;
-    --color-text-muted: #5b6270;
-    --color-accent: #2f55ff;
-    --color-accent-strong: #1f3fd6;
+    --color-bg: #fffcfa;
+    --color-bg-elevated: #f8f2ef;
+    --color-text: #120a08;
+    --color-text-muted: #6b5c56;
+    --color-accent: #5f4193;
+    --color-accent-strong: #4b3079;
     --color-on-accent: #ffffff;
-    --color-border: #e4e6eb;
-    --color-grid: rgb(11 13 16 / 0.06);
-    --color-success: #12805c;
+    --color-border: #ebe2dd;
+    --color-grid: rgb(18 10 8 / 0.06);
+    --color-success: #117755;
     --color-danger: #c8342b;
 
     /* Cores da marca WhatsApp, iguais nos dois temas */
@@ -62,15 +64,15 @@
 /* Tema escuro — mesmos tokens, outros valores */
 @media (prefers-color-scheme: dark) {
     :root {
-        --color-bg: #0b0d10;
-        --color-bg-elevated: #14171c;
-        --color-text: #f4f5f7;
-        --color-text-muted: #9aa1ac;
-        --color-accent: #6c8cff;
-        --color-accent-strong: #8ba4ff;
-        --color-on-accent: #0b0d10;
-        --color-border: #23262c;
-        --color-grid: rgb(244 245 247 / 0.05);
+        --color-bg: #0a0504;
+        --color-bg-elevated: #150d0b;
+        --color-text: #f6ece6;
+        --color-text-muted: #a8978f;
+        --color-accent: #9b8ac3;
+        --color-accent-strong: #b6a8d8;
+        --color-on-accent: #0a0504;
+        --color-border: #2c1f1b;
+        --color-grid: rgb(246 236 230 / 0.045);
         --color-success: #3ccf91;
         --color-danger: #ff7a70;
         --shadow-lift: 0 16px 32px -18px rgb(0 0 0 / 0.8);

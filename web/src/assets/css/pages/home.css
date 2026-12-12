@@ -35,7 +35,7 @@
     padding: calc(var(--header-height) + var(--space-4)) 0 var(--space-6);
 }
 
-/* Brilho azul atrás da foto */
+/* Brilho suave atrás da foto */
 .hero::after {
     content: "";
     position: absolute;
@@ -43,7 +43,7 @@
     z-index: -1;
     background: radial-gradient(
         circle at 72% 42%,
-        color-mix(in srgb, var(--color-accent) 18%, transparent),
+        color-mix(in srgb, var(--color-accent) 10%, transparent),
         transparent 45%
     );
     pointer-events: none;
@@ -79,7 +79,7 @@
     margin-top: var(--space-4);
 }
 
-/* Foto com moldura e "marcas de corte" nos cantos (estilo blueprint) */
+/* Foto recortada, sem fundo, com "marcas de corte" nos cantos (estilo blueprint) */
 .hero__media {
     position: relative;
     justify-self: center;
@@ -87,12 +87,6 @@
     max-width: 20rem;
     aspect-ratio: 3 / 4;
     margin: 0;
-    border: 1px solid var(--color-border);
-    background:
-        linear-gradient(var(--color-grid) 1px, transparent 1px) 0 0 / 24px 24px,
-        linear-gradient(90deg, var(--color-grid) 1px, transparent 1px) 0 0 / 24px 24px,
-        var(--color-bg-elevated);
-    box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.45);
 }
 
 .hero__media::before {
@@ -123,6 +117,8 @@
 .hero__photo {
     object-fit: cover;
     object-position: top center;
+    /* Sem painel atrás, as bordas da foto seriam cortes retos: somem aos poucos */
+    mask-image: linear-gradient(transparent, #000 3%, #000 78%, transparent);
 }
 
 /* Seta "role para baixo" */
