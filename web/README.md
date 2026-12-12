@@ -67,7 +67,7 @@ web/
     │   │   ├── main.js       menu mobile, sombra do header, destaque da seção
     │   │   ├── carousel.js   setas, pontos e arrastar do carrossel
     │   │   └── contact-form.js envio do formulário sem sair da página
-    │   ├── img/              me.png, favicon.svg
+    │   ├── img/              me.webp (foto), share.jpg (prévia do link), favicon.svg
     │   └── files/            resume.pdf
     │
     ├── blog/

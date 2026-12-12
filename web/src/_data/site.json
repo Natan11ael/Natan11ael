@@ -5,7 +5,7 @@
 
   "githubUser": "Natan11ael",
 
-  "brand": "Cattac Softwares",
+  "brand": "Kattec Softwares",
   "fullName": "Natanael de Sousa",
   "role": { "pt": "Engenharia de software", "en": "Software Engineer" },
   "tagline": {
@@ -13,10 +13,10 @@
     "en": "Building Full-Stack solutions with a focus on performance and user experience."
   },
   "description": {
-    "pt": "Cattac Softwares: sites, sistemas web, aplicativos, jogos e automação, feitos por Natanael de Sousa.",
-    "en": "Cattac Softwares: websites, web systems, mobile apps, games and automation, made by software engineer Natanael de Sousa."
+    "pt": "Kattec Softwares: sites, sistemas web, aplicativos, jogos e automação, feitos por Natanael de Sousa.",
+    "en": "Kattec Softwares: websites, web systems, mobile apps, games and automation, made by software engineer Natanael de Sousa."
   },
-  "image": "/assets/img/me.png",
+  "image": "/assets/img/share.jpg",
 
   "email": "natannakenoael@gmail.com",
   "phone": {
@@ -26,8 +26,8 @@
   "whatsapp": {
     "number": "5511947629302",
     "message": {
-      "pt": "Olá, Natanael! Vim pelo site da Cattac Softwares e quero falar sobre um projeto.",
-      "en": "Hi Natanael! I found you through the Cattac Softwares website and want to talk about a project."
+      "pt": "Olá, Natanael! Vim pelo site da Kattec Softwares e quero falar sobre um projeto.",
+      "en": "Hi Natanael! I found you through the Kattec Softwares website and want to talk about a project."
     }
   },
   "booking": "",
