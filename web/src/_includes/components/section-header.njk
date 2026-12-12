@@ -1,14 +1,15 @@
 {#
-  Cabeçalho padrão de seção: índice ("01"), título e texto de apoio opcional.
+  Cabeçalho padrão de seção: número ("01"), título e texto de apoio opcional.
+  O número vem do CSS (components.css), na ordem em que as seções aparecem.
 
   Uso:
     {% from "components/section-header.njk" import sectionHeader %}
-    {{ sectionHeader("01", "About", id="about-title") }}
-    {{ sectionHeader("02", "Projects", lead="Texto curto...", id="projects-title") }}
+    {{ sectionHeader("About", id="about-title") }}
+    {{ sectionHeader("Projects", lead="Texto curto...", id="projects-title") }}
 #}
-{% macro sectionHeader(index, title, lead="", id="", level=2) %}
+{% macro sectionHeader(title, lead="", id="", level=2) %}
 <header class="section-header">
-  <p class="eyebrow">{{ index }}</p>
+  <p class="eyebrow section-header__number" aria-hidden="true"></p>
   <h{{ level }} class="section-header__title"{% if id %} id="{{ id }}"{% endif %}>{{ title }}</h{{ level }}>
   {%- if lead %}
   <p class="section-header__lead">{{ lead }}</p>

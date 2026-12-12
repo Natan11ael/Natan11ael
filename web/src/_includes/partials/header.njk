@@ -5,6 +5,7 @@
     menu (assets/js/main.js). Sem JS, o menu continua visível e rolável.
   - O botão de idioma leva à mesma página no outro idioma (ou ao início, se
     ela só existir em um) e fica sempre visível, também no celular.
+  - Item com "collection" (site.json) só aparece se ela tiver algo no idioma.
   - Na Home, o link da seção visível fica destacado (scrollspy em main.js).
 #}
 <header class="site-header" data-site-header>
@@ -24,6 +25,7 @@
     <nav id="site-nav" class="site-nav" aria-label="{{ ui.mainNav | t(lang) }}" data-site-nav>
       <ul class="site-nav__list">
         {%- for item in site.nav %}
+          {%- if not item.collection or (collections[item.collection] | ofLang(lang) | length) %}
           {%- set itemUrl = item.url | localUrl(lang) %}
           {%- set sectionUrl = ("/" + item.section + "/") | localUrl(lang) %}
           {%- set isCurrent = page.url == itemUrl or (item.section and (page.url or "").startsWith(sectionUrl)) %}
@@ -34,6 +36,7 @@
             {%- if item.section %} data-section="{{ item.section }}"{% endif %}
             {%- if isCurrent %} aria-current="page"{% endif %}>{{ item.label | t(lang) }}</a>
         </li>
+          {%- endif %}
         {%- endfor %}
       </ul>
       <a class="btn btn--primary btn--sm site-nav__cta" href="{{ "/#contact" | localUrl(lang) }}">{{ ui.contact | t(lang) }}</a>

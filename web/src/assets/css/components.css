@@ -54,12 +54,23 @@
     background: currentColor;
 }
 
-/* Cabeçalho de seção ------------------------------------------------------ */
+/* Cabeçalho de seção ------------------------------------------------------
+   O número (01, 02...) é contado aqui: seção que não aparece não deixa buraco
+   na sequência. A contagem começa no <main>. */
+main {
+    counter-reset: section;
+}
+
 .section-header {
+    counter-increment: section;
     display: grid;
     gap: var(--space-1);
     max-width: 40rem;
     margin-bottom: var(--space-4);
+}
+
+.section-header__number::after {
+    content: counter(section, decimal-leading-zero);
 }
 
 .section-header__title {
@@ -92,6 +103,13 @@
 
 .section-heading-row .section-header {
     margin-bottom: 0;
+}
+
+/* Aviso de lista vazia (Projetos e Blog sem nada publicado) */
+.empty {
+    max-width: 40rem;
+    margin: 0 0 var(--space-3);
+    color: var(--color-text-muted);
 }
 
 /* Contador ao lado de títulos ("All projects 11") */

@@ -17,6 +17,10 @@ extraJS:
 {% from "components/contact-card.njk" import contactCard %}
 {% from "components/achievement-card.njk" import achievementCard with context %}
 
+{# Sem projetos ou artigos no idioma, a seção e o link do menu não aparecem #}
+{% set projects = collections.projects | ofLang(lang) %}
+{% set posts = collections.posts | ofLang(lang) %}
+
 {# Hero ------------------------------------------------------------------- #}
 <section id="home" class="hero" aria-labelledby="hero-title">
   <div class="hero__grid container">
@@ -26,7 +30,11 @@ extraJS:
       <p class="hero__lead">{{ site.tagline | t(lang) }}</p>
 
       <div class="hero__actions">
+        {%- if projects.length %}
         <a class="btn btn--primary" href="#projects">{{ ui.viewProjects | t(lang) }} {% icon "fa:solid/arrow-right" %}</a>
+        {%- else %}
+        <a class="btn btn--primary" href="#services">{{ ui.viewServices | t(lang) }} {% icon "fa:solid/arrow-right" %}</a>
+        {%- endif %}
         <a class="btn" href="#contact">{{ ui.getInTouch | t(lang) }}</a>
       </div>
 
@@ -54,11 +62,11 @@ extraJS:
   <a class="hero__scroll" href="#services" aria-label="{{ ui.scrollToServices | t(lang) }}">{% icon "fa:solid/arrow-down" %}</a>
 </section>
 
-{# 01 · Serviços (textos em _data/services.json) ----------------------------
+{# Serviços (textos em _data/services.json) ----------------------------
    Clicar num serviço leva ao formulário já com ele escolhido (contact-form.js). #}
 <section id="services" class="section" aria-labelledby="services-title">
   <div class="container">
-    {{ sectionHeader("01", ui.services | t(lang), id="services-title") }}
+    {{ sectionHeader(ui.services | t(lang), id="services-title") }}
 
     <ul class="services">
       {%- for service in services %}
@@ -80,12 +88,12 @@ extraJS:
   </div>
 </section>
 
-{# 02 · Vitrine de feitos ---------------------------------------------------
+{# Vitrine de feitos ---------------------------------------------------
    Feitos sem repositório vêm de _data/achievements.json. Projeto do GitHub
    entra sozinho quando o portfolio.json dele tem "result". #}
 <section id="achievements" class="section" aria-labelledby="achievements-title">
   <div class="container">
-    {{ sectionHeader("02", ui.achievements | t(lang), lead=ui.achievementsLead | t(lang), id="achievements-title") }}
+    {{ sectionHeader(ui.achievements | t(lang), lead=ui.achievementsLead | t(lang), id="achievements-title") }}
 
     <ul class="achievements">
       {%- for item in achievements %}
@@ -110,21 +118,23 @@ extraJS:
   </div>
 </section>
 
-{# 03 · Projetos em destaque ---------------------------------------------- #}
+{# Projetos em destaque ---------------------------------------------- #}
+{% if projects.length %}
 <section id="projects" class="section" aria-labelledby="projects-title">
   <div class="container">
     <div class="section-heading-row">
-      {{ sectionHeader("03", ui.featuredProjects | t(lang), id="projects-title") }}
+      {{ sectionHeader(ui.featuredProjects | t(lang), id="projects-title") }}
       <a class="btn" href="{{ "/projects/" | localUrl(lang) }}">{{ ui.viewAll | t(lang) }} {% icon "fa:solid/arrow-right" %}</a>
     </div>
-    {{ carousel(collections.projects | ofLang(lang) | featured(6), ui.featuredProjects | t(lang)) }}
+    {{ carousel(projects | featured(6), ui.featuredProjects | t(lang)) }}
   </div>
 </section>
+{% endif %}
 
-{# 04 · Como eu trabalho (textos em _data/process.json) -------------------- #}
+{# Como eu trabalho (textos em _data/process.json) -------------------- #}
 <section id="process" class="section" aria-labelledby="process-title">
   <div class="container">
-    {{ sectionHeader("04", ui.process | t(lang), id="process-title") }}
+    {{ sectionHeader(ui.process | t(lang), id="process-title") }}
 
     <ol class="process">
       {%- for step in process %}
@@ -137,10 +147,10 @@ extraJS:
   </div>
 </section>
 
-{# 05 · Garantias (textos em _data/guarantees.json) ------------------------ #}
+{# Garantias (textos em _data/guarantees.json) ------------------------ #}
 <section id="guarantees" class="section" aria-labelledby="guarantees-title">
   <div class="guarantees container">
-    {{ sectionHeader("05", ui.guarantees | t(lang), id="guarantees-title") }}
+    {{ sectionHeader(ui.guarantees | t(lang), id="guarantees-title") }}
 
     <ul class="guarantees__list">
       {%- for item in guarantees %}
@@ -156,10 +166,10 @@ extraJS:
   </div>
 </section>
 
-{# 06 · About -------------------------------------------------------------- #}
+{# About -------------------------------------------------------------- #}
 <section id="about" class="section" aria-labelledby="about-title">
   <div class="container">
-    {{ sectionHeader("06", ui.about | t(lang), id="about-title") }}
+    {{ sectionHeader(ui.about | t(lang), id="about-title") }}
 
     <div class="about">
       <div class="about__text">
@@ -212,18 +222,20 @@ extraJS:
   </div>
 </section>
 
-{# 07 · Posts em destaque ------------------------------------------------- #}
+{# Posts em destaque ------------------------------------------------- #}
+{% if posts.length %}
 <section id="blog" class="section" aria-labelledby="blog-title">
   <div class="container">
     <div class="section-heading-row">
-      {{ sectionHeader("07", ui.featuredPosts | t(lang), id="blog-title") }}
+      {{ sectionHeader(ui.featuredPosts | t(lang), id="blog-title") }}
       <a class="btn" href="{{ "/blog/" | localUrl(lang) }}">{{ ui.viewAll | t(lang) }} {% icon "fa:solid/arrow-right" %}</a>
     </div>
-    {{ carousel(collections.posts | ofLang(lang) | featured(4), ui.featuredPosts | t(lang)) }}
+    {{ carousel(posts | featured(4), ui.featuredPosts | t(lang)) }}
   </div>
 </section>
+{% endif %}
 
-{# 08 · Contato (formulário via Formspree; envio em assets/js/contact-form.js).
+{# Contato (formulário via Formspree; envio em assets/js/contact-form.js).
    Os nomes dos campos e os valores das opções ficam em português porque é
    assim que chegam no e-mail. Opções em _data/quoteForm.json. #}
 {% macro quoteOptions(options) %}
@@ -233,7 +245,7 @@ extraJS:
 {% endmacro %}
 <section id="contact" class="section" aria-labelledby="contact-title">
   <div class="container">
-    {{ sectionHeader("08", ui.contact | t(lang), lead=ui.contactLead | t(lang), id="contact-title") }}
+    {{ sectionHeader(ui.contact | t(lang), lead=ui.contactLead | t(lang), id="contact-title") }}
 
     <div class="contact">
       <ul class="contact__list">

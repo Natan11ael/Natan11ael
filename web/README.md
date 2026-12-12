@@ -190,12 +190,21 @@ image: /assets/img/projects/nome.png   # opcional (capa); sem ela usa a capa pad
 featured: true        # opcional: aparece primeiro nos destaques
 description: Frase curta que aparece abaixo do título.   # opcional
 onlyLang: pt          # opcional: não aparece no outro idioma
+draft: true           # opcional: rascunho, não aparece no site
 ---
 
 Texto em Markdown...
 ```
 
 **Novo artigo** — mesmo formato em `src/blog/posts/nome-do-artigo.md` (sem `type`).
+
+**Rascunhos** — com `draft: true` o arquivo fica guardado, mas não vira página
+nem aparece em listas. Escreveu o texto de verdade? Apague essa linha. Os
+projetos e artigos de exemplo estão todos assim.
+
+**Seções vazias** — sem nenhum projeto (ou artigo) publicado no idioma, a seção
+some da página inicial e do menu, e `/projects/` (ou `/blog/`) mostra um aviso.
+Volta tudo sozinho com o primeiro item.
 
 Layout e endereço (`/projects/nome-do-projeto/`) vêm do arquivo `posts.11tydata`
 da pasta — não é preciso repetir no arquivo. Use nomes de arquivo em

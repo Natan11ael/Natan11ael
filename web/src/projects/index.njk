@@ -25,6 +25,7 @@ extraJS:
   </div>
 </section>
 
+{% if items.length %}
 <section class="section section--compact" aria-labelledby="featured-title">
   <div class="container">
     <h2 class="section-header__title section-header__title--sm" id="featured-title">{{ ui.featured | t(lang) }}</h2>
@@ -44,3 +45,11 @@ extraJS:
     </div>
   </div>
 </section>
+{% else %}
+<section class="section section--compact">
+  <div class="container">
+    <p class="empty">{{ ui.noProjects | t(lang) }}</p>
+    <a class="btn btn--primary" href="{{ "/#achievements" | localUrl(lang) }}">{{ ui.viewAchievements | t(lang) }} {% icon "fa:solid/arrow-right" %}</a>
+  </div>
+</section>
+{% endif %}

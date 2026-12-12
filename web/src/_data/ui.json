@@ -9,6 +9,7 @@
   "rights": { "pt": "Todos os direitos reservados.", "en": "All rights reserved." },
   "whatsappButton": { "pt": "Conversar pelo WhatsApp", "en": "Chat on WhatsApp" },
 
+  "viewServices": { "pt": "Ver serviços", "en": "View services" },
   "viewProjects": { "pt": "Ver projetos", "en": "View projects" },
   "getInTouch": { "pt": "Falar comigo", "en": "Get in touch" },
   "socialLinks": { "pt": "Redes sociais", "en": "Social links" },
@@ -39,6 +40,11 @@
     "en": "Games, apps, tools and experiments I've built."
   },
   "featuredProjects": { "pt": "Projetos em destaque", "en": "Featured projects" },
+  "noProjects": {
+    "pt": "Os projetos ainda estão sendo preparados. Enquanto isso, veja o que já entreguei.",
+    "en": "The projects are still being prepared. Meanwhile, see what I have delivered."
+  },
+  "viewAchievements": { "pt": "Ver feitos", "en": "View achievements" },
   "allProjects": { "pt": "Todos os projetos", "en": "All projects" },
   "featured": { "pt": "Destaques", "en": "Featured" },
   "viewAll": { "pt": "Ver todos", "en": "View all" },
@@ -63,6 +69,10 @@
   "techStack": { "pt": "Tecnologias que uso", "en": "Tech stack" },
 
   "featuredPosts": { "pt": "Artigos em destaque", "en": "Featured posts" },
+  "noPosts": {
+    "pt": "Nenhum artigo publicado ainda. Enquanto isso, conheça os serviços.",
+    "en": "No posts published yet. Meanwhile, take a look at the services."
+  },
   "allPosts": { "pt": "Todos os artigos", "en": "All posts" },
   "blogTitle": { "pt": "Artigos e anotações", "en": "Articles and notes" },
   "blogLead": {

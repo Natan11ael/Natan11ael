@@ -38,9 +38,9 @@
   "nav": [
     { "label": { "pt": "Serviços", "en": "Services" }, "url": "/#services", "section": "services" },
     { "label": { "pt": "Feitos", "en": "Achievements" }, "url": "/#achievements", "section": "achievements" },
-    { "label": { "pt": "Projetos", "en": "Projects" }, "url": "/#projects", "section": "projects" },
+    { "label": { "pt": "Projetos", "en": "Projects" }, "url": "/#projects", "section": "projects", "collection": "projects" },
     { "label": { "pt": "Sobre", "en": "About" }, "url": "/#about", "section": "about" },
-    { "label": "Blog", "url": "/#blog", "section": "blog" },
+    { "label": "Blog", "url": "/#blog", "section": "blog", "collection": "posts" },
     { "label": { "pt": "Currículo", "en": "Resume" }, "url": "/resume/" }
   ],
 

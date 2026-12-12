@@ -5,10 +5,15 @@
  *   collections.posts     -> src/blog/posts/*.md
  *   collections.projects  -> projetos do GitHub (src/projects/github.njk)
  *                            e depois os manuais (src/projects/posts/*.md)
+ *
+ * Com `draft: true` no front matter, o arquivo é um rascunho: não vira página
+ * nem entra em nenhuma lista.
  */
 const byNewest = (a, b) => b.date - a.date;
 
 module.exports = function (eleventyConfig) {
+  eleventyConfig.addPreprocessor("drafts", "md", (data) => (data.draft ? false : undefined));
+
   eleventyConfig.addCollection("posts", (api) =>
     api.getFilteredByGlob("src/blog/posts/*.md").filter((item) => item.url).sort(byNewest),
   );
