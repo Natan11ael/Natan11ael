@@ -1,0 +1,48 @@
+# Publica na aba Releases cada tag de versão (v2.0.0, v2.1.0...).
+# O título e a descrição da release são os da própria tag.
+name: Publicar release
+
+on:
+    push:
+        # Versão nova: git push origin v2.1.0
+        tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+        # Mudança neste arquivo: publica também as tags que ainda não têm release
+        branches: ["main"]
+        paths: [".github/workflows/release.yml"]
+
+# Só o necessário para criar a release
+permissions:
+    contents: write
+
+concurrency:
+    group: "release"
+    cancel-in-progress: false
+
+jobs:
+    release:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout (Baixar código do repositório)
+              uses: actions/checkout@v4
+
+            - name: Release (Publicar as tags que ainda não têm release)
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  # O checkout não traz a descrição das tags
+                  git fetch --force --tags origin
+
+                  for tag in $(git tag --list 'v[0-9]*.[0-9]*.[0-9]*' --sort=version:refname); do
+                      read_tag() { git for-each-ref "refs/tags/$tag" --format="%($1)"; }
+
+                      if [ "$(read_tag objecttype)" != "tag" ]; then
+                          echo "$tag: sem descrição (crie com git tag -a), ignorada"
+                      elif gh release view "$tag" > /dev/null 2>&1; then
+                          echo "$tag: já publicada"
+                      else
+                          read_tag contents:body > "$RUNNER_TEMP/notas.md"
+                          gh release create "$tag" --verify-tag \
+                              --title "$(read_tag contents:subject)" \
+                              --notes-file "$RUNNER_TEMP/notas.md"
+                      fi
+                  done

@@ -20,6 +20,22 @@ O deploy é automático: todo push na `main` que altere `web/` roda
 roda a cada 3 horas para buscar novidades dos projetos.
 Branches de trabalho (ex.: `v2-comercial`) **não** são publicadas.
 
+## Nova versão
+
+1. Descreva as mudanças no topo do `CHANGELOG.md` e rode
+   `npm version 2.1.0 --no-git-tag-version`, com o número novo.
+2. Envie para a `main` e espere a publicação do site terminar.
+3. Copie as notas para um arquivo `notas.txt`, com o título da versão na
+   primeira linha e uma linha em branco depois. Então crie e envie a tag:
+
+   ```bash
+   git tag -a v2.1.0 --cleanup=verbatim -F notas.txt
+   git push origin v2.1.0
+   ```
+
+O workflow `.github/workflows/release.yml` publica a release com o título e a
+descrição da tag.
+
 ## Estrutura
 
 ```
