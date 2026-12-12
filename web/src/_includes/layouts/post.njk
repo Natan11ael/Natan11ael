@@ -1,0 +1,34 @@
+---
+layout: layouts/base.njk
+extraCSS:
+  - /assets/css/pages/post.css
+---
+{#
+  Layout de post (blog e projetos).
+  backUrl/backLabel vêm do arquivo de dados da pasta:
+    src/blog/posts/posts.11tydata.json
+    src/projects/posts/posts.11tydata.json
+#}
+<article class="post">
+  <header class="post__header container container--narrow">
+    <a class="post__back" href="{{ backUrl }}">{% icon "fa:solid/arrow-left" %} {{ backLabel }}</a>
+    <p class="post__meta">
+      {%- if type %}<span class="badge">{{ type }}</span>{% endif %}
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>
+    </p>
+    <h1 class="post__title">{{ title }}</h1>
+    {%- if description %}
+    <p class="post__lead">{{ description }}</p>
+    {%- endif %}
+  </header>
+
+  {%- if image %}
+  <figure class="post__cover container container--narrow">
+    <img src="{{ image }}" alt="" />
+  </figure>
+  {%- endif %}
+
+  <div class="post__content prose container container--narrow">
+    {{ content | safe }}
+  </div>
+</article>

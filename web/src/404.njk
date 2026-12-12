@@ -1,13 +1,16 @@
 ---
 layout: layouts/base.njk
-title: Page Not Found
+title: Page not found
 permalink: 404.html
-extraCSS: 
- - /assets/css/404.css
 ---
-<section
-  id="home"
-  class="section">
-  <h1>404</h1>
-  <p>Page not found.</p>
+<section class="page-hero page-hero--full">
+  <div class="container">
+    <p class="eyebrow">Error 404</p>
+    <h1 class="page-hero__title">Page not found</h1>
+    <p class="page-hero__lead">The page you're looking for doesn't exist or was moved.</p>
+    <div class="page-hero__actions">
+      <a class="btn btn--primary" href="/">{% icon "fa:solid/arrow-left" %} Back to home</a>
+      <a class="btn" href="/projects/">See projects</a>
+    </div>
+  </div>
 </section>

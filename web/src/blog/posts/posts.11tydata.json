@@ -1,0 +1,6 @@
+{
+  "layout": "layouts/post.njk",
+  "permalink": "/blog/{{ page.fileSlug }}/",
+  "backUrl": "/blog/",
+  "backLabel": "All posts"
+}

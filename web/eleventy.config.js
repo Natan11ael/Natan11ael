@@ -1,0 +1,56 @@
+/**
+ * Configuração do Eleventy (gerador do site estático).
+ *
+ * O site é publicado em https://natan11ael.github.io/Natan11ael/ — por isso
+ * todo link absoluto ("/assets/...", "/blog/") recebe o prefixo /Natan11ael/
+ * no build (pathPrefix + HtmlBasePlugin). Nos templates, escreva os links
+ * sempre a partir da raiz ("/projects/"), nunca com o prefixo.
+ *
+ * Organização:
+ *   config/collections.js  coleções (posts do blog, projetos)
+ *   config/filters.js      filtros usados nos templates ({{ x | filtro }})
+ *   config/shortcodes.js   shortcodes ({% icon "fa:brands/github" %})
+ */
+const collections = require("./config/collections");
+const filters = require("./config/filters");
+const shortcodes = require("./config/shortcodes");
+
+module.exports = async function (eleventyConfig) {
+  const { HtmlBasePlugin } = await import("@11ty/eleventy");
+  const { eleventyImageTransformPlugin } = await import("@11ty/eleventy-img");
+
+  // Prefixa href/src absolutos com pathPrefix (/assets/x -> /Natan11ael/assets/x)
+  eleventyConfig.addPlugin(HtmlBasePlugin);
+
+  // Otimiza toda <img> do HTML final: gera AVIF/WebP, adiciona width/height
+  // (evita "pulos" de layout) e lazy-loading. Use o atributo
+  // eleventy:widths="320,640" numa <img> para gerar tamanhos específicos.
+  eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
+    formats: ["avif", "webp", "auto"],
+    widths: ["auto"],
+    failOnError: false, // imagem remota quebrada não derruba o deploy
+    htmlOptions: {
+      imgAttributes: { loading: "lazy", decoding: "async" },
+    },
+  });
+
+  collections(eleventyConfig);
+  filters(eleventyConfig);
+  shortcodes(eleventyConfig);
+
+  // Arquivos copiados como estão para o site final
+  eleventyConfig.addPassthroughCopy("src/assets");
+
+  return {
+    pathPrefix: "/Natan11ael/",
+    dir: {
+      input: "src",
+      output: "_site",
+      includes: "_includes",
+      data: "_data",
+    },
+    templateFormats: ["njk", "md"],
+    htmlTemplateEngine: "njk",
+    markdownTemplateEngine: "njk",
+  };
+};

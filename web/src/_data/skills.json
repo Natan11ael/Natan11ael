@@ -1,0 +1,14 @@
+[
+  { "label": "HTML", "icon": "dev:html5/html5-plain" },
+  { "label": "CSS", "icon": "dev:css3/css3-plain" },
+  { "label": "JavaScript", "icon": "dev:javascript/javascript-plain" },
+  { "label": "TypeScript", "icon": "dev:typescript/typescript-plain" },
+  { "label": "Node.js", "icon": "dev:nodejs/nodejs-plain" },
+  { "label": "React", "icon": "dev:react/react-original" },
+  { "label": "Python", "icon": "dev:python/python-plain" },
+  { "label": "C++", "icon": "dev:cplusplus/cplusplus-plain" },
+  { "label": "Java", "icon": "dev:java/java-plain" },
+  { "label": "MySQL", "icon": "dev:mysql/mysql-original" },
+  { "label": "Git", "icon": "dev:git/git-plain" },
+  { "label": "GitHub", "icon": "dev:github/github-original" }
+]

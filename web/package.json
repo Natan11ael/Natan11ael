@@ -22,6 +22,9 @@
   },
   "homepage": "https://natan11ael.github.io/Natan11ael/",
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.6"
+    "@11ty/eleventy": "^3.1.6",
+    "@11ty/eleventy-img": "^7.1.1",
+    "@fortawesome/fontawesome-free": "^7.3.1",
+    "devicon": "^2.18.0"
   }
 }

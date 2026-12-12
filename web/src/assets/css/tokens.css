@@ -1,17 +1,28 @@
-/* Design tokens — single source of truth for color and type.
-   Concept: "blueprint" — a technical drawing feel (hairlines, mono
-   annotations, one signal-blue accent) that fits a developer's portfolio. */
+/* ==========================================================================
+   TOKENS — fonte única de cores, tipografia, espaçamento e medidas.
+   Conceito visual "blueprint": desenho técnico (linhas finas, anotações em
+   fonte mono, grade de fundo e um único azul de destaque).
+   Componentes nunca usam cores fixas: sempre estas variáveis, então o tema
+   escuro só precisa trocar os valores abaixo.
+   ========================================================================== */
 
 :root {
-    /* Color — light theme */
+    color-scheme: light dark;
+
+    /* Cores — tema claro */
     --color-bg: #ffffff;
     --color-bg-elevated: #f5f6f8;
     --color-text: #0b0d10;
     --color-text-muted: #5b6270;
     --color-accent: #2f55ff;
+    --color-accent-strong: #1f3fd6;
+    --color-on-accent: #ffffff;
     --color-border: #e4e6eb;
+    --color-grid: rgb(11 13 16 / 0.06);
+    --color-success: #12805c;
+    --color-danger: #c8342b;
 
-    /* Type */
+    /* Tipografia */
     --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
     --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-mono: ui-monospace, "SF Mono", "IBM Plex Mono", Menlo, Consolas, monospace;
@@ -19,27 +30,45 @@
     --text-xs: 0.75rem;
     --text-sm: 0.875rem;
     --text-base: 1rem;
+    --text-md: 1.125rem;
     --text-lg: 1.5rem;
-    --text-2xl: clamp(2rem, 4vw, 2.75rem);
-    --text-hero: clamp(2.75rem, 7vw, 5rem);
+    --text-2xl: clamp(1.875rem, 4vw, 2.75rem);
+    --text-hero: clamp(2.5rem, 7vw, 5rem);
 
+    /* Espaçamento */
     --space-1: 0.5rem;
     --space-2: 1rem;
     --space-3: 1.5rem;
     --space-4: 2.5rem;
     --space-5: 4rem;
+    --space-6: 6rem;
 
+    /* Medidas */
     --max-width: 72rem;
+    --max-width-narrow: 46rem;
+    --gutter: clamp(1rem, 4vw, 2rem);
+    --header-height: 4.25rem;
+
+    /* Efeitos */
+    --shadow-lift: 0 16px 32px -18px rgb(11 13 16 / 0.35);
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --duration: 0.2s;
 }
 
-/* Same tokens, dark values — components never branch on theme directly */
+/* Tema escuro — mesmos tokens, outros valores */
 @media (prefers-color-scheme: dark) {
     :root {
         --color-bg: #0b0d10;
-        --color-bg-elevated: #1b1e24;
+        --color-bg-elevated: #14171c;
         --color-text: #f4f5f7;
         --color-text-muted: #9aa1ac;
         --color-accent: #6c8cff;
+        --color-accent-strong: #8ba4ff;
+        --color-on-accent: #0b0d10;
         --color-border: #23262c;
+        --color-grid: rgb(244 245 247 / 0.05);
+        --color-success: #3ccf91;
+        --color-danger: #ff7a70;
+        --shadow-lift: 0 16px 32px -18px rgb(0 0 0 / 0.8);
     }
 }

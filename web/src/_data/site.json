@@ -1,32 +1,36 @@
 {
+  "lang": "en",
+  "url": "https://natan11ael.github.io/Natan11ael",
+
   "name": "Natanael",
+  "fullName": "Natanael de Sousa",
   "role": "Software Engineer",
+  "tagline": "Building Full-Stack solutions with a focus on performance and user experience.",
+  "description": "Natanael de Sousa — Software Engineer. Full-Stack projects, games, tools and articles about C/C++, Python, JavaScript and graphics programming.",
+  "image": "/assets/img/me.png",
+
   "email": "natannakenoael@gmail.com",
-  "number": "+55 (11) 94762-9302",
-  "timelines": [
-    {
-      "data": "07.2025",
-      "title": "27ª Olimpíada Brasileira de Astronomia e Astronáutica - OBA",
-      "sub-title": "EE República do Suriname",
-      "desc": "Certificado pela Sociedade Astronômica Brasileira e Agência Espacial Brasileira. Reconhecimento por desempenho de excelência."
-    },
-    {
-      "data": "11.2025",
-      "title": "Devloper Full-Stack TCC",
-      "sub-title": "EE República do Suriname",
-      "desc": "Arquitetura e desenvolvimento completo (Web e Mobile) utilizando Flutter, cobrindo desde a interface até a integração de dados do TCC."
-    },
-    {
-      "data": "01.2026",
-      "title": "First Portfolio",
-      "sub-title": "by Me",
-      "desc": "Lançamento da primeira versão do meu portfólio pessoal, focado na apresentação de projetos iniciais e estruturação da minha identidade visual básica."
-    },
-    {
-      "data": "08.2026",
-      "title": "Update Portfolio",
-      "sub-title": "by Me",
-      "desc": "Redesign completo e otimização de performance. Adição de novos projetos, melhorias na experiência do usuário (UX) e inclusão de seções interativas."
-    }
+  "phone": {
+    "display": "+55 (11) 94762-9302",
+    "href": "+5511947629302"
+  },
+  "contactForm": "https://formspree.io/f/xjgvbjrb",
+  "resume": "/assets/files/resume.pdf",
+
+  "nav": [
+    { "label": "Home", "url": "/#home", "section": "home" },
+    { "label": "About", "url": "/#about", "section": "about" },
+    { "label": "Projects", "url": "/#projects", "section": "projects" },
+    { "label": "Blog", "url": "/#blog", "section": "blog" },
+    { "label": "Timeline", "url": "/#timeline", "section": "timeline" },
+    { "label": "Resume", "url": "/resume/" }
+  ],
+
+  "social": [
+    { "label": "GitHub", "url": "https://github.com/Natan11ael/", "icon": "fa:brands/github" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/natan-sou/", "icon": "fa:brands/linkedin" },
+    { "label": "Instagram", "url": "https://www.instagram.com/naytan.fox/", "icon": "fa:brands/instagram" },
+    { "label": "Facebook", "url": "https://web.facebook.com/natanael.sousa.2008/", "icon": "fa:brands/facebook" },
+    { "label": "YouTube", "url": "https://www.youtube.com/@naytan-fox/", "icon": "fa:brands/youtube" }
   ]
 }

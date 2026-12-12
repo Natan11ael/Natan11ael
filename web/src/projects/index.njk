@@ -1,0 +1,38 @@
+---
+layout: layouts/base.njk
+title: Projects
+description: Games, apps, tools and experiments built by Natanael de Sousa.
+permalink: /projects/
+extraJS:
+  - /assets/js/carousel.js
+---
+{% from "components/card.njk" import card %}
+{% from "components/carousel.njk" import carousel %}
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Portfolio</p>
+    <h1 class="page-hero__title">Projects</h1>
+    <p class="page-hero__lead">Games, apps, tools and experiments I've built.</p>
+  </div>
+</section>
+
+<section class="section section--compact" aria-labelledby="featured-title">
+  <div class="container">
+    <h2 class="section-header__title section-header__title--sm" id="featured-title">Featured</h2>
+    {{ carousel(collections.projects | featured(6), "Featured projects") }}
+  </div>
+</section>
+
+<section class="section section--compact" aria-labelledby="all-title">
+  <div class="container">
+    <h2 class="section-header__title section-header__title--sm" id="all-title">
+      All projects <span class="count">{{ collections.projects.length }}</span>
+    </h2>
+    <div class="card-grid">
+      {%- for item in collections.projects %}
+      {{ card(item) }}
+      {%- endfor %}
+    </div>
+  </div>
+</section>

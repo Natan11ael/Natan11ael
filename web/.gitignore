@@ -1,6 +1,7 @@
 # Dependências e build do Eleventy
 node_modules
 _site
+.cache
 
 # Variáveis locais (ex.: GITHUB_TOKEN)
 .env

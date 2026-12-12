@@ -1,35 +1,33 @@
+{# Rodapé: marca, contatos e redes. O ano é gerado no build ({% raw %}{% year %}{% endraw %}). #}
 <footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-col">
-      <a
-        class="footer-logo"
-        href="/"
-        aria-label="{{ site.name }}.">{{ site.name }}</a>
-      <p>
-        Building Full-Stack solutions with a focus on performance and user
-        experience.
-      </p>
-      <p>&copy; 2025 Natanael de Sousa. All rights reserved.</p>
+  <div class="site-footer__inner container">
+    <div class="site-footer__brand">
+      <a class="logo logo--sm" href="/" aria-label="{{ site.name }} — home">{{ site.name }}</a>
+      <p>{{ site.tagline }}</p>
     </div>
 
-    <div class="footer-col">
-      <h3>Contact</h3>
-      <ul>
-        <li><a href="mailto:{{ site.email }}"><i class="fa-solid fa-envelope"></i> {{ site.email }}</a></li>
-        <li><a href="tel:{{ site.number }}"><i class="fa-solid fa-phone"></i> {{ site.number }}</a></li>
-        <li><a href="/resume/"><i class="fa-solid fa-file-lines"></i> Resume</a></li>
+    <div class="site-footer__col">
+      <h2 class="site-footer__title">Contact</h2>
+      <ul class="link-list">
+        <li><a href="mailto:{{ site.email }}">{% icon "fa:solid/envelope" %} {{ site.email }}</a></li>
+        <li><a href="tel:{{ site.phone.href }}">{% icon "fa:solid/phone" %} {{ site.phone.display }}</a></li>
+        <li><a href="/resume/">{% icon "fa:solid/file-lines" %} Resume</a></li>
       </ul>
     </div>
 
-    <div class="footer-col">
-      <h3>Elsewhere</h3>
-      <ul>
-        <li><a href="https://github.com/Natan11ael/"><i class="fa-brands fa-github"></i> GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/natan-sou/"><i class="fa-brands fa-linkedin"></i> LinkedIn</a></li>
-        <li><a href="https://www.instagram.com/naytan.fox/"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
-        <li><a href="https://web.facebook.com/natanael.sousa.2008/"><i class="fa-brands fa-facebook"></i> Facebook</a></li>
-        <li><a href="https://www.youtube.com/@naytan-fox/"><i class="fa-brands fa-youtube"></i> Youtube</a></li>
+    <div class="site-footer__col">
+      <h2 class="site-footer__title">Elsewhere</h2>
+      <ul class="link-list">
+        {%- for item in site.social %}
+        <li><a href="{{ item.url }}" target="_blank" rel="noopener">{% icon item.icon %} {{ item.label }}</a></li>
+        {%- endfor %}
       </ul>
     </div>
   </div>
+
+  <div class="site-footer__bottom container">
+    <p>&copy; {% year %} {{ site.fullName }}. All rights reserved.</p>
+    <a class="site-footer__top" href="#main">Back to top {% icon "fa:solid/arrow-up" %}</a>
+  </div>
+  <!-- Ícones: Font Awesome Free (CC BY 4.0, fontawesome.com) · Devicon (MIT, devicon.dev) -->
 </footer>

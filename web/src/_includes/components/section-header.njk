@@ -1,0 +1,17 @@
+{#
+  Cabeçalho padrão de seção: índice ("01"), título e texto de apoio opcional.
+
+  Uso:
+    {% from "components/section-header.njk" import sectionHeader %}
+    {{ sectionHeader("01", "About", id="about-title") }}
+    {{ sectionHeader("02", "Projects", lead="Texto curto...", id="projects-title") }}
+#}
+{% macro sectionHeader(index, title, lead="", id="", level=2) %}
+<header class="section-header">
+  <p class="eyebrow">{{ index }}</p>
+  <h{{ level }} class="section-header__title"{% if id %} id="{{ id }}"{% endif %}>{{ title }}</h{{ level }}>
+  {%- if lead %}
+  <p class="section-header__lead">{{ lead }}</p>
+  {%- endif %}
+</header>
+{% endmacro %}

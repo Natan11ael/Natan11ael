@@ -1,0 +1,36 @@
+{#
+  Carrossel de cards (comportamento em assets/js/carousel.js).
+
+  Uso:
+    {% from "components/carousel.njk" import carousel %}
+    {{ carousel(items, "Featured projects") }}
+
+  Sem JS ele é uma faixa rolável comum; com JS ganha setas, pontos e arrastar.
+#}
+{% from "components/card.njk" import card %}
+
+{% macro carousel(items, label) %}
+<div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="{{ label }}">
+  <div class="carousel__track" data-carousel-track tabindex="0">
+    {%- for item in items %}
+    <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ items.length }}">
+      {{ card(item) }}
+    </div>
+    {%- endfor %}
+  </div>
+
+  <div class="carousel__controls">
+    <button class="carousel__arrow" type="button" data-carousel-prev aria-label="Previous">{% icon "fa:solid/arrow-left" %}</button>
+    <div class="carousel__dots">
+      {%- for item in items %}
+      <button
+        class="carousel__dot"
+        type="button"
+        data-carousel-dot="{{ loop.index0 }}"
+        aria-label="Go to {{ item.data.title }}"></button>
+      {%- endfor %}
+    </div>
+    <button class="carousel__arrow" type="button" data-carousel-next aria-label="Next">{% icon "fa:solid/arrow-right" %}</button>
+  </div>
+</div>
+{% endmacro %}

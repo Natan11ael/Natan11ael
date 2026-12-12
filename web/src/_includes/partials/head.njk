@@ -1,0 +1,41 @@
+{#- Conteúdo do <head>: metadados, SEO, prévias de compartilhamento e CSS. -#}
+{%- if title and title != "Home" -%}
+  {%- set pageTitle = title + " · " + site.fullName -%}
+{%- else -%}
+  {%- set pageTitle = site.fullName + " · " + site.role -%}
+{%- endif -%}
+{%- set pageDescription = description or site.description -%}
+{%- set pageUrl = site.url + page.url -%}
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ pageDescription }}" />
+<link rel="canonical" href="{{ pageUrl }}" />
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)" />
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+
+{# Prévia ao compartilhar o link (WhatsApp, LinkedIn, Discord...) #}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="{{ site.fullName }}" />
+<meta property="og:title" content="{{ pageTitle }}" />
+<meta property="og:description" content="{{ pageDescription }}" />
+<meta property="og:url" content="{{ pageUrl }}" />
+<meta property="og:image" content="{{ site.url }}{{ site.image }}" />
+<meta name="twitter:card" content="summary" />
+
+{# Troca "no-js" por "js" antes da pintura: o CSS só esconde o menu mobile se houver JS #}
+<script>document.documentElement.classList.replace("no-js", "js");</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" />
+
+<link rel="stylesheet" href="/assets/css/tokens.css" />
+<link rel="stylesheet" href="/assets/css/base.css" />
+<link rel="stylesheet" href="/assets/css/layout.css" />
+<link rel="stylesheet" href="/assets/css/components.css" />
+{%- for href in extraCSS %}
+<link rel="stylesheet" href="{{ href }}" />
+{%- endfor %}

@@ -1,23 +1,25 @@
+/* ==========================================================================
+   BASE — reset, tipografia global e utilitários.
+   ========================================================================== */
+
 *,
 *::before,
 *::after {
     box-sizing: border-box;
 }
 
-html,
-body {
-    height: 100%;
-    margin: 0;
-}
-
 html {
     scroll-behavior: smooth;
+    /* Âncoras (#about, #contact) não ficam escondidas atrás do header fixo */
+    scroll-padding-top: calc(var(--header-height) + var(--space-2));
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
+    min-height: 100vh;
+    margin: 0;
     display: flex;
     flex-direction: column;
-    overflow: visible;
     background: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-body);
@@ -26,12 +28,22 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+main {
+    flex: 1;
+}
+
+main:focus {
+    outline: none;
+}
+
 h1,
 h2,
-h3 {
+h3,
+h4 {
     font-family: var(--font-display);
     line-height: 1.1;
     margin: 0;
+    text-wrap: balance;
 }
 
 p {
@@ -43,9 +55,30 @@ a {
     text-decoration: none;
 }
 
-img {
-    max-width: 100%;
+img,
+svg,
+video,
+iframe {
     display: block;
+    max-width: 100%;
+}
+
+/* eleventy-img envolve as imagens em <picture> */
+picture {
+    display: block;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+    color: inherit;
+}
+
+::selection {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
 }
 
 :focus-visible {
@@ -53,6 +86,47 @@ img {
     outline-offset: 3px;
 }
 
+/* Ícones SVG embutidos ({% icon %}) */
+.icon {
+    flex-shrink: 0;
+    vertical-align: -0.125em;
+}
+
+/* Utilitários ------------------------------------------------------------- */
+
+/* Esconde visualmente, mas mantém para leitores de tela */
+.visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* "Pular para o conteúdo" — aparece só ao navegar pelo teclado */
+.skip-link {
+    position: fixed;
+    top: var(--space-1);
+    left: var(--space-1);
+    z-index: 100;
+    padding: var(--space-1) var(--space-2);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    transform: translateY(-200%);
+    transition: transform var(--duration) var(--ease);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+/* Movimento reduzido (preferência do sistema) ------------------------------ */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;

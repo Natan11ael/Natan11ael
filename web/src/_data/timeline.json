@@ -1,0 +1,26 @@
+[
+  {
+    "date": "07.2025",
+    "title": "27ª Olimpíada Brasileira de Astronomia e Astronáutica - OBA",
+    "subtitle": "EE República do Suriname",
+    "description": "Certificado pela Sociedade Astronômica Brasileira e Agência Espacial Brasileira. Reconhecimento por desempenho de excelência."
+  },
+  {
+    "date": "11.2025",
+    "title": "Developer Full-Stack TCC",
+    "subtitle": "EE República do Suriname",
+    "description": "Arquitetura e desenvolvimento completo (Web e Mobile) utilizando Flutter, cobrindo desde a interface até a integração de dados do TCC."
+  },
+  {
+    "date": "01.2026",
+    "title": "First Portfolio",
+    "subtitle": "by Me",
+    "description": "Lançamento da primeira versão do meu portfólio pessoal, focado na apresentação de projetos iniciais e estruturação da minha identidade visual básica."
+  },
+  {
+    "date": "08.2026",
+    "title": "Update Portfolio",
+    "subtitle": "by Me",
+    "description": "Redesign completo e otimização de performance. Adição de novos projetos, melhorias na experiência do usuário (UX) e inclusão de seções interativas."
+  }
+]

@@ -2,33 +2,60 @@
 layout: layouts/base.njk
 title: Home
 permalink: /
-extraCSS: 
- - /assets/css/home.css
+bodyClass: page-home
+extraCSS:
+  - /assets/css/pages/home.css
+extraJS:
+  - /assets/js/carousel.js
+  - /assets/js/contact-form.js
 ---
-<section id="home" class="section">
-  <div class="section-inner home-grid">
-    <div class="home-text">
-      <h1>{{ site.name }} de Sousa</h1>
-      <p>{{ site.role }}</p>
+{% from "components/section-header.njk" import sectionHeader %}
+{% from "components/carousel.njk" import carousel %}
+
+{# Hero ------------------------------------------------------------------- #}
+<section id="home" class="hero" aria-labelledby="hero-title">
+  <div class="hero__grid container">
+    <div class="hero__text">
+      <p class="eyebrow">{{ site.role }}</p>
+      <h1 class="hero__title" id="hero-title">{{ site.fullName }}</h1>
+      <p class="hero__lead">{{ site.tagline }}</p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#projects">View projects {% icon "fa:solid/arrow-right" %}</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+
+      <ul class="social-list" aria-label="Social links">
+        {%- for item in site.social %}
+        <li>
+          <a class="social-list__link" href="{{ item.url }}" target="_blank" rel="noopener" aria-label="{{ item.label }}">{% icon item.icon %}</a>
+        </li>
+        {%- endfor %}
+      </ul>
     </div>
-    
-    <div class="home-image-wrapper">
+
+    <figure class="hero__media">
       <img
-        src="assets/imgs/me.png"
-        alt="Foto de {{ site.name }}"
-        class="home-image"
-      />
-    </div>
+        class="hero__photo"
+        src="/assets/img/me.png"
+        alt="Photo of {{ site.fullName }}"
+        eleventy:widths="320,640"
+        sizes="(max-width: 720px) 14rem, 20rem"
+        loading="eager"
+        fetchpriority="high" />
+    </figure>
   </div>
+
+  <a class="hero__scroll" href="#about" aria-label="Scroll to About">{% icon "fa:solid/arrow-down" %}</a>
 </section>
 
-<section
-  id="about"
-  class="section">
-  <div class="section-inner">
-    <h2>About</h2>
-    <div class="about-grid">
-      <div class="about-text">
+{# 01 · About -------------------------------------------------------------- #}
+<section id="about" class="section" aria-labelledby="about-title">
+  <div class="container">
+    {{ sectionHeader("01", "About", id="about-title") }}
+
+    <div class="about">
+      <div class="about__text">
         <p>
           Hello! I am <strong>Natanael</strong>, a software developer passionate
           about solving problems through code. My current focus is on the
@@ -47,202 +74,124 @@ extraCSS:
           system architecture.
         </p>
       </div>
-      <div class="about-stack">
-        <i class="devicon-html5-plain"></i>
-        <i class="devicon-css3-plain"></i>
-        <i class="devicon-javascript-plain"></i>
-        <i class="devicon-typescript-plain"></i>
-        <i class="devicon-nodejs-plain"></i>
-        <i class="devicon-react-original"></i>
-        <i class="devicon-python-plain"></i>
-        <i class="devicon-cplusplus-plain"></i>
-        <i class="devicon-java-plain"></i>
-        <i class="devicon-mysql-plain"></i>
-        <i class="devicon-git-plain"></i>
-        <i class="devicon-github-original"></i>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section
-  id="projects"
-  class="section">
-  <div class="section-inner">
-    <h2>Featured projects</h2>
-    <div class="carousel-wrapper">
-      <div class="carousel-track">
-        {% set posts = collections.projs | featuredPosts(3) %}
-        {% for post in posts %}
-          <a href="{{ post.url }}">
-            <article class="card carousel-item">
-              {% if post.data.image %}
-                <img
-                  class="card-image"
-                  src="{{ post.data.image }}"
-                  alt="{{ post.data.title }} cover"
-                />
-              {% else %}
-                <div
-                  class="card-image card-image--placeholder"
-                  aria-hidden="true">
-                  Post
-                </div>
-              {% endif %}
-              <div class="card-body">
-                <span class="card-type">{{ post.date | readableDate }}</span>
-                <h3>{{ post.data.title }}</h3>
-                <p class="card-excerpt">
-                  {{ post.templateContent | excerpt(140) }}
-                </p>
-              </div>
-            </article>
-          </a>
-        {% endfor %}
-      </div>
-      <div
-        class="carousel-indicators"
-        aria-hidden="true">
-        {% for post in posts %}
-          <button
-            class="carousel-dot {% if loop.first %}is-active{% endif %}"
-            aria-label="Go to post {{ loop.index }}">
-          </button>
-        {% endfor %}
-      </div>
-    </div>
-    <a
-      class="btn"
-      href="/projects/">Ver todos →</a>
-  </div>
-</section>
-
-<section
-  id="blog"
-  class="section">
-  <div class="section-inner">
-    <h2>Featured posts</h2>
-    <div class="carousel-wrapper">
-      <div class="carousel-track">
-        {% set posts = collections.posts | featuredPosts(3) %}
-        {% for post in posts %}
-          <a href="{{ post.url }}">
-            <article class="card carousel-item">
-              {% if post.data.image %}
-                <img
-                  class="card-image"
-                  src="{{ post.data.image }}"
-                  alt="{{ post.data.title }} cover"
-                />
-              {% else %}
-                <div
-                  class="card-image card-image--placeholder"
-                  aria-hidden="true">
-                  Post
-                </div>
-              {% endif %}
-              <div class="card-body">
-                <span class="card-type">{{ post.date | readableDate }}</span>
-                <h3>{{ post.data.title }}</h3>
-                <p class="card-excerpt">
-                  {{ post.templateContent | excerpt(140) }}
-                </p>
-              </div>
-            </article>
-          </a>
-        {% endfor %}
-      </div>
-      <div
-        class="carousel-indicators"
-        aria-hidden="true">
-        {% for post in posts %}
-          <button
-            class="carousel-dot {% if loop.first %}is-active{% endif %}"
-            aria-label="Go to post {{ loop.index }}">
-          </button>
-        {% endfor %}
-      </div>
-    </div>
-    <a
-      class="btn"
-      href="/blog/">Ver todos →</a>
-  </div>
-</section>
-
-<section
-  id="timeline"
-  class="section">
-  <div class="section-inner">
-    <h2>Timeline</h2>
-    <ul class="timeline-list">
-      {% for timeline in site.timelines %}
-        <li class="timeline-item">
-          <time class="timeline-date">{{ timeline.data }}</time>
-          <div class="timeline-content">
-            <h3>{{ timeline.title }}</h3>
-            <span class="timeline-subtitle">{{ timeline["sub-title"] }}</span>
-            <p>{{ timeline.desc }}</p>
-          </div>
+      <ul class="skill-grid" aria-label="Tech stack">
+        {%- for skill in skills %}
+        <li class="skill">
+          <span class="skill__icon">{% icon skill.icon %}</span>
+          <span class="skill__label">{{ skill.label }}</span>
         </li>
-      {% endfor %}
-    </ul>
+        {%- endfor %}
+      </ul>
+    </div>
   </div>
 </section>
 
-<section
-  id="contact"
-  class="section">
-  <div class="section-inner">
-    <h2>Contact</h2>
-    <div class="contact-grid">
-      <div class="contact-info">
-        <ul>
-          <li>
-            <a href="mailto:{{ site.email }}"><i
-                class="fa-solid fa-envelope"></i> {{ site.email }}</a>
-          </li>
-          <li>
-            <a href="tel:{{ site.number }}"><i class="fa-solid fa-phone"></i> {{
-                site.number
-              }}</a>
-          </li>
-          <li>
-            <a href="/resume/"><i class="fa-solid fa-file-lines"></i> Resume</a>
-          </li>
-        </ul>
-      </div>
-      <form
-        class="contact-form"
-        action="https://formspree.io/f/xjgvbjrb"
-        method="POST">
-        <input
-          type="text"
-          name="username"
-          placeholder="Username"
-          required
-        />
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          required
-        />
-        <input
-          type="text"
-          name="subject"
-          placeholder="Subject"
-          required
-        />
-        <textarea
-          name="message"
-          rows="5"
-          placeholder="How i can help you?"
-          required></textarea>
-        <button
-          type="submit"
-          class="btn">
-          Send Message <i class="fa-solid fa-paper-plane"></i>
-        </button>
+{# 02 · Projetos em destaque ---------------------------------------------- #}
+<section id="projects" class="section" aria-labelledby="projects-title">
+  <div class="container">
+    <div class="section-heading-row">
+      {{ sectionHeader("02", "Featured projects", id="projects-title") }}
+      <a class="btn" href="/projects/">View all {% icon "fa:solid/arrow-right" %}</a>
+    </div>
+    {{ carousel(collections.projects | featured(6), "Featured projects") }}
+  </div>
+</section>
+
+{# 03 · Posts em destaque ------------------------------------------------- #}
+<section id="blog" class="section" aria-labelledby="blog-title">
+  <div class="container">
+    <div class="section-heading-row">
+      {{ sectionHeader("03", "Featured posts", id="blog-title") }}
+      <a class="btn" href="/blog/">View all {% icon "fa:solid/arrow-right" %}</a>
+    </div>
+    {{ carousel(collections.posts | featured(4), "Featured posts") }}
+  </div>
+</section>
+
+{# 04 · Linha do tempo (dados em _data/timeline.json) --------------------- #}
+<section id="timeline" class="section" aria-labelledby="timeline-title">
+  <div class="container">
+    {{ sectionHeader("04", "Timeline", id="timeline-title") }}
+
+    <ol class="timeline">
+      {%- for item in timeline %}
+      <li class="timeline__item">
+        <span class="timeline__date">{{ item.date }}</span>
+        <div class="timeline__content">
+          <h3 class="timeline__title">{{ item.title }}</h3>
+          <p class="timeline__subtitle">{{ item.subtitle }}</p>
+          <p class="timeline__description">{{ item.description }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+{# 05 · Contato (formulário via Formspree; envio em assets/js/contact-form.js) #}
+<section id="contact" class="section" aria-labelledby="contact-title">
+  <div class="container">
+    {{ sectionHeader("05", "Contact", lead="Have a project or an opportunity in mind? Send me a message.", id="contact-title") }}
+
+    <div class="contact">
+      <ul class="contact__list">
+        <li>
+          <a class="contact-card" href="mailto:{{ site.email }}">
+            <span class="contact-card__icon">{% icon "fa:solid/envelope" %}</span>
+            <span class="contact-card__text">
+              <span class="contact-card__label">Email</span>
+              <span class="contact-card__value">{{ site.email }}</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="contact-card" href="tel:{{ site.phone.href }}">
+            <span class="contact-card__icon">{% icon "fa:solid/phone" %}</span>
+            <span class="contact-card__text">
+              <span class="contact-card__label">Phone</span>
+              <span class="contact-card__value">{{ site.phone.display }}</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="contact-card" href="/resume/">
+            <span class="contact-card__icon">{% icon "fa:solid/file-lines" %}</span>
+            <span class="contact-card__text">
+              <span class="contact-card__label">Resume</span>
+              <span class="contact-card__value">View or download</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+
+      <form class="form" action="{{ site.contactForm }}" method="POST" data-contact-form>
+        <div class="form__row">
+          <label class="field">
+            <span class="field__label">Name</span>
+            <input class="field__input" type="text" name="name" autocomplete="name" required />
+          </label>
+          <label class="field">
+            <span class="field__label">Email</span>
+            <input class="field__input" type="email" name="email" autocomplete="email" required />
+          </label>
+        </div>
+        <label class="field">
+          <span class="field__label">Subject</span>
+          <input class="field__input" type="text" name="subject" required />
+        </label>
+        <label class="field">
+          <span class="field__label">Message</span>
+          <textarea class="field__input" name="message" rows="5" placeholder="How can I help you?" required></textarea>
+        </label>
+
+        {# Anti-spam do Formspree: campo invisível que só robôs preenchem #}
+        <input class="visually-hidden" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <div class="form__footer">
+          <button class="btn btn--primary" type="submit">Send message {% icon "fa:solid/paper-plane" %}</button>
+          <p class="form__status" role="status" aria-live="polite" data-form-status></p>
+        </div>
       </form>
     </div>
   </div>
