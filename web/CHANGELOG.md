@@ -2,6 +2,18 @@
 
 Mudanças relevantes do site publicado em <https://natan11ael.github.io/Natan11ael/>.
 
+## 2.1.1 — 12 de dezembro de 2026
+
+Esta versão atualiza a imagem exibida ao compartilhar os links do site.
+
+### Melhorias
+
+- Nova imagem de compartilhamento, com ilustração em branco sobre o fundo escuro do site, legível também em miniatura.
+
+### Correções
+
+- Endereço da imagem atualizado a cada substituição, para reduzir a exibição de versões antigas guardadas por aplicativos e redes sociais.
+
 ## 2.1.0 — 12 de dezembro de 2026
 
 Esta versão renova a paleta de cores do site, com tons mais quentes e fundo mais escuro, e automatiza a publicação das versões no GitHub.
