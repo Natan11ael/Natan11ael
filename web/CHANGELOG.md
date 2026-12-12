@@ -1,0 +1,59 @@
+# Histórico de versões
+
+Mudanças relevantes do site publicado em <https://natan11ael.github.io/Natan11ael/>.
+
+## 2.0.0 — 12 de dezembro de 2026
+
+Esta versão transforma o portfólio pessoal no site comercial da Kattec Softwares. As principais novidades são a apresentação de serviços, o conteúdo em português e inglês e a publicação automática de projetos a partir dos respectivos repositórios no GitHub.
+
+### Novidades
+
+**Site comercial**
+- Nova identidade, com a marca Kattec Softwares em todas as páginas.
+- Seções de serviços, processo de trabalho e garantias ao cliente.
+- Vitrine de feitos, com as entregas, os resultados e as tecnologias de cada trabalho.
+
+**Projetos e documentação automáticos**
+- Cada projeto autoriza a própria exibição, pelo tópico `kattec-site` ou pelo arquivo `portfolio.json` em seu repositório. Nenhuma alteração no código do site é necessária.
+- Coleta automática da descrição, do README, da documentação e da imagem de capa.
+- Documentação de cada projeto publicada em páginas próprias, com menu de navegação.
+- Exigência de autorização registrada para a exibição de projetos identificados como de clientes. Repositórios privados e forks não são exibidos.
+- Atualização programada a cada três horas.
+- Primeiro projeto integrado: [Motif](https://github.com/Natan11ael/Motif), framework de interfaces para GameMaker.
+
+**Idiomas**
+- Site disponível em português e inglês, com alternância entre idiomas na mesma página.
+
+**Contato**
+- Atendimento por WhatsApp, telefone, e-mail e LinkedIn.
+- Formulário de orçamento com tipo de projeto, prazo e faixa de investimento.
+- Suporte a agendamento de reuniões, ainda não ativado.
+
+**Privacidade**
+- Política de privacidade elaborada com base na LGPD, em português e inglês.
+- Fontes, ícones e imagens fornecidos pelo próprio site, sem carregamento de arquivos de terceiros.
+- Suporte a estatísticas de visitas sem cookies, ainda não ativado.
+
+### Melhorias
+
+- Hospedagem no GitHub Pages, com testes e publicação automatizados.
+- Novo projeto visual, adaptado a computadores, tablets e celulares.
+- Fotografia de perfil atualizada e imagem própria para a prévia de links.
+- Carregamento mais rápido, com imagens otimizadas e ícones incorporados às páginas.
+- Código reorganizado em módulos e documentação revisada.
+- Seções sem conteúdo deixam de ser exibidas na página inicial e no menu.
+
+### Correções
+
+- Menu de navegação incompleto em celulares.
+- Rolagem lateral indevida na página de projetos em telas pequenas.
+- Endereços de projetos com formato incorreto e imagem indisponível.
+- Comportamento do carrossel com mouse, redimensionamento de tela e leitores de tela.
+- Exibição de estilos desatualizados após a publicação de uma nova versão.
+- Conflito entre dois processos de publicação, que deixava o site indisponível.
+
+### Segurança
+
+- Remoção de scripts, formulários e conteúdo incorporado dos textos obtidos dos repositórios.
+- Atualização de dependências de desenvolvimento com vulnerabilidades conhecidas.
+- Em caso de falha na consulta ao GitHub, a publicação é interrompida e a versão anterior permanece disponível.

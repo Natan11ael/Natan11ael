@@ -24,6 +24,7 @@ Branches de trabalho (ex.: `v2-comercial`) **não** são publicadas.
 
 ```
 web/
+├── CHANGELOG.md              histórico de versões (as mesmas notas das releases)
 ├── eleventy.config.js        configuração principal (plugins, prefixo /Natan11ael/)
 ├── config/
 │   ├── collections.js        coleções: posts do blog e projetos
