@@ -1,13 +1,13 @@
 # Portfólio — `web/`
 
-Site pessoal publicado em **https://natan11ael.github.io/Natan11ael/**.
+Site pessoal publicado em **https://kattec.com.br/**.
 Gerado com [Eleventy](https://www.11ty.dev/) (HTML estático, sem framework no navegador).
 
 ## Comandos
 
 ```bash
 npm install        # instala as dependências (uma vez)
-npm start          # servidor local com recarga automática -> http://localhost:8080/Natan11ael/
+npm start          # servidor local com recarga automática -> http://localhost:8080/
 npm run build      # gera o site final em _site/
 npm test           # confere as regras de permissão dos projetos
 ```
@@ -19,6 +19,25 @@ O deploy é automático: todo push na `main` que altere `web/` roda
 `.github/workflows/deploy-web.yml` e publica no GitHub Pages. O mesmo workflow
 roda a cada 3 horas para buscar novidades dos projetos.
 Branches de trabalho (ex.: `v2-comercial`) **não** são publicadas.
+
+## Domínio
+
+O site responde em `kattec.com.br`, registrado no Registro.br. O endereço
+antigo, `natan11ael.github.io/Natan11ael/`, redireciona sozinho para ele.
+
+- **GitHub:** o domínio fica em *Settings → Pages → Custom domain*, com
+  *Enforce HTTPS* marcado. O arquivo `CNAME` não é usado, porque o site sai por
+  um workflow próprio. Na conta, *Settings → Pages* mantém o domínio
+  verificado, com um registro TXT que não deve ser apagado.
+- **DNS no Registro.br**, na zona do domínio:
+
+  | Tipo  | Nome  | Valor                                                    |
+  | ----- | ----- | -------------------------------------------------------- |
+  | A     | vazio | 185.199.108.153, .109.153, .110.153 e .111.153 (4 linhas) |
+  | AAAA  | vazio | 2606:50c0:8000::153 até 8003::153 (4 linhas)              |
+  | CNAME | www   | natan11ael.github.io                                     |
+
+  Outros registros A, AAAA ou um curinga (`*`) impedem o certificado HTTPS.
 
 ## Nova versão
 
@@ -41,7 +60,7 @@ descrição da tag.
 ```
 web/
 ├── CHANGELOG.md              histórico de versões (as mesmas notas das releases)
-├── eleventy.config.js        configuração principal (plugins, prefixo /Natan11ael/)
+├── eleventy.config.js        configuração principal (plugins, imagens)
 ├── config/
 │   ├── collections.js        coleções: posts do blog, projetos e designs
 │   ├── filters.js            filtros dos templates (excerpt, datas, featured...)
@@ -149,7 +168,7 @@ site. Para o formulário abrir com um serviço já escolhido, use
   Mudou o formulário ou entrou um serviço novo? Atualize os três.
 - **Contador de visitas** (Cloudflare Web Analytics, grátis e sem cookies):
   1. Crie a conta em <https://dash.cloudflare.com> e abra **Web Analytics**.
-  2. **Add a site**, com o endereço `natan11ael.github.io`.
+  2. **Add a site**, com o endereço `kattec.com.br`.
   3. Em **Manage site**, copie só o valor de `"token"` do código mostrado.
   4. Cole em `analyticsToken`, no `src/_data/site.json`.
 
@@ -378,8 +397,9 @@ minúsculas com hífen: o nome vira a URL.
 
 ## Convenções
 
-- **Links**: sempre a partir da raiz (`/projects/`, `/assets/...`). O prefixo
-  `/Natan11ael/` é adicionado no build — não escreva ele à mão.
+- **Links**: sempre a partir da raiz (`/projects/`, `/assets/...`). Se o site
+  voltar a morar numa subpasta, o `pathPrefix` do `eleventy.config.js` coloca o
+  prefixo no build — não escreva ele à mão.
 - **Dois idiomas**: textos `{ "pt": "...", "en": "..." }` passam pelo filtro
   `t`: `{{ service.title | t(lang) }}`. Edite sempre os dois.
 - **CSS (BEM simplificado)**: `.bloco`, `.bloco__parte`, `.bloco--variação`,

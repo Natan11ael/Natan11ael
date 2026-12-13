@@ -1,4 +1,5 @@
-# Publica o portfólio (pasta web/) em https://natan11ael.github.io/Natan11ael/
+# Publica o portfólio (pasta web/) em https://kattec.com.br/
+# (o domínio fica em Settings → Pages → Custom domain; o arquivo CNAME não é usado)
 name: Deploy do Portfolio (web)
 
 on:

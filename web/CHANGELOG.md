@@ -1,6 +1,6 @@
 # Histórico de versões
 
-Mudanças relevantes do site publicado em <https://natan11ael.github.io/Natan11ael/>.
+Mudanças relevantes do site publicado em <https://kattec.com.br/>.
 
 ## 2.3.0 — 13 de dezembro de 2026
 

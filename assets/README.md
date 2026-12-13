@@ -52,7 +52,7 @@ Cada versão existe para fundo claro, escuro, azul e índigo, e em uma cor só (
 | 4 | Mesa | Os dois T viram a mesa do gato; verso com o nome da empresa e os serviços |
 | 5 | Hexágono | Painéis em hexágono, na linha da referência preta e laranja |
 
-Todos os cartões são horizontais. Os QR codes levam a https://natan11ael.github.io/Natan11ael/ e foram testados em simulações de câmera: de perto, inclinado, longe, muito longe e com pouca luz.
+Todos os cartões são horizontais. Os QR codes levam a https://kattec.com.br/ e foram testados em simulações de câmera: de perto, inclinado, longe, muito longe e com pouca luz.
 
 ### Como mandar imprimir
 

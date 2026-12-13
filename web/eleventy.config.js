@@ -1,10 +1,10 @@
 /**
  * Configuração do Eleventy (gerador do site estático).
  *
- * O site é publicado em https://natan11ael.github.io/Natan11ael/ — por isso
- * todo link absoluto ("/assets/...", "/blog/") recebe o prefixo /Natan11ael/
- * no build (pathPrefix + HtmlBasePlugin). Nos templates, escreva os links
- * sempre a partir da raiz ("/projects/"), nunca com o prefixo.
+ * O site é publicado em https://kattec.com.br/, na raiz do domínio. Nos
+ * templates, escreva os links sempre a partir da raiz ("/projects/"): se o
+ * site voltar a morar numa subpasta, basta mudar o pathPrefix lá embaixo e o
+ * HtmlBasePlugin coloca o prefixo em todo link absoluto no build.
  *
  * Organização:
  *   config/collections.js  coleções (posts do blog, projetos)
@@ -20,7 +20,7 @@ module.exports = async function (eleventyConfig) {
   const { HtmlBasePlugin } = await import("@11ty/eleventy");
   const { eleventyImageTransformPlugin } = await import("@11ty/eleventy-img");
 
-  // Prefixa href/src absolutos com pathPrefix (/assets/x -> /Natan11ael/assets/x)
+  // Prefixa href/src absolutos com pathPrefix (com "/", nada muda)
   eleventyConfig.addPlugin(HtmlBasePlugin);
 
   // Otimiza toda <img> do HTML final: gera AVIF/WebP, adiciona width/height
@@ -58,7 +58,7 @@ module.exports = async function (eleventyConfig) {
   });
 
   return {
-    pathPrefix: "/Natan11ael/",
+    pathPrefix: "/",
     dir: {
       input: "src",
       output: "_site",
