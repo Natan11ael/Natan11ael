@@ -44,11 +44,24 @@
   dialog.querySelector("[data-lightbox-prev]").addEventListener("click", () => show(current - 1));
   dialog.querySelector("[data-lightbox-next]").addEventListener("click", () => show(current + 1));
 
+  // A imagem ocupa a moldura toda e se ajusta dentro dela (object-fit: contain):
+  // a faixa vazia em volta ainda é a <img>, então conta como "fora da imagem"
+  const outsidePicture = (image, event) => {
+    const box = image.getBoundingClientRect();
+    const scale = Math.min(box.width / image.naturalWidth, box.height / image.naturalHeight);
+    const width = image.naturalWidth * scale;
+    const height = image.naturalHeight * scale;
+    const x = event.clientX - box.left - (box.width - width) / 2;
+    const y = event.clientY - box.top - (box.height - height) / 2;
+    return !image.naturalWidth || x < 0 || y < 0 || x > width || y > height;
+  };
+
   // Clique fora da imagem e dos botões fecha (mas o fim de um arraste, não)
   let swiped = false;
   dialog.addEventListener("click", (event) => {
     if (swiped) swiped = false;
     else if (event.target === dialog || event.target === frame) dialog.close();
+    else if (event.target.parentElement === frame && outsidePicture(event.target, event)) dialog.close();
   });
 
   dialog.addEventListener("keydown", (event) => {
