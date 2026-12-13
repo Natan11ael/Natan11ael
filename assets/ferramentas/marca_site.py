@@ -23,8 +23,10 @@ PASTA = WEB / 'assets' / 'img' / 'marca'
 PAPEIS = ('letras', 'gato', 'g1', 'g2', 'soft', 'fundo')
 CLARO, ESCURO = (dict(zip(PAPEIS, logos.TEMAS[t])) for t in ('fundo-claro', 'fundo-escuro'))
 
-# Um tema de mentira cujas "cores" são os próprios papéis: o SVG pinta por classe
-logos.TEMAS['site'] = tuple('_' + p for p in PAPEIS)
+# Um tema de mentira cujas "cores" são os próprios papéis: o SVG pinta por classe.
+# Ele só existe durante gerar(): logos.TEMAS é a lista que os pacotes percorrem
+# para gravar as logos, e um tema a mais ali viraria arquivos a mais.
+TEMA = tuple('_' + p for p in PAPEIS)
 for p in PAPEIS + ('placa', 'sobre'):
     CORES.setdefault('_' + p, ('#000000', (0, 0, 0, 0)))
 
@@ -107,6 +109,14 @@ def svg_tema(camadas, titulo, quadrado=False, margem=0):
 
 
 def gerar():
+    logos.TEMAS['site'] = TEMA
+    try:
+        _gerar()
+    finally:
+        del logos.TEMAS['site']
+
+
+def _gerar():
     PASTA.mkdir(parents=True, exist_ok=True)
     tamanhos = {'logos': {}, 'icones': {}, 'gatos': {}}
     for grupo, nome, itens, titulo, quadrado in (('logos', 'logo', LOGOS, 'Kattec Softwares', False),

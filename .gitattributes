@@ -1,0 +1,3 @@
+# Os PDFs dos cartões só têm texto ASCII e o Git acharia que são texto: num
+# clone no Windows ele trocaria as quebras de linha e o índice do PDF quebraria.
+*.pdf binary
