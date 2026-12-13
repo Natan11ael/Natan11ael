@@ -2,6 +2,23 @@
 
 Mudanças relevantes do site publicado em <https://natan11ael.github.io/Natan11ael/>.
 
+## 2.2.0 — 13 de dezembro de 2026
+
+Esta versão adota o azul ultramar como cor de destaque do site e reúne no repositório os materiais da marca Kattec Softwares.
+
+### Novidades
+
+- Materiais da marca na pasta `assets` do repositório: logotipo em vetor, modelos de cartão de visita prontos para impressão e vídeos de apresentação, nas mesmas cores do site.
+
+### Melhorias
+
+- Cor de destaque em azul ultramar, mais viva, no lugar do roxo, nos temas claro e escuro.
+- Tom do botão principal sob o cursor ajustado à nova cor em cada tema.
+
+### Acessibilidade
+
+- Contraste mínimo de 4,5:1 mantido em textos e botões com a nova cor.
+
 ## 2.1.2 — 12 de dezembro de 2026
 
 Esta versão refina a aparência do site, com fundo mais limpo e cartões em tom mais neutro.
