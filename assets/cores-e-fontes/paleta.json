@@ -1,5 +1,6 @@
 {
   "noite": {
+    "nome": "Noite",
     "tela": "#0a0504",
     "impressao_cmyk": [
       50,
@@ -10,6 +11,7 @@
     "uso": "Fundo escuro, letras no fundo claro"
   },
   "carvao": {
+    "nome": "Carvão",
     "tela": "#141010",
     "impressao_cmyk": [
       50,
@@ -20,6 +22,7 @@
     "uso": "Cartões e painéis sobre o fundo escuro"
   },
   "creme": {
+    "nome": "Creme",
     "tela": "#f6ece6",
     "impressao_cmyk": [
       2,
@@ -30,6 +33,7 @@
     "uso": "Letras no fundo escuro"
   },
   "papel": {
+    "nome": "Papel",
     "tela": "#fffcfa",
     "impressao_cmyk": [
       0,
@@ -40,6 +44,7 @@
     "uso": "Fundo claro"
   },
   "azul": {
+    "nome": "Azul",
     "tela": "#698afd",
     "impressao_cmyk": [
       76,
@@ -50,6 +55,7 @@
     "uso": "Destaque principal: botões, fundo azul, fim do degradê"
   },
   "brilho": {
+    "nome": "Brilho",
     "tela": "#7797ff",
     "impressao_cmyk": [
       70,
@@ -60,6 +66,7 @@
     "uso": "Botão sob o mouse no fundo escuro"
   },
   "indigo": {
+    "nome": "Índigo",
     "tela": "#3a54cd",
     "impressao_cmyk": [
       100,
@@ -70,6 +77,7 @@
     "uso": "Destaque no fundo claro, início do degradê"
   },
   "profundo": {
+    "nome": "Profundo",
     "tela": "#2d43a8",
     "impressao_cmyk": [
       100,
@@ -80,6 +88,7 @@
     "uso": "Botão sob o mouse no fundo claro"
   },
   "nevoa": {
+    "nome": "Névoa",
     "tela": "#dcdad8",
     "impressao_cmyk": [
       13,
@@ -90,6 +99,7 @@
     "uso": "Gato no fundo escuro"
   },
   "gato": {
+    "nome": "Gato",
     "tela": "#2a292e",
     "impressao_cmyk": [
       70,
@@ -100,6 +110,7 @@
     "uso": "Gato no fundo claro"
   },
   "areia": {
+    "nome": "Areia",
     "tela": "#a8978f",
     "impressao_cmyk": [
       30,
@@ -110,6 +121,7 @@
     "uso": "Texto secundário no fundo escuro"
   },
   "terra": {
+    "nome": "Terra",
     "tela": "#6b5c56",
     "impressao_cmyk": [
       48,

@@ -239,6 +239,14 @@ def gravar(caminho, conteudo):
     else: conteudo.save(caminho, optimize=True)
 
 
+def capa_do_video(video, segundo):
+    """Um quadro do vídeo como capa (poster) para páginas: mesmo nome, em .jpg."""
+    import subprocess
+    video = pathlib.Path(video)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', f'{segundo:.2f}', '-i', str(video), '-frames:v', '1', '-q:v', '3',
+                    str(video.with_suffix('.jpg'))], check=True)
+
+
 def pdf(caminho, paginas, w, h, sangria, titulo):
     """PDF de impressão em CMYK, com sangria e a área de corte marcada (TrimBox). Uma página por lado."""
     from reportlab.lib.colors import CMYKColor

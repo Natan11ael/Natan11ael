@@ -93,6 +93,7 @@ def video(saida, tema, w, h, largura):
         tela = Image.new('RGB', (w, h), cor); tela.paste(im, (0, 0), im); f.stdin.write(tela.tobytes())
     f.stdin.close()
     if f.wait(): raise SystemExit(f'o ffmpeg falhou em {saida}')
+    capa_do_video(p, DURACAO - .2)  # a logo já completa
 
 
 def svg_animado(saida, cor, n=28):

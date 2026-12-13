@@ -213,6 +213,7 @@ def video(saida, modelos, nomes, montar=logos.montar):
     ff.stdin.close()
     if ff.wait():
         raise SystemExit(f'o ffmpeg falhou em {saida}')
+    capa_do_video(p, c['total'] - .2)  # todos os cartões juntos
 
 
 def gerar():
