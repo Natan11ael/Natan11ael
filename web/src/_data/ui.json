@@ -56,6 +56,30 @@
   "carousel": { "pt": "carrossel", "en": "carousel" },
   "slide": { "pt": "item", "en": "slide" },
 
+  "designs": { "pt": "Designs", "en": "Designs" },
+  "designsLead": {
+    "pt": "Identidades visuais, paletas e materiais que já criei. Use como referência para o seu projeto.",
+    "en": "Visual identities, palettes and brand materials I've created. Use them as references for your project."
+  },
+  "allDesigns": { "pt": "Todos os designs", "en": "All designs" },
+  "noDesigns": {
+    "pt": "Os designs ainda estão sendo preparados. Enquanto isso, veja os projetos.",
+    "en": "The designs are still being prepared. Meanwhile, see the projects."
+  },
+  "viewProjects": { "pt": "Ver projetos", "en": "View projects" },
+  "palette": { "pt": "Paleta", "en": "Palette" },
+  "typefaces": { "pt": "Fontes", "en": "Typefaces" },
+  "general": { "pt": "Geral", "en": "General" },
+  "imageOne": { "pt": "imagem", "en": "image" },
+  "imageMany": { "pt": "imagens", "en": "images" },
+  "videoOne": { "pt": "vídeo", "en": "video" },
+  "videoMany": { "pt": "vídeos", "en": "videos" },
+  "localPreview": { "pt": "Prévia local", "en": "Local preview" },
+  "viewProject": { "pt": "Ver o projeto", "en": "View the project" },
+  "enlarge": { "pt": "Ampliar", "en": "Enlarge" },
+  "close": { "pt": "Fechar", "en": "Close" },
+  "gallery": { "pt": "Galeria", "en": "Gallery" },
+
   "madeFor": { "pt": "Feito para", "en": "Made for" },
   "withPermission": { "pt": "exibido com a permissão do cliente.", "en": "shown with the client's permission." },
   "highlights": { "pt": "Destaques", "en": "Highlights" },

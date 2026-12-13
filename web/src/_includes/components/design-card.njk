@@ -1,0 +1,60 @@
+{#
+  Peças da seção Designs.
+
+  Uso:
+    {% from "components/design-card.njk" import designCard, designImage, designCount with context %}
+    {{ designCard(item) }}                 item = entrada de collections.designs
+    {{ designImage(media, widths, sizes) }} uma imagem de um design
+    {{ designCount(design) }}              "12 imagens, 3 vídeos"
+
+  "with context" é obrigatório: as peças usam lang e ui da página.
+
+  Imagem do GitHub passa pelo plugin de imagens (WebP nos tamanhos pedidos).
+  Imagem da prévia local vai como está (eleventy:ignore): ela só existe no
+  computador de quem está testando.
+#}
+{% macro designImage(media, widths="480,960", sizes="100vw", alt="", cls="") %}
+{%- if media.optimize %}
+<img{% if cls %} class="{{ cls }}"{% endif %} src="{{ media.src }}" alt="{{ alt }}" sizes="{{ sizes }}" eleventy:widths="{{ widths }}" eleventy:formats="webp" eleventy:optional />
+{%- else %}
+<img{% if cls %} class="{{ cls }}"{% endif %} src="{{ media.src }}" alt="{{ alt }}" loading="lazy" decoding="async" eleventy:ignore />
+{%- endif %}
+{% endmacro %}
+
+{% macro designCount(design) %}
+{%- set parts = [] %}
+{%- if design.count.images %}{% set parts = (parts.push(design.count.images + " " + ((ui.imageOne if design.count.images == 1 else ui.imageMany) | t(lang))), parts) %}{% endif %}
+{%- if design.count.videos %}{% set parts = (parts.push(design.count.videos + " " + ((ui.videoOne if design.count.videos == 1 else ui.videoMany) | t(lang))), parts) %}{% endif %}
+{{- parts | join(", ") -}}
+{% endmacro %}
+
+{% macro designCard(item, level=3) %}
+{%- set design = item.data.design %}
+<article class="card design-card">
+  <div class="design-card__collage" data-count="{{ design.collage.length }}" aria-hidden="true">
+    {%- for media in design.collage %}
+    {{ designImage(media, widths=("720" if loop.first else "360"), sizes=("(min-width: 40rem) 24rem, 66vw" if loop.first else "(min-width: 40rem) 12rem, 33vw")) }}
+    {%- endfor %}
+  </div>
+  {%- if design.palette.length %}
+  <ul class="design-card__palette" aria-hidden="true">
+    {%- for color in design.palette %}{% if loop.index <= 10 %}
+    <li style="--swatch: {{ color.hex }}"></li>
+    {%- endif %}{% endfor %}
+  </ul>
+  {%- endif %}
+  <div class="card__body">
+    <p class="card__meta">
+      {%- if design.preview %}<span class="badge badge--preview">{{ ui.localPreview | t(lang) }}</span>{% endif %}
+      <span>{{ designCount(design) }}</span>
+    </p>
+    <h{{ level }} class="card__title">
+      <a class="card__link" href="{{ item.url }}">{{ design.title }}</a>
+    </h{{ level }}>
+    {%- if design.summary %}
+    <p class="card__excerpt">{{ design.summary | excerpt(140) }}</p>
+    {%- endif %}
+    <span class="card__more" aria-hidden="true">{{ ui.gallery | t(lang) }} {% icon "fa:solid/arrow-right" %}</span>
+  </div>
+</article>
+{% endmacro %}

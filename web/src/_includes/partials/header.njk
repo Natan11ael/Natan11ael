@@ -8,9 +8,10 @@
   - Item com "collection" (site.json) só aparece se ela tiver algo no idioma.
   - Na Home, o link da seção visível fica destacado (scrollspy em main.js).
 #}
+{% from "components/marca.njk" import marca with context %}
 <header class="site-header" data-site-header>
   <div class="site-header__inner container">
-    <a class="logo" href="{{ "/" | localUrl(lang) }}" aria-label="{{ site.brand }} — {{ ui.home | t(lang) }}">{{ site.brand }}</a>
+    <a class="logo logo--{{ site.marca.cabecalho }}" href="{{ "/" | localUrl(lang) }}" aria-label="{{ site.brand }} — {{ ui.home | t(lang) }}">{{ marca(24) }}</a>
 
     <button
       class="nav-toggle"

@@ -43,11 +43,14 @@ web/
 ├── CHANGELOG.md              histórico de versões (as mesmas notas das releases)
 ├── eleventy.config.js        configuração principal (plugins, prefixo /Natan11ael/)
 ├── config/
-│   ├── collections.js        coleções: posts do blog e projetos
+│   ├── collections.js        coleções: posts do blog, projetos e designs
 │   ├── filters.js            filtros dos templates (excerpt, datas, featured...)
 │   └── shortcodes.js         {% icon %} (SVG embutido) e {% year %}
 ├── lib/
 │   ├── github-projects.js    coletor: aplica a permissão e monta cada projeto
+│   ├── github-designs.js     coletor dos designs: flag, coleções, paleta e fontes
+│   ├── design-media.js       copia vídeos e capas dos designs para o próprio site
+│   ├── design-preview.js     prévia local de designs (pasta design-preview/)
 │   ├── github-api.js         busca repositórios e arquivos no GitHub
 │   ├── repo-content.js       acha README, documentação e capa de um projeto
 │   ├── repo-markdown.js      converte o Markdown deles em HTML seguro
@@ -57,6 +60,7 @@ web/
 │   ├── local-url.js          endereço da página em cada idioma (filtro "localUrl")
 │   └── localized-posts.js    gera cada .md nos dois idiomas
 ├── test/                     testes do coletor, da documentação e dos endereços
+├── design-preview/           designs de teste, só no seu computador (ver "Designs")
 │
 └── src/                      tudo que vira página
     ├── _data/                dados editáveis sem mexer em HTML
@@ -67,6 +71,8 @@ web/
     │   ├── quoteForm.json    opções do formulário de orçamento (pt e en)
     │   ├── ui.json           textos fixos: botões, títulos, campos (pt e en)
     │   ├── githubProjects.js projetos do GitHub autorizados (automático)
+│   ├── githubDesigns.js  designs do GitHub autorizados (automático)
+│   ├── marcaVariantes.json tamanho de cada logo e ícone (gerado pelo assets/ferramentas)
     │   ├── skills.json       tecnologias da seção About
     │   └── achievements.json vitrine de feitos que não têm repositório (pt e en)
     │
@@ -89,12 +95,16 @@ web/
     │   │   ├── main.js       menu mobile, sombra do header, destaque da seção
     │   │   ├── carousel.js   setas, pontos e arrastar do carrossel
     │   │   └── contact-form.js envio do formulário sem sair da página
-    │   ├── img/              me.webp (foto), share.jpg (prévia do link), favicon.svg
+    │   ├── img/              me.webp (foto), share.jpg (prévia do link)
+    │   │   └── marca/        logos, gatos e ícones da aba (gerados, ver "Logo e ícone")
     │   └── files/            resume.pdf
     │
     ├── blog/
     │   ├── index.njk         /blog/
     │   └── posts/            um .md por artigo (+ posts.11tydata.js)
+    ├── designs/
+    │   ├── index.njk         /designs/
+    │   └── design.njk        galeria de cada design do GitHub (automático)
     ├── projects/
     │   ├── index.njk         /projects/
     │   ├── github.njk        uma página por projeto do GitHub (automático)
@@ -240,6 +250,94 @@ diz o que foi encontrado em cada projeto, ou por que ele ficou de fora.
 > O GitHub desliga atualizações agendadas de repositórios públicos que passam 60
 > dias sem nenhuma atividade. Se acontecer, abra a aba *Actions* deste
 > repositório, escolha o workflow e clique em **Enable workflow**.
+
+## Designs do GitHub
+
+A seção Designs mostra identidades visuais, paletas e materiais: o que um
+cliente pode usar como referência. Cada design é uma galeria de imagens e
+vídeos, lida da pasta de arte de um repositório. Como nos projetos, **nada
+aqui no site precisa mudar**: a flag fica no repositório do design.
+
+### 1. Ligue a flag
+
+Adicione o tópico `kattec-design` ao repositório, ou ponha no `portfolio.json`
+dele um bloco `"design"`:
+
+```json
+{
+  "design": {
+    "show": true,
+    "folder": "assets",
+    "title": "Nome do design",
+    "summary": { "pt": "Frase curta", "en": "Short sentence" },
+    "cover": "capa.png",
+    "palette": "cores/paleta.json",
+    "fonts": ["Space Grotesk"],
+    "featured": true,
+    "collections": [
+      { "title": { "pt": "Logo", "en": "Logo" },
+        "items": ["logo/visao-geral.png", { "file": "video/intro.mp4", "title": { "pt": "Logo animada", "en": "Animated logo" } }] }
+    ]
+  }
+}
+```
+
+Todos os campos são opcionais; `"design": true` basta. O bloco manda mais que
+o tópico: `"design": false` tira o design do site. Vale a mesma regra de
+cliente dos projetos (`client.approved`), e forks e repositórios privados
+nunca aparecem.
+
+### 2. O que o site encontra sozinho
+
+- **Pasta**: `folder`, ou a primeira que existir entre `assets/`, `design/` e `designs/`.
+- **Coleções**: sem `collections`, cada subpasta vira um grupo da galeria, e os
+  arquivos soltos na pasta formam o primeiro. Com `collections`, entram só os
+  arquivos listados, na ordem da lista. O mesmo desenho em PNG e SVG aparece uma vez só.
+- **Arquivos**: imagens (`.png`, `.jpg`, `.webp`, `.avif`, `.gif`, `.svg`) e
+  vídeos (`.mp4`, `.webm`). Uma imagem com o nome do vídeo (`intro.mp4` e
+  `intro.jpg`) vira a capa dele.
+- **Paleta**: `palette` (uma lista de cores ou um `.json`), ou um
+  `paleta.json`, `palette.json`, `cores.json` ou `colors.json` na pasta.
+- **Capa**: `cover`, ou a primeira imagem.
+
+As imagens são baixadas e otimizadas no build; vídeos e capas de vídeo são
+copiados para o site. Quem visita a página só fala com o próprio site.
+
+### 3. Ver antes de publicar
+
+`design-preview/previa.json` liga o nome de um repositório a uma pasta do seu
+computador, relativa a `design-preview/`:
+
+```json
+{ "Motif": "motif", "Natan11ael": "../.." }
+```
+
+Com `npm start`, ou `DESIGN_PREVIEW=1` no build, o site lê essas pastas em vez
+do GitHub e marca os designs com "Prévia local". Um nome que não existe no
+GitHub também funciona: `motif/` é um modelo de teste com `portfolio.json` e
+`assets/` próprios. No GitHub Actions a prévia nunca é usada.
+
+## Logo e ícone
+
+A logo do cabeçalho e do rodapé e o ícone da aba saem do pacote da marca, em
+`../assets/`. Os arquivos ficam em `src/assets/img/marca/` e trocam de cor
+sozinhos com o tema claro/escuro. A escolha fica em `site.json`:
+
+```json
+"marca": { "cabecalho": "gato", "logo": "dormindo-softwares", "gato": "atento", "icone": "gato-cabeca" }
+```
+
+- `cabecalho`: `"gato"` (o atual) mostra só o gato com o nome escrito ao lado;
+  `"logo"` mostra a logo inteira. Em celulares estreitos o nome diminui um
+  pouco para caber ao lado do idioma e do menu (`layout.css`).
+- `logo`: `dormindo`, `atento`, `sentado`, `espiando` ou `k` (o gato no K),
+  cada um com ou sem `-softwares`.
+- `gato`: `dormindo`, `atento`, `sentado` ou `espiando`.
+- `icone`: `gato-cabeca`, `gato-<pose>`, `placa-cabeca`, `placa-sentado`
+  (na placa azul), `simbolo`, `k-espiando` ou `monograma`.
+
+Para gerar os arquivos de novo depois de mudar a marca:
+`cd ../assets/ferramentas` e `python gerar.py site`.
 
 ## Como adicionar conteúdo
 

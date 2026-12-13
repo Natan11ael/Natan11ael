@@ -1,0 +1,23 @@
+{#
+  A marca no cabeçalho e no rodapé. A escolha fica em site.json, "marca":
+  - cabecalho: "logo" (a logo inteira) ou "gato" (só o gato, com o nome escrito ao lado);
+  - logo: qual logo (logo-<id>.svg); gato: qual pose do gato (gato-<id>.svg);
+  - icone: o ícone da aba (icone-<id>.svg, no head).
+  Os arquivos saem de assets/ferramentas/marca_site.py e trocam de cor sozinhos com o
+  tema claro/escuro; marcaVariantes.json guarda a proporção de cada um.
+  "letra" é a altura das letras em pixels: as logos são dimensionadas por ela, então o
+  KATTEC fica do mesmo tamanho em todas, com o gato mais alto ou mais baixo por cima.
+  No modo "gato" é o tamanho da fonte do nome; o CSS faz o gato acompanhar o nome.
+  O link em volta já tem aria-label com o nome, então a imagem fica com alt vazio.
+#}
+{% macro marca(letra, escolha = site.marca) %}
+  {%- if escolha.cabecalho == "gato" -%}
+    {%- set tam = marcaVariantes.gatos[escolha.gato] -%}
+    {%- set altura = letra * 1.2 -%}
+    <img class="logo__gato" src="/assets/img/marca/gato-{{ escolha.gato }}.svg" width="{{ (altura * tam.w / tam.h) | round }}" height="{{ altura | round }}" alt="" eleventy:ignore />
+    <span class="logo__nome">{{ site.brand }}</span>
+  {%- else -%}
+    {%- set tam = marcaVariantes.logos[escolha.logo] -%}
+    <img class="logo__img" src="/assets/img/marca/logo-{{ escolha.logo }}.svg" width="{{ (letra * tam.w / tam.letras) | round }}" height="{{ (letra * tam.h / tam.letras) | round }}" alt="" eleventy:ignore />
+  {%- endif -%}
+{% endmacro %}

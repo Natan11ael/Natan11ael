@@ -5,6 +5,7 @@
  *   collections.posts     -> src/blog/posts/*.md
  *   collections.projects  -> projetos do GitHub (src/projects/github.njk)
  *                            e depois os manuais (src/projects/posts/*.md)
+ *   collections.designs   -> designs do GitHub (src/designs/design.njk)
  *
  * Com `draft: true` no front matter, o arquivo é um rascunho: não vira página
  * nem entra em nenhuma lista.
@@ -16,6 +17,11 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.addCollection("posts", (api) =>
     api.getFilteredByGlob("src/blog/posts/*.md").filter((item) => item.url).sort(byNewest),
+  );
+
+  // Designs: uma página por repositório autorizado (src/designs/design.njk)
+  eleventyConfig.addCollection("designs", (api) =>
+    api.getFilteredByGlob("src/designs/design.njk").sort((a, b) => b.data.updated - a.data.updated),
   );
 
   eleventyConfig.addCollection("projects", (api) => [

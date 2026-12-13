@@ -6,6 +6,7 @@
   "githubUser": "Natan11ael",
 
   "brand": "Kattec Softwares",
+  "marca": { "cabecalho": "gato", "logo": "dormindo-softwares", "gato": "atento", "icone": "gato-cabeca" },
   "fullName": "Natanael de Sousa",
   "role": { "pt": "Engenharia de software", "en": "Software Engineer" },
   "tagline": {
@@ -39,6 +40,7 @@
     { "label": { "pt": "Serviços", "en": "Services" }, "url": "/#services", "section": "services" },
     { "label": { "pt": "Feitos", "en": "Achievements" }, "url": "/#achievements", "section": "achievements" },
     { "label": { "pt": "Projetos", "en": "Projects" }, "url": "/#projects", "section": "projects", "collection": "projects" },
+    { "label": "Designs", "url": "/#designs", "section": "designs", "collection": "designs" },
     { "label": { "pt": "Sobre", "en": "About" }, "url": "/#about", "section": "about" },
     { "label": "Blog", "url": "/#blog", "section": "blog", "collection": "posts" },
     { "label": { "pt": "Currículo", "en": "Resume" }, "url": "/resume/" }

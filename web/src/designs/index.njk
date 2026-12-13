@@ -1,0 +1,42 @@
+---
+layout: layouts/base.njk
+title: Designs
+description:
+  pt: Identidades visuais, paletas, logos e materiais criados por Natanael de Sousa, para servir de referência.
+  en: Visual identities, palettes, logos and brand materials by Natanael de Sousa, to use as references.
+pagination: # uma página por idioma
+  data: site.languages
+  size: 1
+  alias: lang
+permalink: "{{ '/designs/' | localUrl(lang) }}"
+---
+{% from "components/design-card.njk" import designCard with context %}
+
+{% set items = collections.designs | ofLang(lang) %}
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">{{ site.brand }}</p>
+    <h1 class="page-hero__title">{{ ui.designs | t(lang) }}</h1>
+    <p class="page-hero__lead">{{ ui.designsLead | t(lang) }}</p>
+  </div>
+</section>
+
+<section class="section section--compact" aria-labelledby="all-designs-title">
+  <div class="container">
+    {%- if items.length %}
+    <h2 class="section-header__title section-header__title--sm" id="all-designs-title">
+      {{ ui.allDesigns | t(lang) }} <span class="count">{{ items.length }}</span>
+    </h2>
+    <div class="design-grid">
+      {%- for item in items %}
+      {{ designCard(item) }}
+      {%- endfor %}
+    </div>
+    {%- else %}
+    <h2 class="visually-hidden" id="all-designs-title">{{ ui.allDesigns | t(lang) }}</h2>
+    <p class="empty">{{ ui.noDesigns | t(lang) }}</p>
+    <a class="btn btn--primary" href="{{ "/projects/" | localUrl(lang) }}">{{ ui.viewProjects | t(lang) }} {% icon "fa:solid/arrow-right" %}</a>
+    {%- endif %}
+  </div>
+</section>

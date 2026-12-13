@@ -16,10 +16,12 @@ extraJS:
 {% from "components/carousel.njk" import carousel with context %}
 {% from "components/contact-card.njk" import contactCard %}
 {% from "components/achievement-card.njk" import achievementCard with context %}
+{% from "components/design-card.njk" import designCard with context %}
 
 {# Sem projetos ou artigos no idioma, a seção e o link do menu não aparecem #}
 {% set projects = collections.projects | ofLang(lang) %}
 {% set posts = collections.posts | ofLang(lang) %}
+{% set designs = collections.designs | ofLang(lang) %}
 
 {# Hero ------------------------------------------------------------------- #}
 <section id="home" class="hero" aria-labelledby="hero-title">
@@ -127,6 +129,23 @@ extraJS:
       <a class="btn" href="{{ "/projects/" | localUrl(lang) }}">{{ ui.viewAll | t(lang) }} {% icon "fa:solid/arrow-right" %}</a>
     </div>
     {{ carousel(projects | featured(6), ui.featuredProjects | t(lang)) }}
+  </div>
+</section>
+{% endif %}
+
+{# Designs: identidades visuais e materiais, como referência ------------ #}
+{% if designs.length %}
+<section id="designs" class="section" aria-labelledby="designs-title">
+  <div class="container">
+    <div class="section-heading-row">
+      {{ sectionHeader(ui.designs | t(lang), lead=ui.designsLead | t(lang), id="designs-title") }}
+      <a class="btn" href="{{ "/designs/" | localUrl(lang) }}">{{ ui.viewAll | t(lang) }} {% icon "fa:solid/arrow-right" %}</a>
+    </div>
+    <div class="design-grid">
+      {%- for item in designs | featured(3) %}
+      {{ designCard(item) }}
+      {%- endfor %}
+    </div>
   </div>
 </section>
 {% endif %}

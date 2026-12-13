@@ -17,6 +17,7 @@ Há três pacotes com a mesma paleta e as mesmas fontes. O principal fica na rai
 | [`pacote-2-outros-gatos/`](pacote-2-outros-gatos/) | As outras poses do gato (atento, sentado e espiando) na logo, em quatro cartões novos e nas redes sociais |
 | [`pacote-3-gato-no-k/`](pacote-3-gato-no-k/) | Uma marca alternativa: o gato sai dos dois T e vai para o K, a inicial da Kattec |
 | [`cores-e-fontes/`](cores-e-fontes/) | Paleta com as cores de tela e de impressão, e as fontes |
+| [`site/`](site/) | Fotos do site com a marca, nos temas escuro e claro e no celular |
 | [`ferramentas/`](ferramentas/) | O programa que gera tudo isto a partir dos seus dados |
 
 ## A logo
@@ -123,6 +124,14 @@ As duas são gratuitas (licença SIL Open Font) e estão em [`cores-e-fontes/fon
 
 `audiovisual/gato-dormindo-*.svg` é o gato respirando em laço, leve o bastante para uma página da web.
 
+Cada vídeo tem ao lado uma imagem `.jpg` com o mesmo nome: o último quadro, usado como capa enquanto o vídeo não toca.
+
+## No site
+
+O site usa a logo no cabeçalho e no rodapé, e o gato como ícone da aba. Os arquivos dele ficam em `web/src/assets/img/marca/` e trocam de cor sozinhos com o tema claro ou escuro do aparelho: todas as logos dos três pacotes, o gato sozinho em cada pose e os ícones, alguns numa placa azul. Qual aparece é escolhido em `web/src/_data/site.json`; o [README do site](../web/README.md#logo-e-ícone) explica como.
+
+Esta pasta também aparece na seção Designs do site, como exemplo de identidade visual. O que entra e em que ordem está no `portfolio.json` da raiz do repositório.
+
 ## Mudar os dados ou gerar de novo
 
 Nome, cargo, telefone, e-mail e endereço do QR code ficam em [`ferramentas/dados.json`](ferramentas/dados.json). Depois de mudar, gere tudo de novo:
@@ -133,6 +142,6 @@ python -m pip install -r requirements.txt
 python gerar.py
 ```
 
-Para gerar só uma parte, diga qual: `python gerar.py cartoes pacote2`. As partes são `logos`, `cartoes`, `apresentacao`, `paleta`, `pacote2`, `pacote3`, `animacao` e `exibicao`. Os vídeos precisam do [ffmpeg](https://ffmpeg.org/); sem ele, o resto é gerado normalmente.
+Para gerar só uma parte, diga qual: `python gerar.py cartoes pacote2`. As partes são `logos`, `cartoes`, `apresentacao`, `paleta`, `pacote2`, `pacote3`, `animacao`, `exibicao` e `site` (os arquivos da marca no site). Os vídeos precisam do [ffmpeg](https://ffmpeg.org/); sem ele, o resto é gerado normalmente.
 
 Para mudar um modelo, edite a função dele em `cartoes.py`, `pacote2.py` ou `pacote3.py`. As cores ficam em `marca.py`. Os SVGs também abrem no Figma, no Illustrator, no Inkscape e no Canva.

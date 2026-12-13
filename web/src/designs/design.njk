@@ -1,0 +1,110 @@
+---
+# Gera /designs/<repositorio>/ e /en/designs/<repositorio>/ para cada design
+# autorizado (lib/github-designs.js). Cada grupo de arquivos vira uma galeria;
+# as imagens abrem ampliadas (assets/js/gallery.js) e os vídeos tocam ali mesmo.
+layout: layouts/base.njk
+pagination:
+  data: githubDesigns
+  size: 1
+  alias: design
+  addAllPagesToCollections: true
+permalink: "{{ ('/designs/' + design.slug + '/') | localUrl(design.lang) }}"
+extraCSS:
+  - /assets/css/pages/post.css
+  - /assets/css/pages/designs.css
+extraJS:
+  - /assets/js/gallery.js
+---
+{% from "components/design-card.njk" import designImage, designCount with context %}
+
+<article class="design">
+  <header class="design__header container">
+    <a class="post__back" href="{{ "/designs/" | localUrl(lang) }}">{% icon "fa:solid/arrow-left" %} {{ ui.allDesigns | t(lang) }}</a>
+    <p class="post__meta">
+      {%- if design.preview %}<span class="badge badge--preview">{{ ui.localPreview | t(lang) }}</span>{% endif %}
+      <span>{{ designCount(design) }}</span>
+    </p>
+    <h1 class="post__title">{{ design.title }}</h1>
+    {%- if design.summary %}
+    <p class="post__lead">{{ design.summary }}</p>
+    {%- endif %}
+    {%- if projectUrl or design.repoUrl %}
+    <p class="post__actions">
+      {%- if projectUrl %}
+      <a class="btn btn--primary" href="{{ projectUrl }}">{{ ui.viewProject | t(lang) }} {% icon "fa:solid/arrow-right" %}</a>
+      {%- endif %}
+      {%- if design.repoUrl %}
+      <a class="btn" href="{{ design.repoUrl }}" target="_blank" rel="noopener">{% icon "fa:brands/github" %} {{ ui.viewOnGithub | t(lang) }}</a>
+      {%- endif %}
+    </p>
+    {%- endif %}
+  </header>
+
+  {%- if design.palette.length or design.fonts.length %}
+  <section class="design__identity container" aria-label="{{ ui.palette | t(lang) }}">
+    {%- if design.palette.length %}
+    <div class="design__block">
+      <h2 class="design__label">{{ ui.palette | t(lang) }}</h2>
+      <ul class="swatches">
+        {%- for color in design.palette %}
+        <li class="swatch" style="--swatch: {{ color.hex }}">
+          <span class="swatch__color" aria-hidden="true"></span>
+          <span class="swatch__name">{{ color.name }}</span>
+          <code class="swatch__hex">{{ color.hex }}</code>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endif %}
+    {%- if design.fonts.length %}
+    <div class="design__block">
+      <h2 class="design__label">{{ ui.typefaces | t(lang) }}</h2>
+      <ul class="design__fonts">
+        {%- for font in design.fonts %}
+        <li>{{ font }}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endif %}
+  </section>
+  {%- endif %}
+
+  {%- for group in design.collections %}
+  <section class="gallery-group container" aria-labelledby="grupo-{{ loop.index }}">
+    <h2 class="gallery-group__title" id="grupo-{{ loop.index }}">
+      {{ group.title or (ui.general | t(lang)) }} <span class="count">{{ group.items.length }}</span>
+    </h2>
+    {%- if group.summary %}
+    <p class="gallery-group__lead">{{ group.summary }}</p>
+    {%- endif %}
+    <ul class="gallery">
+      {%- for media in group.items %}
+      <li class="gallery__item">
+        <figure class="gallery__figure">
+          {%- if media.kind == "video" %}
+          <video class="gallery__video" src="{{ media.src }}"{% if media.poster %} poster="{{ media.poster }}"{% endif %} controls preload="{{ 'none' if media.poster else 'metadata' }}" playsinline></video>
+          {%- else %}
+          <button class="gallery__open" type="button" data-gallery-open aria-label="{{ ui.enlarge | t(lang) }}: {{ media.title }}">
+            {{ designImage(media, widths="480,960,1600", sizes="(min-width: 72rem) 23rem, (min-width: 40rem) 46vw, 100vw") }}
+          </button>
+          {%- endif %}
+          <figcaption class="gallery__caption">{{ media.title }}</figcaption>
+        </figure>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endfor %}
+</article>
+
+{#- Imagem ampliada: aberta pelo gallery.js. Sem JS, a galeria continua visível. #}
+<dialog class="lightbox" data-lightbox aria-label="{{ ui.gallery | t(lang) }}">
+  <div class="lightbox__frame" data-lightbox-frame></div>
+  <p class="lightbox__caption">
+    <span data-lightbox-caption></span>
+    <span class="lightbox__count" data-lightbox-count></span>
+  </p>
+  <button class="lightbox__btn lightbox__btn--close" type="button" data-lightbox-close aria-label="{{ ui.close | t(lang) }}">{% icon "fa:solid/xmark" %}</button>
+  <button class="lightbox__btn lightbox__btn--prev" type="button" data-lightbox-prev aria-label="{{ ui.previous | t(lang) }}">{% icon "fa:solid/arrow-left" %}</button>
+  <button class="lightbox__btn lightbox__btn--next" type="button" data-lightbox-next aria-label="{{ ui.next | t(lang) }}">{% icon "fa:solid/arrow-right" %}</button>
+</dialog>

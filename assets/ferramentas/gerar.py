@@ -2,13 +2,14 @@
 
     python -m pip install -r requirements.txt
     python gerar.py            (tudo)
-    python gerar.py cartoes    (só uma parte: logos, cartoes, apresentacao, paleta, animacao, pacote2, pacote3, exibicao)
+    python gerar.py cartoes    (só uma parte: logos, cartoes, apresentacao, paleta, animacao, pacote2, pacote3, exibicao, site)
 """
 import shutil, sys, time
-import animacao, apresentacao, cartoes, exibicao, logos, pacote2, pacote3, paleta
+import animacao, apresentacao, cartoes, exibicao, logos, marca_site, pacote2, pacote3, paleta
 
 PARTES = {'logos': logos.gerar, 'cartoes': cartoes.gerar, 'apresentacao': apresentacao.gerar, 'paleta': paleta.gerar,
-          'pacote2': pacote2.gerar, 'pacote3': pacote3.gerar, 'animacao': animacao.gerar, 'exibicao': exibicao.gerar}
+          'pacote2': pacote2.gerar, 'pacote3': pacote3.gerar, 'animacao': animacao.gerar, 'exibicao': exibicao.gerar,
+          'site': marca_site.gerar}
 VIDEO = ('animacao', 'exibicao')  # precisam do ffmpeg
 
 if __name__ == '__main__':

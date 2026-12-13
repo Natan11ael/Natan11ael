@@ -14,6 +14,7 @@
 const collections = require("./config/collections");
 const filters = require("./config/filters");
 const shortcodes = require("./config/shortcodes");
+const designMedia = require("./lib/design-media");
 
 module.exports = async function (eleventyConfig) {
   const { HtmlBasePlugin } = await import("@11ty/eleventy");
@@ -41,6 +42,13 @@ module.exports = async function (eleventyConfig) {
 
   // Arquivos copiados como estão para o site final
   eleventyConfig.addPassthroughCopy("src/assets");
+
+  // Vídeos dos designs (e arquivos da prévia local) vão junto com o site:
+  // lib/design-media.js. Fica de fora só quando o build não grava arquivos.
+  eleventyConfig.on("eleventy.after", async ({ directories, outputMode }) => {
+    if (outputMode !== "fs") return;
+    await designMedia.writeAll(directories.output, (message) => console.log(`[designs] ${message}`));
+  });
 
   // Fonte dos títulos, do npm para o próprio site (usada em base.css)
   const font = "node_modules/@fontsource/space-grotesk";

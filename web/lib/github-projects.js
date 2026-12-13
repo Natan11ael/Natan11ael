@@ -126,4 +126,4 @@ async function collectProjects({ listRepos, listFiles, readFile, languages, log 
   return projects.flat().sort((a, b) => b.updated - a.updated);
 }
 
-module.exports = { collectProjects, TOPIC };
+module.exports = { collectProjects, parseManifest, TOPIC, MANIFEST };
