@@ -2,6 +2,31 @@
 
 Mudanças relevantes do site publicado em <https://natan11ael.github.io/Natan11ael/>.
 
+## 2.3.0 — 13 de dezembro de 2026
+
+Esta versão inclui a seção Designs, com identidades visuais e materiais de projetos, e aplica ao site a marca da Kattec Softwares com o gato.
+
+### Novidades
+
+- Seção Designs na página inicial e na página `/designs/`, com identidades visuais, paletas e materiais de projetos, para servir de referência a clientes.
+- Galeria de cada design com paleta de cores, fontes, imagens ampliáveis e vídeos.
+- Identidade visual da própria Kattec Softwares publicada como primeiro design.
+- Inclusão de designs a partir do repositório de cada projeto, mediante autorização no arquivo `portfolio.json` ou por tópico no GitHub.
+
+### Melhorias
+
+- Cabeçalho e rodapé com o gato da marca ao lado do nome, e nova imagem na aba do navegador, ambos adaptados aos temas claro e escuro.
+- Nome da marca ajustado em celulares de tela estreita, para caber ao lado dos botões de idioma e de menu.
+- Vídeos da galeria com imagem de capa, carregados apenas quando o visitante inicia a reprodução.
+
+### Privacidade
+
+- Imagens e vídeos da seção Designs servidos pelo próprio site, sem conexão dos visitantes com outros serviços.
+
+### Acessibilidade
+
+- Galeria operável pelo teclado, com as setas para navegar e Esc para fechar, e descrição de cada imagem para leitores de tela.
+
 ## 2.2.0 — 13 de dezembro de 2026
 
 Esta versão adota o azul ultramar como cor de destaque do site e reúne no repositório os materiais da marca Kattec Softwares.
