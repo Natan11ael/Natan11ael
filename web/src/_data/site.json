@@ -43,7 +43,7 @@
     { "label": "Designs", "url": "/#designs", "section": "designs", "collection": "designs" },
     { "label": { "pt": "Sobre", "en": "About" }, "url": "/#about", "section": "about" },
     { "label": "Blog", "url": "/#blog", "section": "blog", "collection": "posts" },
-    { "label": { "pt": "Currículo", "en": "Resume" }, "url": "/resume/" }
+    { "label": { "pt": "Currículo", "en": "Resume" }, "url": "/resume/", "section": "resume" }
   ],
 
   "social": [

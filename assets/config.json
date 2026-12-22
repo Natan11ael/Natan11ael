@@ -1,0 +1,82 @@
+{
+  "show": true,
+  "preview": false,
+  "title": "Kattec Softwares",
+  "summary": {
+    "pt": "A identidade visual da própria Kattec: a logo com o gato, a paleta azul ultramar, cartões de visita, vídeos, redes sociais e o site.",
+    "en": "Kattec's own visual identity: the cat logo, the ultramarine palette, business cards, videos, social media and the website."
+  },
+  "cover": "cartoes-de-visita/gigante/apresentacao.jpg",
+  "highlights": [
+    "cartoes-de-visita/gigante/apresentacao.jpg",
+    "redes-sociais/foto-de-perfil-espiando-azul.png",
+    "cartoes-de-visita/mesa/apresentacao.jpg",
+    "redes-sociais/foto-de-perfil-k-espiando-claro.png",
+    "redes-sociais/capa-linkedin-outras-poses.png"
+  ],
+  "featured": true,
+  "palette": "cores-e-fontes/paleta.json",
+  "fonts": ["League Spartan", "Space Grotesk"],
+  "collections": [
+    {
+      "folder": "logo",
+      "items": [
+        { "file": "quadro-telhado.png", "title": { "pt": "A logo como letreiro", "en": "The logo as a rooftop sign" } },
+        { "file": "quadro-quatro-poses.png", "title": { "pt": "Quatro fundos, quatro poses", "en": "Four backgrounds, four poses" } },
+        { "file": "quadro-simbolos.png", "title": { "pt": "Os símbolos com o gato no K", "en": "The symbols with the cat on the K" } },
+        { "file": "quadro-estampa.png", "title": { "pt": "Estampa com os gatos", "en": "Cat pattern" } },
+        { "file": "original/kattec-original.png", "title": { "pt": "A logo original", "en": "The original logo" } },
+        { "file": "visao-geral.png", "title": { "pt": "Todas as versões da logo", "en": "Every version of the logo" } }
+      ]
+    },
+    {
+      "folder": "cartoes-de-visita",
+      "items": [
+        { "file": "gigante/apresentacao.jpg", "title": { "pt": "Gigante", "en": "Giant" } },
+        { "file": "mesa/apresentacao.jpg", "title": { "pt": "Mesa", "en": "Table" } },
+        { "file": "espiando/apresentacao.jpg", "title": { "pt": "Espiando", "en": "Peeking" } },
+        { "file": "soneca/apresentacao.jpg", "title": { "pt": "Soneca", "en": "Nap" } },
+        { "file": "k-mesa/apresentacao.jpg", "title": { "pt": "Mesa com o gato no K", "en": "Table with the cat on the K" } },
+        { "file": "prateleira/apresentacao.jpg", "title": { "pt": "Prateleira", "en": "Shelf" } },
+        { "file": "hexagono/apresentacao.jpg", "title": { "pt": "Hexágono", "en": "Hexagon" } },
+        { "file": "atento/apresentacao.jpg", "title": { "pt": "Atento", "en": "Alert" } },
+        { "file": "sentado/apresentacao.jpg", "title": { "pt": "Sentado", "en": "Sitting" } },
+        { "file": "k-monograma/apresentacao.jpg", "title": { "pt": "Monograma", "en": "Monogram" } },
+        { "file": "faixa/apresentacao.jpg", "title": { "pt": "Faixa", "en": "Stripe" } },
+        { "file": "comparativo.png", "title": { "pt": "Cinco modelos, frente e verso", "en": "Five designs, front and back" } }
+      ]
+    },
+    {
+      "folder": "redes-sociais",
+      "items": [
+        { "file": "capa-linkedin-outras-poses.png", "title": { "pt": "Capa com as quatro poses", "en": "Cover with the four poses" } },
+        { "file": "capa-linkedin.png", "title": { "pt": "Capa do LinkedIn", "en": "LinkedIn cover" } },
+        { "file": "capa-linkedin-gato-no-k.png", "title": { "pt": "Capa com o gato no K", "en": "Cover with the cat on the K" } },
+        { "file": "foto-de-perfil-espiando-azul.png", "title": { "pt": "Foto de perfil, espiando", "en": "Profile picture, peeking" } },
+        { "file": "foto-de-perfil-k-espiando-claro.png", "title": { "pt": "Foto de perfil, gato no K", "en": "Profile picture, cat on the K" } },
+        { "file": "foto-de-perfil-escuro.png", "title": { "pt": "Foto de perfil, escura", "en": "Profile picture, dark" } },
+        { "file": "foto-de-perfil-monograma-azul.png", "title": { "pt": "Foto de perfil, monograma", "en": "Profile picture, monogram" } }
+      ]
+    },
+    {
+      "folder": "videos",
+      "items": [
+        { "file": "logo-animada-escura.mp4", "title": { "pt": "Logo animada", "en": "Animated logo" } },
+        { "file": "exibicao-dos-cartoes.mp4", "title": { "pt": "Os cartões em movimento", "en": "The cards in motion" } },
+        { "file": "exibicao-outras-poses.mp4", "title": { "pt": "Cartões com as outras poses", "en": "Cards with the other poses" } },
+        { "file": "exibicao-gato-no-k.mp4", "title": { "pt": "Cartões com o gato no K", "en": "Cards with the cat on the K" } }
+      ]
+    },
+    {
+      "folder": "site",
+      "items": [
+        { "file": "inicio-escuro.png", "title": { "pt": "Página inicial, à noite", "en": "Home page at night" } },
+        { "file": "inicio-claro.png", "title": { "pt": "Página inicial, de dia", "en": "Home page by day" } },
+        { "file": "servicos.png", "title": { "pt": "Serviços", "en": "Services" } },
+        { "file": "contato.png", "title": { "pt": "Contato, em forma de carta", "en": "Contact, as a letter" } },
+        { "file": "amanhecer.png", "title": { "pt": "O fim da página, ao amanhecer", "en": "The end of the page, at dawn" } },
+        { "file": "celular.png", "title": { "pt": "No celular", "en": "On a phone" } }
+      ]
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import math
 import subprocess
 import logos
 from marca import *
+from marca import _d
 
 FPS, DURACAO = 30, 7.0
 QUEDA, IMPACTO, NOME = .75, 1.15, 1.75  # segundos: começa a cair, toca os T, entra "Softwares"
@@ -55,7 +56,7 @@ def quadro(t, tema):
         g = gato_vivo(t, balanco=(suave((t - IMPACTO) / .8) if u > 0 else 0) * calma, sopro=calma)
         c.append(([[q[0]] + [849 + (v - 849)*ex if i % 2 == 0 else base + (v - 814.4)*ey for i, v in enumerate(q[1:])] for q in g], cor_gato))
     if t > NOME:
-        s = logos.palavra('SOFTWARES', 130, 1548.9, 1196, 96); s = [q for q in s]
+        s = logos.palavra('SOFTWARES', 130, 1548.9, 1196, 96)
         partes, k = [], []
         for q in s:
             if q[0] == 'M' and k: partes.append(k); k = []
@@ -76,7 +77,7 @@ def quadro(t, tema):
 def video(saida, tema, w, h, largura):
     cor = CORES[logos.TEMAS[tema][5]][0]; e = largura / 1441.5
     caixa = (828.2 - w/2/e, 878.5 - h/2/e, w/e, h/e)  # centro da logo completa
-    p = ASSETS / 'audiovisual' / saida; p.parent.mkdir(parents=True, exist_ok=True)
+    p = ASSETS / 'videos' / saida; p.parent.mkdir(parents=True, exist_ok=True)
     f = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}', '-r', str(FPS), '-i', '-',
                           '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
                           '-vf', 'scale=out_color_matrix=bt709', '-movflags', '+faststart', str(p)], stdin=subprocess.PIPE)
@@ -100,11 +101,8 @@ def svg_animado(saida, cor, n=28):
     """Gato dormindo em laço perfeito, para usar em páginas."""
     ciclo = 3.5; qs = [_d(gato_vivo(i / n * ciclo)) for i in range(n)] 
     qs.append(qs[0])
-    gravar(f'audiovisual/{saida}', f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="560 520 580 310" role="img" aria-label="Gato da Kattec dormindo">\n'
+    gravar(f'videos/{saida}', f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="560 520 580 310" role="img" aria-label="Gato da Kattec dormindo">\n'
            f'<path fill="{CORES[cor][0]}" d="{qs[0]}"><animate attributeName="d" dur="{ciclo}s" repeatCount="indefinite" values="{";".join(qs)}"/></path>\n</svg>\n')
-
-
-from marca import _d  # noqa: E402
 
 
 def gerar():

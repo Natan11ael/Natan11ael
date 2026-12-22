@@ -15,7 +15,7 @@ npm test           # confere as regras de permissão dos projetos
 Mudou algo em `config/` ou `lib/`? Pare e rode `npm start` de novo: o servidor
 local não recarrega esses arquivos sozinho.
 
-O deploy é automático: todo push na `main` que altere `web/` roda
+O deploy é automático: todo push na `main` que altere `web/` ou `assets/` roda
 `.github/workflows/deploy-web.yml` e publica no GitHub Pages. O mesmo workflow
 roda a cada 3 horas para buscar novidades dos projetos.
 Branches de trabalho (ex.: `v2-comercial`) **não** são publicadas.
@@ -64,22 +64,22 @@ web/
 ├── config/
 │   ├── collections.js        coleções: posts do blog, projetos e designs
 │   ├── filters.js            filtros dos templates (excerpt, datas, featured...)
-│   └── shortcodes.js         {% icon %} (SVG embutido) e {% year %}
+│   └── shortcodes.js         {% icon %}, {% drawing %} (SVG embutido) e {% year %}
 ├── lib/
 │   ├── github-projects.js    coletor: aplica a permissão e monta cada projeto
-│   ├── github-designs.js     coletor dos designs: flag, coleções, paleta e fontes
-│   ├── design-media.js       copia vídeos e capas dos designs para o próprio site
-│   ├── design-preview.js     prévia local de designs (pasta design-preview/)
+│   ├── github-designs.js     coletor dos assets: lê o assets/config.json de cada projeto
+│   ├── design-media.js       gera a versão leve e a capa de cada vídeo
+│   ├── local-repos.js        no npm start, lê os assets dos projetos clonados ao lado
 │   ├── github-api.js         busca repositórios e arquivos no GitHub
 │   ├── repo-content.js       acha README, documentação e capa de um projeto
 │   ├── repo-markdown.js      converte o Markdown deles em HTML seguro
+│   ├── drawings.js           desenhos do site: cidade, gato, estrelas, serviços, selo
 │   ├── slugify.js            transforma nomes em endereços
 │   ├── https-url.js          aceita só links https
 │   ├── localized.js          escolhe o texto em pt ou en (filtro "t")
 │   ├── local-url.js          endereço da página em cada idioma (filtro "localUrl")
 │   └── localized-posts.js    gera cada .md nos dois idiomas
 ├── test/                     testes do coletor, da documentação e dos endereços
-├── design-preview/           designs de teste, só no seu computador (ver "Designs")
 │
 └── src/                      tudo que vira página
     ├── _data/                dados editáveis sem mexer em HTML
@@ -90,8 +90,9 @@ web/
     │   ├── quoteForm.json    opções do formulário de orçamento (pt e en)
     │   ├── ui.json           textos fixos: botões, títulos, campos (pt e en)
     │   ├── githubProjects.js projetos do GitHub autorizados (automático)
-│   ├── githubDesigns.js  designs do GitHub autorizados (automático)
-│   ├── marcaVariantes.json tamanho de cada logo e ícone (gerado pelo assets/ferramentas)
+    │   ├── githubDesigns.js  assets dos projetos autorizados (automático)
+    │   ├── assetTopics.json  tópicos dos assets: pastas, título e ordem
+    │   ├── marcaVariantes.json tamanho de cada logo e ícone (gerado pelo assets/ferramentas)
     │   ├── skills.json       tecnologias da seção About
     │   └── achievements.json vitrine de feitos que não têm repositório (pt e en)
     │
@@ -99,7 +100,7 @@ web/
     │   ├── layouts/
     │   │   ├── base.njk      esqueleto de toda página
     │   │   └── post.njk      página de um projeto/artigo
-    │   ├── partials/         head, header, footer, whatsapp-button
+    │   ├── partials/         head, header, footer, scene (cidade), whatsapp-button
     │   ├── privacy/          texto da política de privacidade (pt e en)
     │   └── components/       macros: card, achievement-card, carousel, contact-card...
     │
@@ -113,8 +114,12 @@ web/
     │   ├── js/
     │   │   ├── main.js       menu mobile, sombra do header, destaque da seção
     │   │   ├── carousel.js   setas, pontos e arrastar do carrossel
+    │   │   ├── sky.js        céu da página inicial, da noite ao amanhecer
+    │   │   ├── cat.js        cabeça, orelhas e reações do gato
+    │   │   ├── drawings.js   anima os desenhos dos serviços
+    │   │   ├── gallery.js    filtro por tópico e imagem ou vídeo ampliado
     │   │   └── contact-form.js envio do formulário sem sair da página
-    │   ├── img/              me.webp (foto), share.jpg (prévia do link)
+    │   ├── img/              share.jpg (prévia do link)
     │   │   └── marca/        logos, gatos e ícones da aba (gerados, ver "Logo e ícone")
     │   └── files/            resume.pdf
     │
@@ -270,75 +275,114 @@ diz o que foi encontrado em cada projeto, ou por que ele ficou de fora.
 > dias sem nenhuma atividade. Se acontecer, abra a aba *Actions* deste
 > repositório, escolha o workflow e clique em **Enable workflow**.
 
-## Designs do GitHub
+## Assets dos projetos
 
-A seção Designs mostra identidades visuais, paletas e materiais: o que um
-cliente pode usar como referência. Cada design é uma galeria de imagens e
-vídeos, lida da pasta de arte de um repositório. Como nos projetos, **nada
-aqui no site precisa mudar**: a flag fica no repositório do design.
+A seção Designs mostra identidades visuais, telas, banners e vídeos: o que um
+cliente pode usar como referência. Ela lê a arte de cada projeto **no próprio
+repositório do projeto, sempre no mesmo lugar**. Nada aqui no site precisa mudar.
 
-### 1. Ligue a flag
+```
+meu-projeto/
+└── assets/
+    ├── config.json        o instrutor: diz se aparece no site, o quê e como
+    ├── logo/              uma pasta por finalidade, cada uma vira um tópico
+    ├── banners/
+    ├── redes-sociais/
+    ├── telas/
+    └── videos/
+```
 
-Adicione o tópico `kattec-design` ao repositório, ou ponha no `portfolio.json`
-dele um bloco `"design"`:
+Pode guardar tudo em `assets/`, inclusive protótipos e materiais que não vão
+para o site. Só aparece o que o `config.json` mandar.
+
+### 1. O `assets/config.json`
+
+O menor possível, que mostra todas as pastas:
+
+```json
+{ "show": true }
+```
+
+Escolhendo o que entra e em que ordem:
 
 ```json
 {
-  "design": {
-    "show": true,
-    "folder": "assets",
-    "title": "Nome do design",
-    "summary": { "pt": "Frase curta", "en": "Short sentence" },
-    "cover": "capa.png",
-    "palette": "cores/paleta.json",
-    "fonts": ["Space Grotesk"],
-    "featured": true,
-    "collections": [
-      { "title": { "pt": "Logo", "en": "Logo" },
-        "items": ["logo/visao-geral.png", { "file": "video/intro.mp4", "title": { "pt": "Logo animada", "en": "Animated logo" } }] }
-    ]
-  }
+  "show": true,
+  "preview": false,
+  "title": "Nome do projeto",
+  "summary": { "pt": "Frase curta", "en": "Short sentence" },
+  "cover": "capa.png",
+  "highlights": ["capa.png", "telas/menu.png"],
+  "palette": "cores/paleta.json",
+  "fonts": ["Space Grotesk"],
+  "featured": true,
+  "collections": [
+    "logo",
+    { "folder": "telas", "items": ["menu.png", "inventario.png"] },
+    { "folder": "videos", "items": [
+      { "file": "intro.mp4", "title": { "pt": "Abertura", "en": "Intro" } }
+    ] }
+  ]
 }
 ```
 
-Todos os campos são opcionais; `"design": true` basta. O bloco manda mais que
-o tópico: `"design": false` tira o design do site. Vale a mesma regra de
-cliente dos projetos (`client.approved`), e forks e repositórios privados
-nunca aparecem.
+| Campo | O que faz |
+|---|---|
+| `show` | Só `true` publica. Sem o arquivo, ou com erro de digitação, nada aparece |
+| `preview` | `true` = ainda é prévia: aparece no `npm start` com uma etiqueta e **não** vai para o site publicado |
+| `title`, `summary` | Sem eles, valem os do `portfolio.json` e depois os do repositório |
+| `cover` | Imagem do card. Sem ela, a primeira imagem |
+| `highlights` | Até cinco imagens para o mosaico da página inicial e o card. Prefira fotos e telas a folhas com muitas miniaturas. Sem o campo, a capa e as primeiras imagens |
+| `palette` | Lista de cores ou um `.json`. Sem ela, um `paleta.json` (ou `palette`, `cores`, `colors`) em qualquer pasta de `assets/` |
+| `fonts`, `featured` | Nomes das fontes; `true` põe o projeto primeiro |
+| `collections` | As pastas que aparecem, na ordem. Só o nome mostra a pasta toda; com `items`, só os arquivos listados. Sem o campo, entram todas as pastas |
+| `client` | Igual ao `portfolio.json`: com ele, só aparece quando `approved` for `true` |
 
-### 2. O que o site encontra sozinho
+Os caminhos valem a partir da pasta da coleção ou de `assets/`. Forks e
+repositórios privados nunca aparecem.
 
-- **Pasta**: `folder`, ou a primeira que existir entre `assets/`, `design/` e `designs/`.
-- **Coleções**: sem `collections`, cada subpasta vira um grupo da galeria, e os
-  arquivos soltos na pasta formam o primeiro. Com `collections`, entram só os
-  arquivos listados, na ordem da lista. O mesmo desenho em PNG e SVG aparece uma vez só.
-- **Arquivos**: imagens (`.png`, `.jpg`, `.webp`, `.avif`, `.gif`, `.svg`) e
-  vídeos (`.mp4`, `.webm`). Uma imagem com o nome do vídeo (`intro.mp4` e
-  `intro.jpg`) vira a capa dele.
-- **Paleta**: `palette` (uma lista de cores ou um `.json`), ou um
-  `paleta.json`, `palette.json`, `cores.json` ou `colors.json` na pasta.
-- **Capa**: `cover`, ou a primeira imagem.
+### 2. Os tópicos
 
-As imagens são baixadas e otimizadas no build; vídeos e capas de vídeo são
-copiados para o site. Quem visita a página só fala com o próprio site.
+O nome da pasta é o tópico, e cada tópico é um filtro na página do projeto. Os
+nomes conhecidos, com título nos dois idiomas e ordem, ficam em
+`src/_data/assetTopics.json`: logo, cartões de visita, banners, redes sociais,
+telas, componentes, ícones, personagens, cenários, ilustrações, fotos, vídeos,
+site e protótipos. Outro nome também funciona e aparece como foi escrito.
 
-### 3. Ver antes de publicar
+Separe por **tipo de peça**, não por versão ou entrega: um banner fica em
+`banners/`, mesmo que seja de uma segunda proposta. Dá para enviar o link já
+filtrado, como `/designs/motif/#videos`.
 
-`design-preview/previa.json` liga o nome de um repositório a uma pasta do seu
-computador, relativa a `design-preview/`:
+### 3. O que o site faz com os arquivos
 
-```json
-{ "Motif": "motif", "Natan11ael": "../.." }
+- **Imagens** (`.png`, `.jpg`, `.webp`, `.avif`, `.gif`, `.svg`): baixadas e
+  otimizadas no build. O mesmo desenho em PNG e SVG aparece uma vez só.
+- **Vídeos** (`.mp4`, `.webm`): o build gera uma versão leve, de até 720p, e uma
+  capa. Guarde o original em alta. Uma imagem com o mesmo nome (`intro.mp4` e
+  `intro.jpg`) é usada como capa.
+- **Na página**, o vídeo só carrega quando alguém abre, e toca um por vez. Dois
+  vídeos juntos derrubavam a página de 60 para 30 quadros por segundo.
+- Quem visita só fala com o próprio site.
+
+Os vídeos convertidos ficam em `.cache/videos/`. A primeira vez demora; depois,
+só o vídeo que mudar é convertido de novo.
+
+### 4. Ver antes de publicar
+
+Clone o projeto ao lado deste repositório, com o mesmo nome do GitHub:
+
+```
+GitHub/
+├── Natan11ael/
+└── Motif/assets/config.json
 ```
 
-Com `npm start`, ou `DESIGN_PREVIEW=1` no build, o site lê essas pastas em vez
-do GitHub e marca os designs com "Prévia local". Um nome que não existe no
-GitHub também funciona: `motif/` é um modelo de teste com `portfolio.json` e
-`assets/` próprios. No GitHub Actions a prévia nunca é usada.
+Com `npm start`, o site lê os `assets/` dessa pasta em vez do GitHub, mesmo sem
+commit, e mostra também as prévias. O site publicado lê sempre o GitHub.
 
 ## Logo e ícone
 
-A logo do cabeçalho e do rodapé e o ícone da aba saem do pacote da marca, em
+A logo do cabeçalho e do rodapé e o ícone da aba saem dos materiais da marca, em
 `../assets/`. Os arquivos ficam em `src/assets/img/marca/` e trocam de cor
 sozinhos com o tema claro/escuro. A escolha fica em `site.json`:
 
@@ -410,6 +454,17 @@ minúsculas com hífen: o nome vira a URL.
 - **Ícones**: `{% icon "fa:brands/github" %}` (Font Awesome) ou
   `{% icon "dev:react/react-original" %}` (Devicon). Os SVGs são embutidos no
   build — nada de CSS/fonte de ícones baixado pelo visitante.
+- **Desenhos**: `{% drawing "city-near" %}`. Ficam em `lib/drawings.js`, usam as
+  formas do gato de `src/assets/img/marca/` e as cores de `tokens.css`. O desenho
+  de cada serviço é escolhido no campo `drawing` do `services.json`: `site`,
+  `sistema`, `app`, `jogo` ou `automacao`.
+- **Cena da cidade**: `{% set scene = "night" %}` ou `"sunrise"` e depois
+  `{% include "partials/scene.njk" %}`.
+- **Seleção de texto**: desligada por padrão. Para liberar um trecho que alguém
+  queira copiar, use a classe `selectable`. Campos, contatos, artigos e
+  documentação já são liberados (`base.css`).
+- **Animações**: só `transform` e `opacity`, paradas fora da tela e desligadas
+  com `prefers-reduced-motion`.
 - **Imagens** `<img>` são otimizadas no build (AVIF/WebP + tamanho fixo).
 - **Comentários** em português, explicando o *porquê*.
 

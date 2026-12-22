@@ -1,0 +1,16 @@
+[
+  { "folders": ["logo", "logos", "marca", "brand"], "title": { "pt": "Logo", "en": "Logo" } },
+  { "folders": ["cartoes-de-visita", "cartao-de-visita", "cartoes", "business-cards"], "title": { "pt": "Cartões de visita", "en": "Business cards" } },
+  { "folders": ["banners", "banner", "capas"], "title": { "pt": "Banners", "en": "Banners" } },
+  { "folders": ["redes-sociais", "redes", "social", "social-media"], "title": { "pt": "Redes sociais", "en": "Social media" } },
+  { "folders": ["telas", "screens", "screenshots", "capturas"], "title": { "pt": "Telas", "en": "Screens" } },
+  { "folders": ["componentes", "components", "ui"], "title": { "pt": "Componentes", "en": "Components" } },
+  { "folders": ["icones", "icons"], "title": { "pt": "Ícones", "en": "Icons" } },
+  { "folders": ["personagens", "characters", "sprites"], "title": { "pt": "Personagens", "en": "Characters" } },
+  { "folders": ["cenarios", "backgrounds", "tilesets"], "title": { "pt": "Cenários", "en": "Environments" } },
+  { "folders": ["ilustracoes", "illustrations"], "title": { "pt": "Ilustrações", "en": "Illustrations" } },
+  { "folders": ["fotos", "photos"], "title": { "pt": "Fotos", "en": "Photos" } },
+  { "folders": ["videos", "video"], "title": { "pt": "Vídeos", "en": "Videos" } },
+  { "folders": ["site", "website"], "title": { "pt": "Site", "en": "Website" } },
+  { "folders": ["prototipos", "prototypes", "rascunhos"], "title": { "pt": "Protótipos", "en": "Prototypes" } }
+]

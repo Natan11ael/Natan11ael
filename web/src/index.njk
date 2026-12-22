@@ -11,58 +11,43 @@ extraCSS:
 extraJS:
   - /assets/js/carousel.js
   - /assets/js/contact-form.js
+  - /assets/js/sky.js
+  - /assets/js/cat.js
+  - /assets/js/drawings.js
 ---
 {% from "components/section-header.njk" import sectionHeader %}
 {% from "components/carousel.njk" import carousel with context %}
 {% from "components/contact-card.njk" import contactCard %}
 {% from "components/achievement-card.njk" import achievementCard with context %}
-{% from "components/design-card.njk" import designCard with context %}
+{% from "components/design-card.njk" import designCard, designImage, designCount with context %}
 
 {# Sem projetos ou artigos no idioma, a seção e o link do menu não aparecem #}
 {% set projects = collections.projects | ofLang(lang) %}
 {% set posts = collections.posts | ofLang(lang) %}
 {% set designs = collections.designs | ofLang(lang) %}
 
-{# Hero ------------------------------------------------------------------- #}
-<section id="home" class="hero" aria-labelledby="hero-title">
-  <div class="hero__grid container">
-    <div class="hero__text">
-      <p class="eyebrow">{{ site.fullName }} · {{ site.role | t(lang) }}</p>
-      <h1 class="hero__title" id="hero-title">{{ site.brand }}</h1>
-      <p class="hero__lead">{{ site.tagline | t(lang) }}</p>
+{# Céu da página inteira: três horas do dia, uma por cima da outra (sky.js) #}
+<div class="day" data-sky aria-hidden="true"><i></i><i></i><i></i><div class="day__stars" data-stars>{% drawing "stars" %}</div></div>
 
-      <div class="hero__actions">
-        {%- if projects.length %}
-        <a class="btn btn--primary" href="#projects">{{ ui.viewProjects | t(lang) }} {% icon "fa:solid/arrow-right" %}</a>
-        {%- else %}
-        <a class="btn btn--primary" href="#services">{{ ui.viewServices | t(lang) }} {% icon "fa:solid/arrow-right" %}</a>
-        {%- endif %}
-        <a class="btn" href="#contact">{{ ui.getInTouch | t(lang) }}</a>
-      </div>
+{# Abertura: o gato no telhado, à noite ------------------------------------ #}
+<section id="home" class="hero" aria-labelledby="hero-title" data-hero>
+  <div class="hero__text container">
+    <h1 class="hero__title" id="hero-title">{{ site.brand }}</h1>
+    <p class="hero__lead">{{ site.tagline | t(lang) }}</p>
 
-      <ul class="social-list" aria-label="{{ ui.socialLinks | t(lang) }}">
-        {%- for item in site.social %}
-        <li>
-          <a class="social-list__link" href="{{ item.url }}" target="_blank" rel="noopener" aria-label="{{ item.label }}">{% icon item.icon %}</a>
-        </li>
-        {%- endfor %}
-      </ul>
+    <div class="hero__actions">
+      {%- if projects.length %}
+      <a class="btn btn--primary" href="#projects">{{ ui.viewProjects | t(lang) }}</a>
+      {%- else %}
+      <a class="btn btn--primary" href="#services">{{ ui.viewServices | t(lang) }}</a>
+      {%- endif %}
+      <a class="btn" href="#contact">{{ ui.getInTouch | t(lang) }}</a>
     </div>
-
-    <figure class="hero__media">
-      <img
-        class="hero__photo"
-        src="/assets/img/me.webp"
-        alt="{{ ui.photoOf | t(lang) }} {{ site.fullName }}"
-        eleventy:widths="320,640"
-        sizes="(max-width: 720px) 14rem, 20rem"
-        loading="eager"
-        fetchpriority="high" />
-    </figure>
   </div>
-
-  <a class="hero__scroll" href="#services" aria-label="{{ ui.scrollToServices | t(lang) }}">{% icon "fa:solid/arrow-down" %}</a>
+  {% set scene = "night" %}{% include "partials/scene.njk" %}
 </section>
+{# O escuro da cidade clareia até a cor do céu, e só então surgem as estrelas #}
+<div class="nightfall" aria-hidden="true" data-nightfall></div>
 
 {# Serviços (textos em _data/services.json) ----------------------------
    Clicar num serviço leva ao formulário já com ele escolhido (contact-form.js). #}
@@ -72,21 +57,26 @@ extraJS:
 
     <ul class="services">
       {%- for service in services %}
-      <li class="service">
-        <span class="service__icon">{% icon service.icon %}</span>
-        <h3 class="service__title">
-          <a class="service__link" href="#contact" data-project-type="{{ service.title.pt }}">{{ service.title | t(lang) }}</a>
-        </h3>
-        <p class="service__description">{{ service.description | t(lang) }}</p>
-        <p class="service__audience"><span>{{ ui.for | t(lang) }}</span> {{ service.audience | t(lang) }}</p>
+      <li class="service" data-play>
+        {% drawing "service", service.drawing %}
+        <div>
+          <h3 class="service__title">
+            <a class="service__link" href="#contact" data-project-type="{{ service.title.pt }}">{{ service.title | t(lang) }}</a>
+          </h3>
+          <p class="service__description">{{ service.description | t(lang) }}</p>
+          <p class="service__audience"><span>{{ ui.for | t(lang) }}:</span> {{ service.audience | t(lang) }}</p>
+        </div>
       </li>
       {%- endfor %}
-      <li class="service service--quote">
-        <h3 class="service__title">{{ ui.priceOnRequest | t(lang) }}</h3>
-        <p class="service__description">{{ ui.priceText | t(lang) }}</p>
-        <a class="btn btn--primary" href="#contact">{{ ui.askQuote | t(lang) }} {% icon "fa:solid/arrow-right" %}</a>
-      </li>
     </ul>
+
+    <div class="quote">
+      <div>
+        <h3 class="quote__title">{{ ui.priceOnRequest | t(lang) }}</h3>
+        <p class="quote__text">{{ ui.priceText | t(lang) }}</p>
+      </div>
+      <a class="btn btn--primary" href="#contact">{{ ui.askQuote | t(lang) }}</a>
+    </div>
   </div>
 </section>
 
@@ -94,8 +84,11 @@ extraJS:
    Feitos sem repositório vêm de _data/achievements.json. Projeto do GitHub
    entra sozinho quando o portfolio.json dele tem "result". #}
 <section id="achievements" class="section" aria-labelledby="achievements-title">
-  <div class="container">
-    {{ sectionHeader(ui.achievements | t(lang), lead=ui.achievementsLead | t(lang), id="achievements-title") }}
+  <div class="showcase container">
+    <div class="showcase__side">
+      {{ sectionHeader(ui.achievements | t(lang), lead=ui.achievementsLead | t(lang), id="achievements-title") }}
+      {% drawing "planet" %}
+    </div>
 
     <ul class="achievements">
       {%- for item in achievements %}
@@ -120,32 +113,83 @@ extraJS:
   </div>
 </section>
 
-{# Projetos em destaque ---------------------------------------------- #}
+{# Projetos em destaque: o primeiro em tamanho grande, os outros no carrossel -- #}
 {% if projects.length %}
+{% set highlights = projects | featured(6) %}
+{% set main = highlights | first %}
+{% set others = highlights | part(1) %}
 <section id="projects" class="section" aria-labelledby="projects-title">
-  <div class="container">
-    <div class="section-heading-row">
+  <div class="feature container">
+    <div class="feature__text">
       {{ sectionHeader(ui.featuredProjects | t(lang), id="projects-title") }}
-      <a class="btn" href="{{ "/projects/" | localUrl(lang) }}">{{ ui.viewAll | t(lang) }} {% icon "fa:solid/arrow-right" %}</a>
+      <h3 class="feature__title"><a class="feature__link" href="{{ main.url }}">{{ main.data.title | t(lang) }}</a></h3>
+      <p class="feature__excerpt">{{ ((main.data.description | t(lang)) or ("" if main.data.project else main.templateContent)) | excerpt(200) }}</p>
+      <p class="feature__actions">
+        <a class="btn btn--primary" href="{{ main.url }}" aria-label="{{ ui.readMore | t(lang) }}: {{ main.data.title | t(lang) }}">{{ ui.readMore | t(lang) }}</a>
+        <a class="link" href="{{ "/projects/" | localUrl(lang) }}">{{ ui.allProjects | t(lang) }}</a>
+      </p>
     </div>
-    {{ carousel(projects | featured(6), ui.featuredProjects | t(lang)) }}
+    <a class="feature__media" href="{{ main.url }}" tabindex="-1" aria-hidden="true">
+      {%- if main.data.image %}
+      <img src="{{ main.data.image }}" alt="" eleventy:widths="720,1440" sizes="(min-width: 54rem) 56vw, 100vw" eleventy:optional />
+      {%- else %}
+      {#- Sem capa no repositório: uma vista da cidade, com o tipo do projeto #}
+      <span class="feature__view">{% drawing "rooftops" %}<span>{{ main.data.type or "" }}</span></span>
+      {%- endif %}
+    </a>
   </div>
+  {%- if others.length %}
+  <div class="feature__more container">
+    {{ carousel(others, ui.featuredProjects | t(lang)) }}
+  </div>
+  {%- endif %}
 </section>
 {% endif %}
 
-{# Designs: identidades visuais e materiais, como referência ------------ #}
+{# Designs: identidades visuais e materiais, como referência. O primeiro vira um
+   mosaico com a paleta embaixo; os outros, cards. ------------------------- #}
 {% if designs.length %}
+{% set highlights = designs | featured(3) %}
+{% set main = highlights | first %}
+{% set design = main.data.design %}
 <section id="designs" class="section" aria-labelledby="designs-title">
   <div class="container">
-    <div class="section-heading-row">
-      {{ sectionHeader(ui.designs | t(lang), lead=ui.designsLead | t(lang), id="designs-title") }}
-      <a class="btn" href="{{ "/designs/" | localUrl(lang) }}">{{ ui.viewAll | t(lang) }} {% icon "fa:solid/arrow-right" %}</a>
+    {{ sectionHeader(ui.designs | t(lang), lead=ui.designsLead | t(lang), id="designs-title") }}
+
+    <a class="mosaic" href="{{ main.url }}" tabindex="-1" aria-hidden="true">
+      {%- set firstRow = 2 if design.collage.length == 4 else 3 %}
+      {%- for row in [design.collage | part(0, firstRow), design.collage | part(firstRow)] %}{% if row.length %}
+      <span class="mosaic__row">
+        {%- for media in row %}
+        <span class="mosaic__piece" style="--ratio: {{ media.ratio }}">{{ designImage(media, widths="480,960", sizes="(min-width: 45rem) 40vw, 100vw") }}</span>
+        {%- endfor %}
+      </span>
+      {%- endif %}{% endfor %}
+    </a>
+    {%- if design.palette.length %}
+    <ul class="mosaic__palette" aria-hidden="true">
+      {%- for color in design.palette %}{% if loop.index <= 10 %}
+      <li style="--swatch: {{ color.hex }}"></li>
+      {%- endif %}{% endfor %}
+    </ul>
+    {%- endif %}
+    <div class="mosaic__caption">
+      <div>
+        <h3 class="feature__title"><a class="feature__link" href="{{ main.url }}">{{ design.title }}</a></h3>
+        <p class="mosaic__count">{{ designCount(design) }}</p>
+      </div>
+      <p class="feature__actions">
+        <a class="btn btn--primary" href="{{ main.url }}" aria-label="{{ ui.gallery | t(lang) }}: {{ design.title }}">{{ ui.gallery | t(lang) }}</a>
+        <a class="link" href="{{ "/designs/" | localUrl(lang) }}">{{ ui.allDesigns | t(lang) }}</a>
+      </p>
     </div>
+    {%- if highlights.length > 1 %}
     <div class="design-grid">
-      {%- for item in designs | featured(3) %}
+      {%- for item in highlights | part(1) %}
       {{ designCard(item) }}
       {%- endfor %}
     </div>
+    {%- endif %}
   </div>
 </section>
 {% endif %}
@@ -188,7 +232,7 @@ extraJS:
 {# About -------------------------------------------------------------- #}
 <section id="about" class="section" aria-labelledby="about-title">
   <div class="container">
-    {{ sectionHeader(ui.about | t(lang), id="about-title") }}
+    {{ sectionHeader(ui.about | t(lang), lead=site.fullName + ", " + (site.role | t(lang) | lower), id="about-title") }}
 
     <div class="about">
       <div class="about__text">
@@ -227,6 +271,13 @@ extraJS:
           system architecture.
         </p>
         {%- endif %}
+        <ul class="social-list" aria-label="{{ ui.socialLinks | t(lang) }}">
+          {%- for item in site.social %}
+          <li>
+            <a class="social-list__link" href="{{ item.url }}" target="_blank" rel="noopener" aria-label="{{ item.label }}">{% icon item.icon %}</a>
+          </li>
+          {%- endfor %}
+        </ul>
       </div>
 
       <ul class="skill-grid" aria-label="{{ ui.techStack | t(lang) }}">
@@ -254,6 +305,22 @@ extraJS:
 </section>
 {% endif %}
 
+{# Currículo: a folha leva à página com o PDF --------------------------- #}
+<section id="resume" class="section" aria-labelledby="resume-title">
+  <div class="resume container">
+    {{ sectionHeader(ui.resume | t(lang), lead=ui.resumeLead | t(lang), id="resume-title") }}
+    <a class="sheet" href="{{ "/resume/" | localUrl(lang) }}" tabindex="-1" aria-hidden="true">
+      <span class="sheet__name">{{ site.fullName }}</span>
+      <span class="sheet__role">{{ site.role | t(lang) }}</span>
+      <i></i><i></i><i></i><b></b><i></i><i></i><i></i><i></i><b></b><i></i><i></i><i></i>
+    </a>
+    <p class="feature__actions">
+      <a class="btn btn--primary" href="{{ "/resume/" | localUrl(lang) }}">{{ ui.viewResume | t(lang) }}</a>
+      <a class="link" href="{{ site.resume }}" download>{{ ui.downloadPdf | t(lang) }}</a>
+    </p>
+  </div>
+</section>
+
 {# Contato (formulário via Formspree; envio em assets/js/contact-form.js).
    Os nomes dos campos e os valores das opções ficam em português porque é
    assim que chegam no e-mail. Opções em _data/quoteForm.json. #}
@@ -262,7 +329,7 @@ extraJS:
               <option value="{{ option.pt }}">{{ option | t(lang) }}</option>
   {%- endfor %}
 {% endmacro %}
-<section id="contact" class="section" aria-labelledby="contact-title">
+<section id="contact" class="section contact-section" aria-labelledby="contact-title">
   <div class="container">
     {{ sectionHeader(ui.contact | t(lang), lead=ui.contactLead | t(lang), id="contact-title") }}
 
@@ -329,13 +396,18 @@ extraJS:
         {# Anti-spam do Formspree: campo invisível que só robôs preenchem #}
         <input class="visually-hidden" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
+        <div class="form__end">
         <div class="form__footer">
           <button class="btn btn--primary" type="submit">{{ ui.sendRequest | t(lang) }} {% icon "fa:solid/paper-plane" %}</button>
           <p class="form__status" role="status" aria-live="polite" data-form-status></p>
         </div>
 
         <p class="form__note">{{ ui.privacyNote | t(lang) }} <a href="{{ "/privacy/" | localUrl(lang) }}">{{ ui.privacy | t(lang) }}</a></p>
+        {% drawing "stamp" %}
+        </div>
       </form>
     </div>
   </div>
+  {# O dia amanhece sobre a mesma cidade, e o gato dorme #}
+  {% set scene = "sunrise" %}{% include "partials/scene.njk" %}
 </section>

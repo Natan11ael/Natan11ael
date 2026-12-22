@@ -9,9 +9,12 @@
  * (currentColor) e o tamanho da fonte (1em).
  *
  * Créditos: Font Awesome Free (CC BY 4.0) e Devicon (MIT).
+ *
+ * {% drawing "planet" %}               desenho do site (lib/drawings.js)
  */
 const fs = require("node:fs");
 const path = require("node:path");
+const { drawing } = require("../lib/drawings");
 
 const SOURCES = {
   fa: "node_modules/@fortawesome/fontawesome-free/svgs",
@@ -49,6 +52,7 @@ function loadIcon(ref) {
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.addShortcode("icon", loadIcon);
+  eleventyConfig.addShortcode("drawing", drawing);
 
   // Ano atual (rodapé): {% year %}
   eleventyConfig.addShortcode("year", () => String(new Date().getFullYear()));

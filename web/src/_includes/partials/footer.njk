@@ -1,6 +1,9 @@
-{# Rodapé: marca, contatos e redes. O ano é gerado no build ({% raw %}{% year %}{% endraw %}). #}
+{# Rodapé: marca, contatos e redes. Fora da home, os telhados da cidade ficam em cima dele. O ano é gerado no build ({% raw %}{% year %}{% endraw %}). #}
 {% from "components/marca.njk" import marca with context %}
 <footer class="site-footer">
+  {%- if bodyClass != "page-home" %}
+  <div class="site-footer__city" aria-hidden="true">{% drawing "rooftops" %}</div>
+  {%- endif %}
   <div class="site-footer__inner container">
     <div class="site-footer__brand">
       <a class="logo logo--sm logo--{{ site.marca.cabecalho }}" href="{{ "/" | localUrl(lang) }}" aria-label="{{ site.brand }} — {{ ui.home | t(lang) }}">{{ marca(18) }}</a>

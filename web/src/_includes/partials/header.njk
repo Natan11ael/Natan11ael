@@ -10,6 +10,7 @@
 #}
 {% from "components/marca.njk" import marca with context %}
 <header class="site-header" data-site-header>
+  <div class="site-header__sky" aria-hidden="true"></div>
   <div class="site-header__inner container">
     <a class="logo logo--{{ site.marca.cabecalho }}" href="{{ "/" | localUrl(lang) }}" aria-label="{{ site.brand }} — {{ ui.home | t(lang) }}">{{ marca(24) }}</a>
 

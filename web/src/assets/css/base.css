@@ -42,6 +42,23 @@ body {
     font-size: var(--text-base);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    /* Títulos, menus e botões não são texto para copiar (ver "Seleção") */
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Seleção: só onde copiar ajuda quem visita — contatos, campos, artigos,
+   documentação, códigos de cor e a política de privacidade. Para liberar outro
+   trecho, use a classe "selectable". */
+.selectable,
+.prose,
+input,
+textarea,
+code,
+[href^="mailto:"],
+[href^="tel:"] {
+    -webkit-user-select: text;
+    user-select: text;
 }
 
 main {
@@ -79,6 +96,12 @@ iframe {
     max-width: 100%;
 }
 
+/* Arrastar uma imagem ou um link sem querer não "descola" nada da página */
+img,
+a {
+    -webkit-user-drag: none;
+}
+
 /* eleventy-img envolve as imagens em <picture> */
 picture {
     display: block;
@@ -98,7 +121,7 @@ select {
 }
 
 :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 3px solid var(--color-accent);
     outline-offset: 3px;
 }
 
@@ -132,8 +155,8 @@ select {
     padding: var(--space-1) var(--space-2);
     background: var(--color-accent);
     color: var(--color-on-accent);
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
+    font-family: var(--font-display);
+    font-size: var(--text-base);
     transform: translateY(-200%);
     transition: transform var(--duration) var(--ease);
 }

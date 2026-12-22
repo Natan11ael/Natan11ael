@@ -1,0 +1,24 @@
+{#
+  Cena da cidade (home). Aparece duas vezes: na abertura, com a lua e o gato
+  de costas, e no fim, com o sol e o gato dormindo.
+
+  Uso: {% set scene = "night" %}{% include "partials/scene.njk" %}   ("night" ou "sunrise")
+
+  A cidade fica parada na rolagem; só o sol do fim da página sobe um pouco
+  (assets/js/sky.js). O prédio e o gato são um desenho só, então ele está sempre
+  com o corpo apoiado no telhado.
+#}
+<div class="scene scene--{{ scene }}" data-scene="{{ scene }}" aria-hidden="true">
+  <div class="scene__back">
+    <div class="scene__star" data-star></div>
+    <div class="scene__far">{% drawing "city-far" %}</div>
+    <div class="scene__near">{% drawing "city-near" %}</div>
+  </div>
+  <div class="scene__front">{% drawing "rooftops" %}</div>
+  <div class="scene__perch">
+    {%- if scene == "night" %}
+    {% drawing "cat-tail" %}
+    {%- endif %}
+    {% drawing "perch", ("asleep" if scene == "sunrise" else "sitting") %}
+  </div>
+</div>

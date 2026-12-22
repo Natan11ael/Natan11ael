@@ -21,6 +21,11 @@
 
     {% include "partials/header.njk" %}
 
+    {#- Céu estrelado: na home é o da cena inteira (index.njk), nas outras fica só no topo #}
+    {%- if bodyClass != "page-home" %}
+    <div class="sky" aria-hidden="true">{% drawing "stars", 2 %}</div>
+    {%- endif %}
+
     <main id="main" tabindex="-1">
       {{ content | safe }}
     </main>

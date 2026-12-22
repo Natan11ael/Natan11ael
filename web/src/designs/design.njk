@@ -1,7 +1,8 @@
 ---
 # Gera /designs/<repositorio>/ e /en/designs/<repositorio>/ para cada design
-# autorizado (lib/github-designs.js). Cada grupo de arquivos vira uma galeria;
-# as imagens abrem ampliadas (assets/js/gallery.js) e os vídeos tocam ali mesmo.
+# autorizado (lib/github-designs.js). Cada coleção é um tópico; o filtro no topo
+# mostra um por vez. Imagens e vídeos abrem ampliados, um de cada vez
+# (assets/js/gallery.js). Sem JS, o filtro leva ao tópico e o vídeo abre sozinho.
 layout: layouts/base.njk
 pagination:
   data: githubDesigns
@@ -16,12 +17,13 @@ extraJS:
   - /assets/js/gallery.js
 ---
 {% from "components/design-card.njk" import designImage, designCount with context %}
+{% set gallerySizes = "(min-width: 72rem) 23rem, (min-width: 40rem) 46vw, 100vw" %}
 
 <article class="design">
   <header class="design__header container">
     <a class="post__back" href="{{ "/designs/" | localUrl(lang) }}">{% icon "fa:solid/arrow-left" %} {{ ui.allDesigns | t(lang) }}</a>
     <p class="post__meta">
-      {%- if design.preview %}<span class="badge badge--preview">{{ ui.localPreview | t(lang) }}</span>{% endif %}
+      {%- if design.preview %}<span class="badge badge--preview">{{ ui.preview | t(lang) }}</span>{% endif %}
       <span>{{ designCount(design) }}</span>
     </p>
     <h1 class="post__title">{{ design.title }}</h1>
@@ -69,9 +71,21 @@ extraJS:
   </section>
   {%- endif %}
 
+  {%- if design.collections.length > 1 %}
+  <nav class="topics" aria-label="{{ ui.filterBy | t(lang) }}" data-topics>
+    <ul class="topics__list container">
+      <li><a class="topics__link" href="#tudo" aria-current="true" data-topic="">{{ ui.everything | t(lang) }}</a></li>
+      {%- for group in design.collections %}
+      <li><a class="topics__link" href="#{{ group.id }}" data-topic="{{ group.id }}">{{ group.title or (ui.general | t(lang)) }} <span class="count">{{ group.items.length }}</span></a></li>
+      {%- endfor %}
+    </ul>
+  </nav>
+  {%- endif %}
+
+  <div id="tudo" class="design__collections">
   {%- for group in design.collections %}
-  <section class="gallery-group container" aria-labelledby="grupo-{{ loop.index }}">
-    <h2 class="gallery-group__title" id="grupo-{{ loop.index }}">
+  <section class="gallery-group container" id="{{ group.id }}" aria-labelledby="titulo-{{ group.id }}" data-collection>
+    <h2 class="gallery-group__title" id="titulo-{{ group.id }}">
       {{ group.title or (ui.general | t(lang)) }} <span class="count">{{ group.items.length }}</span>
     </h2>
     {%- if group.summary %}
@@ -82,10 +96,16 @@ extraJS:
       <li class="gallery__item">
         <figure class="gallery__figure">
           {%- if media.kind == "video" %}
-          <video class="gallery__video" src="{{ media.src }}"{% if media.poster %} poster="{{ media.poster }}"{% endif %} controls preload="{{ 'none' if media.poster else 'metadata' }}" playsinline></video>
+          <a class="gallery__open gallery__open--video" href="{{ media.src }}" data-gallery-open data-video
+            {%- if media.width %} data-width="{{ media.width }}" data-height="{{ media.height }}" style="aspect-ratio: {{ media.width }} / {{ media.height }}"{% endif %} aria-label="{{ ui.play | t(lang) }}: {{ media.title }}">
+            {%- if media.poster %}
+            {{ designImage(media.poster, widths="480,960,1280", sizes=gallerySizes) }}
+            {%- endif %}
+            <span class="gallery__play" aria-hidden="true">{% icon "fa:solid/play" %}</span>
+          </a>
           {%- else %}
           <button class="gallery__open" type="button" data-gallery-open aria-label="{{ ui.enlarge | t(lang) }}: {{ media.title }}">
-            {{ designImage(media, widths="480,960,1600", sizes="(min-width: 72rem) 23rem, (min-width: 40rem) 46vw, 100vw") }}
+            {{ designImage(media, widths="480,960,1600", sizes=gallerySizes) }}
           </button>
           {%- endif %}
           <figcaption class="gallery__caption">{{ media.title }}</figcaption>
@@ -95,9 +115,10 @@ extraJS:
     </ul>
   </section>
   {%- endfor %}
+  </div>
 </article>
 
-{#- Imagem ampliada: aberta pelo gallery.js. Sem JS, a galeria continua visível. #}
+{#- Imagem ou vídeo ampliado: aberto pelo gallery.js. Sem JS, a galeria continua visível. #}
 <dialog class="lightbox" data-lightbox aria-label="{{ ui.gallery | t(lang) }}">
   <div class="lightbox__frame" data-lightbox-frame></div>
   <p class="lightbox__caption">

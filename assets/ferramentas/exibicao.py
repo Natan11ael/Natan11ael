@@ -7,7 +7,7 @@ import math
 import subprocess
 import numpy as np
 from PIL import Image, ImageFilter
-import apresentacao, cartoes, logos, marca_k, pacote2, pacote3
+import apresentacao, cartoes, gato_no_k, logos, marca_k, outras_poses
 from marca import *
 
 FPS = 30
@@ -217,9 +217,9 @@ def video(saida, modelos, nomes, montar=logos.montar):
 
 
 def gerar():
-    video('audiovisual/exibicao-dos-cartoes.mp4', cartoes.MODELOS, apresentacao.NOMES)
-    video(f'{pacote2.PASTA}/audiovisual/exibicao-dos-cartoes.mp4', pacote2.MODELOS, pacote2.NOMES)
-    video(f'{pacote3.PASTA}/audiovisual/exibicao-dos-cartoes.mp4', pacote3.MODELOS, pacote3.NOMES, marca_k.montar)
+    video('videos/exibicao-dos-cartoes.mp4', cartoes.MODELOS, apresentacao.NOMES)
+    video('videos/exibicao-outras-poses.mp4', outras_poses.MODELOS, outras_poses.NOMES)
+    video('videos/exibicao-gato-no-k.mp4', gato_no_k.MODELOS, gato_no_k.NOMES, marca_k.montar)
 
 
 if __name__ == '__main__':

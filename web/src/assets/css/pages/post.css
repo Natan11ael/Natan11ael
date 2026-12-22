@@ -17,12 +17,19 @@
     align-items: center;
     gap: 0.5em;
     justify-self: start;
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    min-height: 2.75rem;
+    font-family: var(--font-display);
+    font-size: var(--text-md);
+    font-weight: 500;
     transition: color var(--duration) var(--ease);
+}
+
+.post__back .icon {
+    transition: transform 0.35s var(--spring);
+}
+
+.post__back:hover .icon {
+    transform: translateX(-5px);
 }
 
 .post__back:hover,
@@ -37,13 +44,13 @@
     gap: var(--space-1);
     margin: var(--space-2) 0 0;
     color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
+    font-size: var(--text-sm);
 }
 
 .post__title {
     font-size: var(--text-hero);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.05em;
+    line-height: 0.95;
 }
 
 .post__lead {
@@ -58,7 +65,6 @@
 
 .post__cover img {
     width: 100%;
-    border: 1px solid var(--color-border);
 }
 
 /* Texto vindo do Markdown --------------------------------------------------- */
@@ -78,11 +84,13 @@
 }
 
 .prose h2 {
-    font-size: var(--text-lg);
+    font-size: var(--text-xl);
+    letter-spacing: -0.03em;
 }
 
 .prose h3 {
-    font-size: var(--text-md);
+    font-size: 1.375rem;
+    letter-spacing: -0.02em;
 }
 
 .prose p {

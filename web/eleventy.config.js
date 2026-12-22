@@ -43,7 +43,7 @@ module.exports = async function (eleventyConfig) {
   // Arquivos copiados como estão para o site final
   eleventyConfig.addPassthroughCopy("src/assets");
 
-  // Vídeos dos designs (e arquivos da prévia local) vão junto com o site:
+  // Vídeos dos designs e arquivos das pastas locais vão junto com o site:
   // lib/design-media.js. Fica de fora só quando o build não grava arquivos.
   eleventyConfig.on("eleventy.after", async ({ directories, outputMode }) => {
     if (outputMode !== "fs") return;

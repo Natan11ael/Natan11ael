@@ -1,4 +1,4 @@
-"""Pacote 3: o gato sai dos dois T e vai para o K, a inicial da Kattec.
+"""O desenho da marca alternativa: o gato sai dos dois T e vai para o K, a inicial da Kattec.
 
 O K é o mesmo da logo; o símbolo principal é o gato espiando por cima dele, uma pata em cada ponta.
 Na palavra, os dois T voltam à altura das outras letras.

@@ -2,6 +2,44 @@
 
 Mudanças relevantes do site publicado em <https://kattec.com.br/>.
 
+## 3.0.0 — 22 de dezembro de 2026
+
+Esta versão traz um novo visual para o site inteiro, com a cidade à noite e o gato da marca, e um padrão único para os designs de cada projeto.
+
+### Novidades
+
+- Novo visual em todas as páginas: a página inicial começa à noite, com o gato sobre um prédio, e clareia até o amanhecer na seção de contato.
+- Gato da página inicial animado, visto de costas enquanto observa a cidade: vira a cabeça para o ponteiro, mexe as orelhas, abana o rabo e reage ao clique.
+- Formulário de contato em forma de carta, com papel claro ou noturno conforme o tema e um selo carimbado quando o pedido é enviado.
+- Escolha das imagens de destaque de cada design pelo campo `highlights` do `assets/config.json`.
+- Ilustrações próprias para cada serviço, animadas ao passar o ponteiro ou ao entrar na tela do celular.
+- Seção Currículo na página inicial, com acesso à leitura e ao PDF.
+- Animações de resposta em botões, menus, cartões, paletas, janelas da cidade e campos do formulário.
+- Filtro por tópico na página de cada design, com endereço próprio para compartilhar cada tópico.
+- Inclusão de designs pelo arquivo `assets/config.json` do repositório de cada projeto, em um padrão único para todos os projetos.
+- Marcação de prévia, que mantém um projeto em preparação fora do site publicado.
+
+### Acessibilidade
+
+- Animações desativadas para quem pede menos movimento no sistema.
+- Contraste dos textos conferido nos temas claro e escuro, em todos os tons do céu.
+
+### Melhorias
+
+- Seleção de texto limitada ao que é útil copiar: contatos, códigos de cor, documentação, artigos e campos do formulário.
+- Redes sociais, nome e cargo reunidos na seção Sobre.
+- Imagens dos designs na página inicial exibidas inteiras, sem cortes.
+- Galeria da Kattec Softwares renovada, com quadros próprios para a logo e capturas do novo visual do site.
+- Amostras de cor da paleta sem borda, para mostrar apenas a cor.
+- Animações pausadas fora da tela, para poupar processamento e bateria.
+- Vídeos abertos em tela ampliada, um por vez, em versão mais leve gerada automaticamente.
+- Materiais da marca organizados por finalidade na pasta `assets` do repositório.
+
+### Removido
+
+- Autorização de designs pelo bloco `design` do `portfolio.json` e pelo tópico `kattec-design`.
+- Numeração dos títulos das seções.
+
 ## 2.3.0 — 13 de dezembro de 2026
 
 Esta versão inclui a seção Designs, com identidades visuais e materiais de projetos, e aplica ao site a marca da Kattec Softwares com o gato.

@@ -24,7 +24,7 @@ PAPEIS = ('letras', 'gato', 'g1', 'g2', 'soft', 'fundo')
 CLARO, ESCURO = (dict(zip(PAPEIS, logos.TEMAS[t])) for t in ('fundo-claro', 'fundo-escuro'))
 
 # Um tema de mentira cujas "cores" são os próprios papéis: o SVG pinta por classe.
-# Ele só existe durante gerar(): logos.TEMAS é a lista que os pacotes percorrem
+# Ele só existe durante gerar(): logos.TEMAS é a lista que as outras partes percorrem
 # para gravar as logos, e um tema a mais ali viraria arquivos a mais.
 TEMA = tuple('_' + p for p in PAPEIS)
 for p in PAPEIS + ('placa', 'sobre'):

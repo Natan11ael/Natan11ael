@@ -15,7 +15,6 @@ LS = 'league-spartan-latin-700'
 
 
 TIPOS = ('sem-softwares', 'com-softwares', 'horizontal', 'simbolo')
-POSES = ('dormindo', 'atento', 'sentado', 'espiando')
 
 
 def montar(tipo, tema, pose='dormindo'):
@@ -71,7 +70,7 @@ def gravar_logos(pasta, montar_, tipos=TIPOS, temas=TEMAS, nome='kattec-{tipo}-{
 
 
 def gerar():
-    gravar_logos('logo', montar)
+    gravar_logos('logo/dormindo', montar)
     c = logo('preto', 'grafite', 'vermelho', 'laranja'); a, b, x, y = limites(*[s for s, _ in c])
     gravar('logo/original/kattec-original.svg', svg(c, (a, b, x - a, y - b)))
     for nome, fundo, tema in (('escuro', 'noite', 'fundo-escuro'), ('azul', 'azul', 'fundo-azul'), ('claro', 'papel', 'fundo-claro')):
@@ -91,7 +90,6 @@ def gerar():
     visao_geral()
 
 
-
 def visao_geral():
     """Uma prancha com todas as versões, montada com os próprios arquivos gerados."""
     from PIL import Image
@@ -101,7 +99,7 @@ def visao_geral():
     for i, tema in enumerate(temas):
         for j, (tipo, f) in enumerate(tipos):
             fundo = Image.new('RGB', (cw, ch), CORES[TEMAS[tema][5]][0])
-            im = Image.open(ASSETS / f'logo/{tipo}/kattec-{tipo}-{tema}.png'); im.thumbnail((int(cw * f), int(ch * .62)))
+            im = Image.open(ASSETS / f'logo/dormindo/{tipo}/kattec-{tipo}-{tema}.png'); im.thumbnail((int(cw * f), int(ch * .62)))
             fundo.paste(im, ((cw - im.width) // 2, (ch - im.height) // 2), im); tela.paste(fundo, (i * cw, j * ch))
     y = ch * len(tipos); faixa = Image.new('RGB', (tela.width, 360), CORES['papel'][0])
     for k, pose in enumerate(('dormindo', 'atento', 'espiando', 'sentado')):
@@ -111,4 +109,4 @@ def visao_geral():
 
 
 if __name__ == '__main__':
-    gerar(); visao_geral()
+    gerar()

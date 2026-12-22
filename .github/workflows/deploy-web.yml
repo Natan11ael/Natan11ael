@@ -3,11 +3,12 @@
 name: Deploy do Portfolio (web)
 
 on:
-    # Executa o deploy quando algo em web/ (ou este workflow) muda na main
+    # Executa o deploy quando o site, os assets da marca ou este workflow mudam na main
     push:
         branches: ["main"]
         paths:
             - "web/**"
+            - "assets/**"
             - ".github/workflows/deploy-web.yml"
 
     # Refaz o site a cada 3 horas para buscar novidades dos projetos no GitHub.
@@ -49,6 +50,14 @@ jobs:
 
             - name: Install dependencies (Instalar dependências)
               run: npm ci
+
+            # Só converte de novo o vídeo que mudou (lib/design-media.js)
+            - name: Restore videos (Reaproveitar os vídeos já convertidos)
+              uses: actions/cache@v4
+              with:
+                  path: web/.cache/videos
+                  key: videos-${{ github.run_id }}
+                  restore-keys: videos-
 
             - name: Test (Conferir as regras de permissão dos projetos)
               run: npm test

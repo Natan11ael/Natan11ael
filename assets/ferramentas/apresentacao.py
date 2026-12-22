@@ -1,7 +1,7 @@
 """Fotos de apresentação dos cartões (simulação em perspectiva) e a prancha que compara os modelos."""
 import math
 import numpy as np
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image, ImageFilter
 import cartoes
 from marca import *
 
@@ -53,13 +53,13 @@ def cena(lados, fundo_cor, pecas):
 
 
 CENAS = {
-    '1-soneca': ('#6d8ef7', [(0, -14, (-20, -20), 0), (1, -14, (20, 22), 7)]),
-    '2-gigante': ('#e9ded8', [(1, 12, (19, -25), 0), (0, 12, (-19, 25), 7)]),
-    '3-faixa': ('#d6d2cf', [(0, -16, (-19, -20), 0), (1, -16, (20, 22), 7)]),
-    '4-mesa': ('#3a54cd', [(1, 14, (21, -26), 0), (0, 14, (-19, 25), 7)]),
-    '5-hexagono': ('#e4e0dd', [(0, -13, (-20, -21), 0), (1, -13, (19, 22), 7)]),
+    'soneca': ('#6d8ef7', [(0, -14, (-20, -20), 0), (1, -14, (20, 22), 7)]),
+    'gigante': ('#e9ded8', [(1, 12, (19, -25), 0), (0, 12, (-19, 25), 7)]),
+    'faixa': ('#d6d2cf', [(0, -16, (-19, -20), 0), (1, -16, (20, 22), 7)]),
+    'mesa': ('#3a54cd', [(1, 14, (21, -26), 0), (0, 14, (-19, 25), 7)]),
+    'hexagono': ('#e4e0dd', [(0, -13, (-20, -21), 0), (1, -13, (19, 22), 7)]),
 }
-NOMES = {'1-soneca': 'Soneca', '2-gigante': 'Gigante', '3-faixa': 'Faixa', '4-mesa': 'Mesa', '5-hexagono': 'Hexágono'}
+NOMES = {'soneca': 'Soneca', 'gigante': 'Gigante', 'faixa': 'Faixa', 'mesa': 'Mesa', 'hexagono': 'Hexágono'}
 
 
 def comparativo(modelos=None, nomes=NOMES):
@@ -68,7 +68,7 @@ def comparativo(modelos=None, nomes=NOMES):
     esc, m = 8.5, 46; lw, la = int(90*esc), int(50*esc); col = 2*lw + 24; linhas = (len(modelos) + 1) // 2
     tela = Image.new('RGB', (m*3 + col*2, m + linhas*(la + 92) + 20), '#e2dfdc')
     for i, (nome, desenhar) in enumerate(modelos.items()):
-        w, h = cartoes.tamanho(nome); x, y = m + (i % 2)*(col + m), m + (i // 2)*(la + 92)
+        w, h = cartoes.L, cartoes.A; x, y = m + (i % 2)*(col + m), m + (i // 2)*(la + 92)
         rot = png(svg([(texto(f'{i+1}. {nomes[nome]}', 0, 22, 25, 'space-grotesk-latin-700')[0], 'tinta')], (0, 0, 400, 32)), 400)
         tela.paste(rot, (x, y), rot); y += 42
         for c in desenhar():
@@ -76,11 +76,11 @@ def comparativo(modelos=None, nomes=NOMES):
     return tela
 
 
-def gerar(cenas=CENAS, modelos=None, nomes=NOMES, raiz='cartao-de-visitas'):
+def gerar(cenas=CENAS, modelos=None, nomes=NOMES, prancha='comparativo'):
     modelos = modelos or cartoes.MODELOS
     for nome, (cor, pecas) in cenas.items():
-        im = cena(modelos[nome](), cor, pecas); p = ASSETS / raiz / nome / 'apresentacao.jpg'; p.parent.mkdir(parents=True, exist_ok=True); im.save(p, quality=88, optimize=True)
-    comparativo(modelos, nomes).save(ASSETS / raiz / 'comparativo.png', optimize=True)
+        im = cena(modelos[nome](), cor, pecas); p = ASSETS / cartoes.PASTA / nome / 'apresentacao.jpg'; p.parent.mkdir(parents=True, exist_ok=True); im.save(p, quality=88, optimize=True)
+    comparativo(modelos, nomes).save(ASSETS / cartoes.PASTA / f'{prancha}.png', optimize=True)
 
 
 if __name__ == '__main__':

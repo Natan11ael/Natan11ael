@@ -1,10 +1,9 @@
-"""Pacote 2: as outras poses do gato (atento, sentado e espiando) na logo, nos cartões e nas redes sociais."""
+"""As outras poses do gato (atento, sentado e espiando) na logo, nos cartões e nas redes sociais."""
 import functools
 import apresentacao, cartoes, gatos, logos
 from cartoes import A, L, SANGRIA, codigo, escreve, fundo, gato, lista
 from marca import *
 
-PASTA = 'pacote-2-outros-gatos'
 D = DADOS
 LS = 'league-spartan-latin-700'
 
@@ -83,34 +82,34 @@ def prateleira():
     return f, v
 
 
-MODELOS = {'1-espiando': espiando, '2-atento': atento, '3-sentado': sentado, '4-prateleira': prateleira}
-NOMES = {'1-espiando': 'Espiando', '2-atento': 'Atento', '3-sentado': 'Sentado', '4-prateleira': 'Prateleira'}
+MODELOS = {'espiando': espiando, 'atento': atento, 'sentado': sentado, 'prateleira': prateleira}
+NOMES = {'espiando': 'Espiando', 'atento': 'Atento', 'sentado': 'Sentado', 'prateleira': 'Prateleira'}
 CENAS = {
-    '1-espiando': ('#e4e0dd', [(0, -14, (-20, -20), 0), (1, -14, (20, 22), 7)]),
-    '2-atento': ('#6d8ef7', [(1, 12, (19, -25), 0), (0, 12, (-19, 25), 7)]),
-    '3-sentado': ('#d6d2cf', [(0, -16, (-19, -20), 0), (1, -16, (20, 22), 7)]),
-    '4-prateleira': ('#3a54cd', [(1, 14, (21, -26), 0), (0, 14, (-19, 25), 7)]),
+    'espiando': ('#e4e0dd', [(0, -14, (-20, -20), 0), (1, -14, (20, 22), 7)]),
+    'atento': ('#6d8ef7', [(1, 12, (19, -25), 0), (0, 12, (-19, 25), 7)]),
+    'sentado': ('#d6d2cf', [(0, -16, (-19, -20), 0), (1, -16, (20, 22), 7)]),
+    'prateleira': ('#3a54cd', [(1, 14, (21, -26), 0), (0, 14, (-19, 25), 7)]),
 }
 
 
 # ---------- logos e redes sociais ----------
 def gerar_logos():
     for pose in ('atento', 'sentado', 'espiando'):
-        logos.gravar_logos(f'{PASTA}/logo/{pose}', functools.partial(logos.montar, pose=pose), nome=f'kattec-{pose}-{{tipo}}-{{tema}}')
+        logos.gravar_logos(f'logo/{pose}', functools.partial(logos.montar, pose=pose), nome=f'kattec-{pose}-{{tipo}}-{{tema}}')
 
 
 def redes():
     for nome, fundo_, cor in (('azul', 'azul', 'noite'), ('escuro', 'noite', 'nevoa'), ('claro', 'papel', 'gato')):
         # a cabeça sobe pela borda de baixo do círculo que as redes recortam
         c = [(ret(0, 0, 1080, 1080), fundo_), (mover(gatos.cabeca(0, -26, True, base=60), 540, 1080 - 34 * 5.4, 5.4), cor)]
-        gravar(f'{PASTA}/redes-sociais/foto-de-perfil-espiando-{nome}.png', png(svg(c, (0, 0, 1080, 1080)), 1080))
+        gravar(f'redes-sociais/foto-de-perfil-espiando-{nome}.png', png(svg(c, (0, 0, 1080, 1080)), 1080))
     e, y = .5, 292  # a capa leva a prateleira com as quatro poses
     c = [(ret(0, 0, 1584, 396), 'noite')] + encaixar(logos.montar('com-softwares', 'fundo-escuro'), 120, 106, largura=400)
     cab, *patas = gatos.espiando(True, 10)
     c += [(mover(cab, 1420, y, e), 'nevoa'), (ret(640, y, 860, 9, 4.5), 'azul')]
     c += cartoes.gato(gatos.dormindo(), 770, y, 500 * e, 'nevoa') + cartoes.gato(list(gatos.atento()), 1030, y, 500 * e, 'nevoa')
     c += [(mover(s, 1230, y, e), 'nevoa') for s in gatos.sentado()] + [(mover(p, 1420, y, e), 'nevoa') for p in patas]
-    gravar(f'{PASTA}/redes-sociais/capa-linkedin.png', png(svg(c, (0, 0, 1584, 396)), 1584))
+    gravar('redes-sociais/capa-linkedin-outras-poses.png', png(svg(c, (0, 0, 1584, 396)), 1584))
 
 
 def visao_geral():
@@ -121,15 +120,15 @@ def visao_geral():
     for i, tema in enumerate(temas):
         for j, (pose, tipo) in enumerate(linhas):
             caixa = Image.new('RGB', (cw, ch), CORES[logos.TEMAS[tema][5]][0])
-            im = Image.open(ASSETS / f'{PASTA}/logo/{pose}/{tipo}/kattec-{pose}-{tipo}-{tema}.png'); im.thumbnail((int(cw * (.42 if tipo == 'simbolo' else .76)), int(ch * .66)))
+            im = Image.open(ASSETS / f'logo/{pose}/{tipo}/kattec-{pose}-{tipo}-{tema}.png'); im.thumbnail((int(cw * (.42 if tipo == 'simbolo' else .76)), int(ch * .66)))
             caixa.paste(im, ((cw - im.width) // 2, (ch - im.height) // 2), im); tela.paste(caixa, (i * cw, j * ch))
-    gravar(f'{PASTA}/logo/visao-geral.png', tela)
+    gravar('logo/visao-geral-outras-poses.png', tela)
 
 
 def gerar():
     gerar_logos(); visao_geral(); redes()
-    cartoes.gerar(MODELOS, f'{PASTA}/cartao-de-visitas', corte=False)
-    apresentacao.gerar(CENAS, MODELOS, NOMES, f'{PASTA}/cartao-de-visitas')
+    cartoes.gerar(MODELOS, corte=False)
+    apresentacao.gerar(CENAS, MODELOS, NOMES, 'comparativo-outras-poses')
 
 
 if __name__ == '__main__':

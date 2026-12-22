@@ -38,3 +38,20 @@ Sou entusiasta da área de tecnologia a 2.5 anos, finalizei Ensino Médio + curs
 🔍 Linguagens e Tecnologias
 ---
 ![Minhas Techs](https://skillicons.dev/icons?i=html,css,js,nodejs,react,vuejs,c,cpp,python,lua,java,swift,dart,flutter,mysql,git,github)
+
+🐈 Kattec Softwares
+---
+<p align="center">
+  <a href="https://kattec.com.br/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Natan11ael/Natan11ael/main/assets/videos/gato-dormindo-fundo-escuro.svg">
+      <img src="https://raw.githubusercontent.com/Natan11ael/Natan11ael/main/assets/videos/gato-dormindo-fundo-claro.svg" width="320" alt="Gato da Kattec dormindo">
+    </picture>
+  </a>
+</p>
+<p align="center">
+  <a href="https://kattec.com.br/"><img alt="Site" src="https://img.shields.io/badge/Site-3a54cd?style=for-the-badge"></a>
+  <a href="https://kattec.com.br/projects/"><img alt="Projetos" src="https://img.shields.io/badge/Projetos-3a54cd?style=for-the-badge"></a>
+  <a href="https://kattec.com.br/designs/"><img alt="Designs" src="https://img.shields.io/badge/Designs-3a54cd?style=for-the-badge"></a>
+  <a href="https://kattec.com.br/#contact"><img alt="Pedir orçamento" src="https://img.shields.io/badge/Pedir_or%C3%A7amento-698afd?style=for-the-badge"></a>
+</p>

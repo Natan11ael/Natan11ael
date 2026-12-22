@@ -1,6 +1,6 @@
 [
   {
-    "icon": "fa:solid/globe",
+    "drawing": "site",
     "title": { "pt": "Sites", "en": "Websites" },
     "description": {
       "pt": "Página da sua empresa ou do seu trabalho, rápida e feita para funcionar bem no celular.",
@@ -9,7 +9,7 @@
     "audience": { "pt": "Negócios locais, profissionais e criadores", "en": "Local businesses, professionals and creators" }
   },
   {
-    "icon": "fa:solid/window-restore",
+    "drawing": "sistema",
     "title": { "pt": "Sistemas web", "en": "Web systems" },
     "description": {
       "pt": "Cadastros, painéis e controles que abrem no navegador e guardam os dados do seu negócio.",
@@ -18,7 +18,7 @@
     "audience": { "pt": "Quem controla tudo em planilha ou papel", "en": "Teams still running on spreadsheets or paper" }
   },
   {
-    "icon": "fa:solid/mobile-screen-button",
+    "drawing": "app",
     "title": { "pt": "Aplicativos", "en": "Mobile apps" },
     "description": {
       "pt": "Aplicativo para celular feito em Flutter, da tela até a integração com os dados.",
@@ -27,7 +27,7 @@
     "audience": { "pt": "Quem precisa estar no celular do cliente", "en": "Anyone who needs to be on their customer's phone" }
   },
   {
-    "icon": "fa:solid/gamepad",
+    "drawing": "jogo",
     "title": { "pt": "Jogos e gráficos", "en": "Games and graphics" },
     "description": {
       "pt": "Jogos 2D, interfaces para GameMaker e programação gráfica com C++ e OpenGL.",
@@ -36,7 +36,7 @@
     "audience": { "pt": "Criadores e estúdios pequenos", "en": "Creators and small studios" }
   },
   {
-    "icon": "fa:solid/gears",
+    "drawing": "automacao",
     "title": { "pt": "Automação", "en": "Automation" },
     "description": {
       "pt": "Programas que fazem sozinhos as tarefas repetidas do dia a dia, com apoio de IA quando ajuda.",

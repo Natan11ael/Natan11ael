@@ -1,313 +1,660 @@
 /* ==========================================================================
-   HOME — hero, serviços, feitos, processo, garantias, about e contato.
+   HOME — a noite que vira dia: abertura, seções e o amanhecer no contato.
+   O céu, a cidade e o gato: assets/js/sky.js, cat.js e lib/drawings.js.
    ========================================================================== */
 
-/* Revela cada seção suavemente ao entrar na tela (só em navegadores com
-   scroll-driven animations; os demais mostram tudo normalmente). */
-@supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-        .section > .container {
-            animation: reveal linear both;
-            animation-timeline: view();
-            animation-range: entry 0% cover 25%;
-        }
-    }
-}
-
-@keyframes reveal {
-    from {
-        opacity: 0;
-        transform: translateY(24px);
-    }
-
-    to {
-        opacity: 1;
-        transform: none;
-    }
-}
-
-/* Hero -------------------------------------------------------------------- */
-.hero {
-    display: grid;
-    align-items: center;
-    min-height: 100vh;
-    min-height: 100svh;
-    padding: calc(var(--header-height) + var(--space-4)) 0 var(--space-6);
-}
-
-/* Brilho suave atrás da foto */
-.hero::after {
-    content: "";
-    position: absolute;
+/* Céu da página ----------------------------------------------------------- */
+.day,
+.day i {
+    position: fixed;
     inset: 0;
-    z-index: -1;
-    background: radial-gradient(
-        circle at 72% 42%,
-        color-mix(in srgb, var(--color-accent) 10%, transparent),
-        transparent 45%
-    );
+    z-index: -2;
     pointer-events: none;
 }
 
-.hero__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    align-items: center;
-    gap: var(--space-5);
+.day i {
+    position: absolute;
+    background: linear-gradient(var(--sky-1a), var(--sky-1b));
+}
+
+.day i + i {
+    background: linear-gradient(var(--sky-2a), var(--sky-2b));
+    opacity: 0;
+    will-change: opacity;
+}
+
+.day i + i + i {
+    background: linear-gradient(var(--sky-3a), var(--sky-3b));
+}
+
+.day__stars {
+    position: absolute;
+    inset: 0;
+}
+
+/* Estrelas: um brilho que oscila pouco e devagar, cada grupo no seu tempo.
+   Só acontece com a abertura na tela (.is-twinkling, em sky.js).
+   steps(): as mudanças lentas do site andam em passos que o olho não vê, em vez
+   de redesenhar a tela 60 vezes por segundo. Poupa bateria. */
+.day .stars {
+    animation: twinkle 7s steps(16) infinite alternate paused;
+}
+
+.day .stars:nth-child(2) {
+    animation-duration: 9s;
+    animation-delay: -4s;
+}
+
+.day .stars:nth-child(3) {
+    animation-duration: 5.5s;
+    animation-delay: -2s;
+}
+
+.is-twinkling .stars {
+    animation-play-state: running;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.95;
+    }
+
+    to {
+        opacity: 0.5;
+    }
+}
+
+/* Abertura ---------------------------------------------------------------- */
+.hero {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    min-height: 40rem;
+}
+
+.hero__text {
+    position: relative;
+    z-index: 2;
+    padding-top: clamp(7rem, 19svh, 12rem);
+    /* o ponteiro passa pelo espaço vazio e chega às janelas da cidade */
+    pointer-events: none;
+}
+
+.hero__text > * {
+    width: fit-content;
+    pointer-events: auto;
 }
 
 .hero__title {
-    margin: var(--space-2) 0;
-    font-size: var(--text-hero);
-    letter-spacing: -0.03em;
+    max-width: 5.5em;
+    font-size: clamp(3.2rem, 8.2vw, 7.2rem);
+    letter-spacing: -0.055em;
+    line-height: 0.92;
 }
 
 .hero__lead {
-    max-width: 34rem;
-    color: var(--color-text-muted);
-    font-size: var(--text-md);
+    max-width: 24ch;
+    margin: 1.6rem 0 2.2rem;
+    font-size: clamp(1.2rem, 1.7vw, 1.4rem);
+    line-height: 1.4;
 }
 
 .hero__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2);
-    margin-top: var(--space-4);
+    gap: 0.9rem;
 }
 
-.hero .social-list {
-    margin-top: var(--space-4);
-}
-
-/* Foto recortada, sem fundo, com "marcas de corte" nos cantos (estilo blueprint) */
-.hero__media {
-    position: relative;
-    justify-self: center;
-    width: 100%;
-    max-width: 20rem;
-    aspect-ratio: 3 / 4;
-    margin: 0;
-}
-
-.hero__media::before {
-    --mark: 1.25rem;
-    --c: var(--color-accent);
-    content: "";
+/* Cena: --perch é a largura do prédio do gato; o astro fica centrado nele -- */
+.scene {
+    --perch: clamp(15rem, min(26vw, 47svh), 25rem);
+    --perch-right: clamp(0rem, 6vw, 9rem);
+    --star-size: min(38vw, 62svh);
     position: absolute;
-    inset: -0.6rem;
+    inset: 0;
+    overflow: hidden;
+}
+
+.scene__back,
+.scene__back > *,
+.scene__front {
+    position: absolute;
+    inset: auto 0 0;
+}
+
+.scene__back {
+    top: 0;
     pointer-events: none;
-    background:
-        linear-gradient(var(--c), var(--c)) top left / var(--mark) 2px,
-        linear-gradient(var(--c), var(--c)) top left / 2px var(--mark),
-        linear-gradient(var(--c), var(--c)) top right / var(--mark) 2px,
-        linear-gradient(var(--c), var(--c)) top right / 2px var(--mark),
-        linear-gradient(var(--c), var(--c)) bottom left / var(--mark) 2px,
-        linear-gradient(var(--c), var(--c)) bottom left / 2px var(--mark),
-        linear-gradient(var(--c), var(--c)) bottom right / var(--mark) 2px,
-        linear-gradient(var(--c), var(--c)) bottom right / 2px var(--mark);
-    background-repeat: no-repeat;
 }
 
-.hero__media picture,
-.hero__photo {
+.scene__star {
+    right: calc(var(--perch-right) + var(--perch) * 0.605 - var(--star-size) / 2);
+    bottom: 17svh;
+    left: auto;
+    width: var(--star-size);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--moon);
+}
+
+.scene svg {
     width: 100%;
-    height: 100%;
+    max-width: none;
 }
 
-.hero__photo {
-    object-fit: cover;
-    object-position: top center;
-    /* Sem painel atrás, as bordas da foto seriam cortes retos: somem aos poucos */
-    mask-image: linear-gradient(transparent, #000 3%, #000 78%, transparent);
+.scene__far svg {
+    height: 60svh;
+    fill: var(--city-far);
 }
 
-/* Seta "role para baixo" */
-.hero__scroll {
+.scene__near svg {
+    height: 46svh;
+    fill: var(--city-near);
+}
+
+.scene__near .lights {
+    fill: var(--city-window-on);
+    opacity: 0.75;
+}
+
+.scene__front svg {
+    min-height: 12.5rem;
+    aspect-ratio: 1600 / 220;
+    margin-bottom: -1px;
+    fill: var(--city-front);
+}
+
+.scene__perch {
     position: absolute;
-    bottom: var(--space-3);
-    left: 50%;
-    display: grid;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    margin-left: -1.25rem;
-    border: 1px solid var(--color-border);
-    color: var(--color-text-muted);
-    animation: nudge 2.2s var(--ease) infinite;
-    transition: color var(--duration) var(--ease), border-color var(--duration) var(--ease);
+    right: var(--perch-right);
+    bottom: -1px;
+    width: var(--perch);
 }
 
-.hero__scroll:hover,
-.hero__scroll:focus-visible {
-    border-color: var(--color-accent);
-    color: var(--color-accent);
+.perch__svg {
+    position: relative; /* na frente do rabo, que se apoia atrás da beirada */
+    height: auto;
+    overflow: visible;
 }
 
-@keyframes nudge {
+.perch__wall {
+    fill: var(--city-front);
+}
+
+.perch__ledge {
+    fill: var(--city-ledge);
+}
+
+/* Janelas: acendem na hora em que o ponteiro passa e apagam devagar */
+.window {
+    fill: var(--city-window);
+    transition: fill 2.4s ease-out;
+}
+
+.window--on {
+    fill: var(--city-window-on);
+}
+
+.window:hover {
+    fill: var(--moon);
+    transition-duration: 0s;
+}
+
+/* Anoitecer: o preto da cidade clareia devagar até a cor do céu. As estrelas só
+   surgem depois, aos poucos (sky.js). A curva é suave nas duas pontas, então não
+   se vê onde começa nem onde termina. */
+.nightfall {
+    height: clamp(46rem, 130vh, 80rem);
+    margin-top: -1px;
+    background: var(--city-front);
+    mask-image: linear-gradient(
+        #000 0,
+        rgb(0 0 0 / 0.987) 10%,
+        rgb(0 0 0 / 0.95) 19%,
+        rgb(0 0 0 / 0.87) 29%,
+        rgb(0 0 0 / 0.74) 39%,
+        rgb(0 0 0 / 0.57) 49%,
+        rgb(0 0 0 / 0.4) 59%,
+        rgb(0 0 0 / 0.24) 69%,
+        rgb(0 0 0 / 0.12) 79%,
+        rgb(0 0 0 / 0.04) 89%,
+        transparent
+    );
+    pointer-events: none;
+}
+
+/* O fim do anoitecer é quase transparente: os serviços já começam nele */
+#services {
+    margin-top: -24vh;
+}
+
+/* Gato -------------------------------------------------------------------- */
+.cat {
+    fill: var(--cat);
+}
+
+.cat[data-cat] {
+    cursor: pointer;
+}
+
+/* Quadril, coluna e a base do rabo: quase da cor do pelo */
+.cat__line {
+    fill: none;
+    stroke: var(--cat-line);
+    stroke-width: 3.4;
+    stroke-linecap: round;
+}
+
+.cat__whiskers {
+    fill: none;
+    stroke: var(--cat);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+}
+
+/* Um SVG à parte, no lugar exato do rabo dentro do prédio (430 x 560 unidades,
+   a partir de -170, -310). Fica atrás do prédio e gira no ponto em que se apoia no
+   telhado (x = 122): o que está antes dele desce, então nunca abre um vão. */
+.scene .cat__tail {
+    position: absolute;
+    top: 33.57%;
+    left: 48.84%;
+    width: 36.28%;
+    overflow: visible;
+    transform-origin: 52.5% 95%;
+    pointer-events: none;
+    will-change: transform;
+    animation: sway 7.5s ease-in-out infinite;
+}
+
+.cat__body {
+    animation: breathe 4.6s steps(14) infinite;
+}
+
+.cat__breath {
+    animation: breathe-head 4.6s steps(14) infinite;
+}
+
+/* Fora da tela, o gato e o planeta descansam (sky.js) */
+.js [data-scene]:not(.is-on-screen) :is(.cat, .cat *),
+.js .showcase:not(.is-on-screen) .planet__bands {
+    animation-play-state: paused;
+}
+
+.cat__ear--left {
+    transform-origin: -37px -248px;
+}
+
+.cat__ear--right {
+    transform-origin: 37px -248px;
+}
+
+.cat--asleep .cat__body {
+    animation: sleep 5.2s steps(20) infinite;
+}
+
+/* Abana e descansa, como gato de verdade */
+@keyframes sway {
     0%,
+    60%,
     100% {
-        transform: translateY(0);
+        transform: rotate(0);
     }
 
+    14% {
+        transform: rotate(-10deg);
+    }
+
+    27% {
+        transform: rotate(-2deg);
+    }
+
+    44% {
+        transform: rotate(-13deg);
+    }
+}
+
+@keyframes breathe {
     50% {
-        transform: translateY(6px);
+        transform: scale(1.012, 1.016);
     }
 }
 
-@media (max-width: 720px) {
-    .hero {
-        min-height: auto;
-        padding: calc(var(--header-height) + var(--space-4)) 0 var(--space-5);
-        text-align: center;
-    }
-
-    .hero__grid {
-        grid-template-columns: 1fr;
-        gap: var(--space-4);
-    }
-
-    .hero__media {
-        grid-row: 1;
-        max-width: 14rem;
-    }
-
-    .hero .eyebrow,
-    .hero__actions,
-    .hero .social-list {
-        justify-content: center;
-    }
-
-    .hero__lead {
-        margin-inline: auto;
-    }
-
-    .hero__scroll {
-        display: none;
+@keyframes breathe-head {
+    50% {
+        transform: translateY(-3px);
     }
 }
 
-@media (max-width: 480px) {
-    .hero__actions .btn {
-        flex: 1 1 100%;
+@keyframes sleep {
+    50% {
+        transform: scaleY(1.035);
     }
 }
 
-/* Telas baixas (notebook pequeno / celular deitado) */
-@media (max-height: 640px) and (min-width: 721px) {
-    .hero__scroll {
-        display: none;
-    }
-}
-
-/* Serviços: tabela técnica, com uma linha só entre as células ------------- */
+/* Serviços ---------------------------------------------------------------- */
 .services {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(2.6rem, 6vw, 4.4rem);
     margin: 0;
     padding: 0;
-    border: solid var(--color-border);
-    border-width: 1px 0 0 1px;
     list-style: none;
 }
 
 .service {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: var(--space-3);
-    border: solid var(--color-border);
-    border-width: 0 1px 1px 0;
-    background: var(--color-bg-elevated);
+    display: grid;
+    grid-template-columns: clamp(7rem, 15vw, 12rem) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.4rem, 4vw, 3.4rem);
+    width: min(43rem, 100%);
 }
 
-.service__icon {
-    margin-bottom: var(--space-3);
-    color: var(--color-accent);
-    font-size: 1.5rem;
-    line-height: 1;
+.service:nth-child(even) {
+    margin-left: auto;
 }
 
-.service__title {
-    margin-bottom: var(--space-1);
-    font-size: var(--text-md);
+.service__title,
+.quote__title {
+    font-size: var(--text-xl);
+    letter-spacing: -0.035em;
 }
 
-/* O link cobre a célula inteira */
+.service__link {
+    background: linear-gradient(currentColor, currentColor) no-repeat 100% 100% / 0 3px;
+    transition: background-size 0.4s var(--ease);
+}
+
+/* O link cobre o serviço inteiro */
 .service__link::after {
     content: "";
     position: absolute;
-    inset: 0;
+    inset: -1rem;
+}
+
+.service:hover .service__link,
+.service__link:focus-visible {
+    background-position-x: 0;
+    background-size: 100% 3px;
 }
 
 .service__link:focus-visible {
     outline: none;
 }
 
-.service:has(.service__link:hover),
 .service:has(.service__link:focus-visible) {
-    box-shadow: inset 0 0 0 1px var(--color-accent);
+    outline: 3px solid var(--color-accent);
+    outline-offset: 1rem;
 }
 
 .service__description {
-    margin-bottom: var(--space-3);
+    max-width: 38ch;
+    margin: 0.6rem 0 0.5rem;
+    font-size: var(--text-md);
+}
+
+.service__audience {
+    margin: 0;
     color: var(--color-text-muted);
 }
 
-/* Fica alinhado no pé da célula, mesmo com textos de tamanhos diferentes */
-.service__audience {
-    display: flex;
-    align-items: baseline;
-    gap: 0.6rem;
-    width: 100%;
-    margin: auto 0 0;
-    padding-top: var(--space-2);
-    border-top: 1px dashed var(--color-border);
-    font-size: var(--text-sm);
-}
-
 .service__audience span {
-    color: var(--color-accent);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    text-transform: uppercase;
+    font-weight: 600;
 }
 
-.service--quote {
-    justify-content: center;
-    background: transparent;
+.quote {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-4);
+    margin-top: clamp(3.5rem, 8vw, 6rem);
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+    background: var(--color-bg-elevated);
 }
 
-@media (max-width: 860px) {
-    .services {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+.quote__text {
+    max-width: 46ch;
+    margin: 0.5rem 0 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-md);
+}
+
+/* Desenhos dos serviços: cada objeto faz o que faria de verdade ----------- */
+.service__drawing {
+    overflow: visible;
+    transition: transform 0.45s var(--spring);
+}
+
+.service:hover .service__drawing {
+    transform: translateY(-8px) rotate(-2deg);
+}
+
+.d1 {
+    fill: var(--draw-1);
+}
+
+.d2 {
+    fill: var(--draw-2);
+}
+
+.d3 {
+    fill: var(--draw-3);
+}
+
+.d4 {
+    fill: var(--draw-4);
+}
+
+.service__drawing g,
+.draw-press,
+.draw-glow {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+}
+
+.service__drawing .draw-grow {
+    transform-origin: 50% 100%;
+}
+
+.service__drawing .draw-wave {
+    transform-origin: 50% 12%;
+}
+
+.is-playing .draw-pop {
+    animation: pop 0.45s var(--spring) calc(var(--i) * 0.11s) backwards;
+}
+
+.is-playing .draw-grow {
+    animation: grow 0.8s var(--spring) calc(var(--i) * 0.1s) backwards;
+}
+
+.is-playing .draw-drop {
+    animation: drop 0.6s var(--spring) backwards;
+}
+
+.is-playing .draw-jump {
+    animation: jump 1.4s ease-in-out;
+}
+
+.is-playing .draw-press {
+    animation: press 0.4s ease-out 0.2s;
+}
+
+.is-playing .draw-wave {
+    animation: wave 1.5s ease-in-out;
+}
+
+.is-playing .draw-turn {
+    animation: turn 1.6s var(--ease);
+}
+
+.is-playing .draw-blink {
+    animation: blink 1.3s steps(1);
+}
+
+.is-playing .draw-glow {
+    animation: glow 1.5s ease-in-out;
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: scale(0.6);
     }
 }
 
-@media (max-width: 560px) {
-    .services {
-        grid-template-columns: 1fr;
+@keyframes grow {
+    from {
+        transform: scaleY(0.08);
     }
 }
 
-/* Vitrine de feitos: cards no estilo de oferta de curso ------------------- */
+@keyframes drop {
+    from {
+        transform: translateY(-44px);
+        opacity: 0;
+    }
+}
+
+@keyframes jump {
+    0%,
+    100% {
+        transform: none;
+    }
+
+    18% {
+        transform: scale(1.12, 0.8);
+    }
+
+    45% {
+        transform: translate(20px, -26px);
+    }
+
+    72% {
+        transform: translate(40px, 0);
+    }
+
+    73% {
+        transform: translate(40px, 0) scale(1.1, 0.85);
+    }
+}
+
+@keyframes press {
+    40% {
+        transform: scale(0.6);
+    }
+}
+
+@keyframes wave {
+    20%,
+    60% {
+        transform: rotate(-150deg);
+    }
+
+    40%,
+    80% {
+        transform: rotate(-115deg);
+    }
+}
+
+@keyframes turn {
+    to {
+        transform: rotate(270deg);
+    }
+}
+
+@keyframes blink {
+    30%,
+    60% {
+        transform: scaleY(0.12);
+    }
+
+    40%,
+    70% {
+        transform: none;
+    }
+}
+
+@keyframes glow {
+    30%,
+    70% {
+        transform: scale(1.5);
+    }
+
+    50% {
+        transform: scale(1);
+    }
+}
+
+/* Vitrine de feitos ------------------------------------------------------- */
+.showcase {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: var(--space-4) clamp(2.5rem, 7vw, 7rem);
+}
+
+.showcase__side {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-3));
+}
+
+.showcase__side .section-header {
+    margin-bottom: 0;
+}
+
+.planet {
+    width: min(27rem, 100%);
+    overflow: visible;
+}
+
+.planet__disc {
+    fill: var(--draw-1);
+}
+
+.planet__bands {
+    fill: var(--draw-3);
+    animation: spin-bands 26s steps(480) infinite;
+}
+
+.planet__ring {
+    fill: none;
+    stroke: var(--draw-4);
+    stroke-width: 15;
+    stroke-linecap: round;
+    transition: stroke-width 0.5s var(--spring);
+}
+
+.planet__moon {
+    fill: var(--draw-3);
+}
+
+.planet__orbit {
+    transition: transform 1.6s var(--ease);
+}
+
+/* O ponteiro empurra a lua para o outro lado e engrossa o anel */
+.planet:hover .planet__orbit {
+    transform: rotate(205deg);
+}
+
+.planet:hover .planet__ring {
+    stroke-width: 21;
+}
+
+@keyframes spin-bands {
+    to {
+        transform: translateX(-240px);
+    }
+}
+
 .achievements {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-    gap: var(--space-3);
+    gap: clamp(3rem, 6vw, 4.5rem);
     margin: 0;
     padding: 0;
     list-style: none;
-}
-
-.achievement {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    padding: var(--space-3);
-    border: 1px solid var(--color-border);
-    border-top: 3px solid var(--color-accent);
-    background: var(--color-bg-elevated);
 }
 
 .achievement p,
@@ -315,146 +662,299 @@
     margin: 0;
 }
 
-.achievement__meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-1);
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
+.achievement {
+    display: grid;
+    gap: 0.9rem;
 }
 
 .achievement__title {
-    font-size: var(--text-lg);
-    line-height: 1.2;
+    font-size: var(--text-xl);
+    letter-spacing: -0.035em;
 }
 
 .achievement__title a:hover,
 .achievement__title a:focus-visible {
-    color: var(--color-accent);
+    text-decoration: underline 3px;
+    text-underline-offset: 0.2em;
 }
 
-.achievement__context {
-    margin-top: calc(var(--space-1) * -1);
+.achievement__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.9rem;
     color: var(--color-text-muted);
-    font-size: var(--text-sm);
 }
 
 .achievement__delivered {
     display: grid;
-    gap: var(--space-1);
+    gap: 0.45rem;
     margin: 0;
     padding: 0;
+    font-size: var(--text-md);
     list-style: none;
 }
 
 .achievement__delivered li {
     display: flex;
-    gap: 0.6rem;
+    gap: 0.7rem;
 }
 
-.achievement__delivered .icon {
+.achievement__delivered .icon,
+.guarantee__icon {
     flex-shrink: 0;
     margin-top: 0.3em;
-    color: var(--color-success);
+    color: var(--color-accent);
+    transition: transform 0.4s var(--spring);
+}
+
+.achievement:hover .achievement__delivered .icon {
+    transform: scale(1.25) rotate(-8deg);
 }
 
 .achievement__result {
-    padding: var(--space-2);
-    border: 1px dashed var(--color-border);
-    background: var(--color-bg);
+    max-width: 48ch;
+    font-size: var(--text-md);
 }
 
-.achievement__result span {
-    display: block;
-    margin-bottom: 0.25rem;
-    color: var(--color-accent);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    text-transform: uppercase;
+.achievement__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2rem 1.6rem;
 }
 
 .achievement__tech {
     color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
 }
 
-/* Botão sempre no pé do card, na mesma linha dos vizinhos */
-.achievement__cta {
-    margin-top: auto;
+/* Projeto em destaque ----------------------------------------------------- */
+.feature {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 5.5rem);
 }
 
-/* Como eu trabalho: etapas ligadas por uma linha tracejada ---------------- */
+.feature__title {
+    font-size: var(--text-xl);
+    letter-spacing: -0.035em;
+}
+
+.feature__link {
+    background: linear-gradient(currentColor, currentColor) no-repeat 100% 100% / 0 3px;
+    transition: background-size 0.4s var(--ease);
+}
+
+.feature__link:hover,
+.feature__link:focus-visible {
+    background-position-x: 0;
+    background-size: 100% 3px;
+}
+
+.feature__excerpt {
+    max-width: 38ch;
+    margin: 0.9rem 0 0;
+    font-size: 1.2rem;
+    line-height: 1.5;
+}
+
+.feature__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem 1.6rem;
+    margin: 1.8rem 0 0;
+}
+
+/* A foto vai até a borda da tela */
+/* cqw e não vw: 100vw conta a barra de rolagem e a página ganhava uma barra
+   horizontal do tamanho dela */
+#projects {
+    container-type: inline-size;
+}
+
+.feature__media {
+    display: block;
+    margin-right: calc((100cqw - min(100cqw, var(--max-width) + var(--gutter) * 2)) / -2 - var(--gutter));
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: var(--color-bg-elevated);
+}
+
+.feature__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s var(--ease);
+}
+
+.feature__media picture {
+    height: 100%;
+}
+
+.feature__media:hover img,
+.feature:has(.btn--primary:hover) .feature__media img {
+    transform: scale(1.05);
+}
+
+/* Projeto sem capa: a cidade ao anoitecer, com a lua */
+.feature__view {
+    position: relative;
+    display: block;
+    height: 100%;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 76% 40%, var(--moon) 15%, transparent 15.3%),
+        linear-gradient(var(--sky-2b), var(--sky-3b));
+}
+
+.feature__view svg {
+    position: absolute;
+    inset: auto 0 -1px;
+    width: 100%;
+    height: 42%;
+    fill: var(--city-front);
+}
+
+.feature__view span {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.75rem;
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.feature__more {
+    margin-top: var(--space-5);
+}
+
+/* Designs ----------------------------------------------------------------- */
+/* Duas fileiras. Cada peça ocupa a largura da própria proporção (--ratio): numa
+   fileira todas ficam com a mesma altura e nenhuma é cortada. */
+.mosaic,
+.mosaic__row {
+    display: flex;
+    gap: 0.9rem;
+}
+
+.mosaic {
+    flex-direction: column;
+}
+
+.mosaic__piece {
+    flex: var(--ratio) 1 0;
+    min-width: 0;
+    overflow: hidden;
+    aspect-ratio: var(--ratio);
+    background: var(--color-bg-elevated);
+    transition: transform 0.5s var(--spring), opacity 0.4s var(--ease);
+}
+
+.mosaic__piece img,
+.mosaic__piece picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* A paleta: cada cor abre espaço para si quando o ponteiro chega */
+.mosaic__palette {
+    display: flex;
+    height: 2.4rem;
+    margin: 0.9rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mosaic__palette li {
+    flex: 1;
+    background: var(--swatch);
+    transition: flex-grow 0.5s var(--ease);
+}
+
+.mosaic__caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 0 var(--space-4);
+    margin-top: var(--space-3);
+}
+
+.mosaic__count {
+    margin: 0.3rem 0 0;
+    color: var(--color-text-muted);
+}
+
+#designs .design-grid {
+    margin-top: var(--space-5);
+}
+
+/* Como eu trabalho: a lua enche a cada etapa ------------------------------ */
 .process {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-3);
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
-.process__step {
-    position: relative;
-    padding: var(--space-3) var(--space-3) 0 0;
-    border-top: 2px dashed var(--color-border);
-}
-
-/* Marcador em losango sobre a linha */
 .process__step::before {
     content: "";
-    position: absolute;
-    top: -1px;
-    left: 0.4rem;
-    width: 0.6rem;
-    height: 0.6rem;
-    border: 2px solid var(--color-accent);
-    background: var(--color-bg);
-    transform: translate(-50%, -50%) rotate(45deg);
+    display: block;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-bottom: var(--space-3);
+    border-radius: 50%;
+    --dark: color-mix(in srgb, var(--moon) 16%, transparent);
+    background: radial-gradient(circle at 28% 50%, var(--dark) 1.72rem, var(--moon) 1.76rem);
+    transition: transform 0.6s var(--spring);
+}
+
+.process__step:nth-child(2)::before {
+    background: linear-gradient(90deg, var(--dark) 50%, var(--moon) 50%);
+}
+
+.process__step:nth-child(3)::before {
+    background: radial-gradient(circle at 72% 50%, var(--moon) 1.72rem, var(--dark) 1.76rem);
+}
+
+.process__step:nth-child(4)::before {
+    background: var(--moon);
+}
+
+.process__step:hover::before {
+    transform: translateY(-6px) rotate(-18deg) scale(1.1);
 }
 
 .process__title {
-    margin-bottom: var(--space-1);
-    font-size: var(--text-md);
+    margin-bottom: 0.5rem;
+    font-size: var(--text-lg);
+    letter-spacing: -0.03em;
 }
 
 .process__description {
+    max-width: 32ch;
     margin: 0;
     color: var(--color-text-muted);
-}
-
-@media (max-width: 860px) {
-    .process {
-        grid-template-columns: 1fr;
-    }
-
-    .process__step {
-        padding: 0 0 var(--space-3) var(--space-3);
-        border-top: 0;
-        border-left: 2px dashed var(--color-border);
-        margin-left: 0.4rem;
-    }
-
-    .process__step:last-child {
-        padding-bottom: 0;
-    }
-
-    .process__step::before {
-        top: 0.7rem;
-        left: -1px;
-    }
 }
 
 /* Garantias: título de um lado, compromissos do outro --------------------- */
 .guarantees {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
     align-items: start;
     gap: 0 var(--space-5);
 }
 
 .guarantees__list {
+    display: grid;
+    gap: var(--space-4);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -463,61 +963,58 @@
 .guarantee {
     display: flex;
     gap: var(--space-2);
-    padding-block: var(--space-3);
-    border-top: 1px solid var(--color-border);
-}
-
-.guarantee:last-child {
-    border-bottom: 1px solid var(--color-border);
+    transition: transform 0.4s var(--ease);
 }
 
 .guarantee__icon {
-    flex-shrink: 0;
-    color: var(--color-success);
-    font-size: 1.1rem;
+    margin-top: 0.15rem;
+    font-size: 1.35rem;
+}
+
+.guarantee:hover {
+    transform: translateX(10px);
+}
+
+.guarantee:hover .guarantee__icon {
+    transform: scale(1.3) rotate(-10deg);
 }
 
 .guarantee__title {
-    margin-bottom: 0.25rem;
-    font-size: var(--text-md);
+    margin-bottom: 0.35rem;
+    font-size: var(--text-lg);
+    letter-spacing: -0.03em;
 }
 
 .guarantee__description {
+    max-width: 48ch;
     margin: 0;
-    color: var(--color-text-muted);
-}
-
-@media (max-width: 860px) {
-    .guarantees {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* About ------------------------------------------------------------------- */
-.about {
-    display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-    align-items: start;
-    gap: var(--space-5);
-}
-
-.about__text {
     color: var(--color-text-muted);
     font-size: var(--text-md);
 }
 
-.about__text p:last-child {
-    margin-bottom: 0;
+/* Sobre ------------------------------------------------------------------- */
+.about {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(2.5rem, 7vw, 6rem);
 }
 
-.about__text strong {
-    color: var(--color-text);
+.about__text > p {
+    max-width: 44ch;
+    margin-bottom: 1.3rem;
+    font-size: 1.25rem;
+    line-height: 1.55;
+}
+
+.about__text .social-list {
+    margin-top: var(--space-4);
 }
 
 .skill-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
-    gap: var(--space-1);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem 1rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -526,53 +1023,135 @@
 .skill {
     display: grid;
     justify-items: center;
-    gap: 0.5rem;
-    padding: var(--space-2) 0.5rem;
-    border: 1px solid var(--color-border);
-    background: var(--color-bg-elevated);
-    transition: border-color var(--duration) var(--ease), transform var(--duration) var(--ease);
-}
-
-.skill:hover {
-    border-color: var(--color-accent);
-    transform: translateY(-2px);
+    gap: 0.7rem;
 }
 
 .skill__icon {
-    color: var(--color-text-muted);
-    font-size: 1.75rem;
-    transition: color var(--duration) var(--ease);
+    font-size: 2.75rem;
+    line-height: 1;
+    transition: transform 0.45s var(--spring), color var(--duration) var(--ease);
 }
 
 .skill:hover .skill__icon {
     color: var(--color-accent);
+    transform: translateY(-8px) scale(1.12) rotate(-6deg);
 }
 
 .skill__label {
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
+    font-size: var(--text-sm);
     text-align: center;
 }
 
-@media (max-width: 860px) {
-    .about {
-        grid-template-columns: 1fr;
-        gap: var(--space-4);
+/* Currículo: a folha se endireita e as linhas "escrevem" ------------------ */
+.resume {
+    display: grid;
+    grid-template: "title sheet" auto "actions sheet" 1fr / minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 clamp(2.5rem, 7vw, 6rem);
+}
+
+.resume .section-header {
+    grid-area: title;
+}
+
+.resume .feature__actions {
+    grid-area: actions;
+    align-self: start;
+    margin-top: 0;
+}
+
+.sheet {
+    grid-area: sheet;
+    justify-self: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    width: min(20rem, 82%);
+    aspect-ratio: 210 / 297;
+    padding: 2.2rem 2rem;
+    background: #fffcfa;
+    box-shadow: var(--shadow-lift);
+    color: #120a08;
+    font-family: var(--font-display);
+    transform: rotate(-4deg);
+    transition: transform 0.6s var(--spring);
+}
+
+.sheet__name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+
+.sheet__role {
+    margin-bottom: 0.9rem;
+    color: #3a54cd;
+}
+
+.sheet i,
+.sheet b {
+    height: 0.42rem;
+    background: #dcdad8;
+    transform-origin: 0 50%;
+}
+
+.sheet i:nth-of-type(3n) {
+    width: 62%;
+}
+
+.sheet b {
+    width: 38%;
+    margin-top: 1rem;
+    background: #3a54cd;
+}
+
+.sheet:hover,
+.resume:has(.btn:hover) .sheet {
+    transform: translateY(-8px);
+}
+
+.sheet:hover i,
+.resume:has(.btn:hover) .sheet i {
+    animation: write 0.7s var(--ease) backwards;
+}
+
+.sheet i:nth-of-type(even) {
+    animation-delay: 0.08s !important;
+}
+
+@keyframes write {
+    from {
+        transform: scaleX(0);
     }
 }
 
-/* Contato ----------------------------------------------------------------- */
+/* Contato ------------------------------------------------------------------
+   Aqui o céu já clareou: as cores de apoio mudam para continuar legíveis. */
+.contact-section {
+    --color-text-muted: #2c2741;
+    --color-accent: #2d43a8;
+    --color-bg-elevated: rgb(255 252 250 / 0.6);
+    padding-bottom: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+    .contact-section {
+        --color-text-muted: #dfe2f8;
+        --color-accent: #f6ece6;
+        --color-bg-elevated: rgb(7 7 26 / 0.42);
+    }
+}
+
 .contact {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
     align-items: start;
-    gap: var(--space-5);
+    gap: var(--space-4) clamp(2.5rem, 6vw, 5rem);
 }
 
 .contact__list {
     display: grid;
-    gap: var(--space-2);
+    gap: var(--space-1);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -581,51 +1160,289 @@
 .contact-card {
     display: flex;
     align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-2);
-    border: 1px solid var(--color-border);
-    background: var(--color-bg-elevated);
-    transition: border-color var(--duration) var(--ease), transform var(--duration) var(--ease);
-}
-
-.contact-card:hover,
-.contact-card:focus-visible {
-    border-color: var(--color-accent);
-    transform: translateX(4px);
+    gap: 1.1rem;
+    padding-block: 0.6rem;
+    transition: transform 0.4s var(--ease);
 }
 
 .contact-card__icon {
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    width: 2.75rem;
-    height: 2.75rem;
-    border: 1px solid var(--color-border);
-    background: var(--color-bg);
-    color: var(--color-accent);
+    width: 3.5rem;
+    height: 3.5rem;
+    background: var(--color-bg-elevated);
+    font-size: 1.4rem;
+    transition: background var(--duration) var(--ease), color var(--duration) var(--ease);
+}
+
+.contact-card:hover,
+.contact-card:focus-visible {
+    transform: translateX(8px);
+}
+
+.contact-card:hover .contact-card__icon,
+.contact-card:focus-visible .contact-card__icon {
+    background: var(--color-text);
+    color: var(--color-bg);
+}
+
+.contact-card:hover .contact-card__icon .icon {
+    animation: ring 0.6s var(--ease);
 }
 
 .contact-card__text {
     display: grid;
     min-width: 0;
+    line-height: 1.35;
 }
 
 .contact-card__label {
     color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
 }
 
 .contact-card__value {
     overflow-wrap: anywhere;
-    font-size: var(--text-sm);
+    font-size: var(--text-md);
+    font-weight: 600;
 }
 
-@media (max-width: 860px) {
+/* Amanhecer: a última cena, emendada no rodapé ---------------------------- */
+.scene--sunrise {
+    --perch: clamp(16rem, min(40vw, 62svh), 34rem);
+    --star-size: min(54vw, 66svh);
+    position: relative;
+    inset: auto;
+    height: 94svh;
+    min-height: 34rem;
+    margin-top: var(--space-4);
+}
+
+.scene--sunrise .scene__star {
+    right: calc(50% - var(--star-size) / 2);
+    bottom: 2svh;
+    background: var(--sun);
+    box-shadow:
+        0 0 0 3svh color-mix(in srgb, var(--sun) 16%, transparent),
+        0 0 0 7svh color-mix(in srgb, var(--sun) 8%, transparent);
+}
+
+.scene--sunrise .scene__perch {
+    right: calc(50% - var(--perch) / 2);
+}
+
+.scene--sunrise .lights {
+    opacity: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+    .scene--sunrise {
+        --city-far: #1a286a;
+        --city-near: #111a48;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    .scene--sunrise {
+        --city-far: #7e96f2;
+        --city-near: #5d78e2;
+    }
+}
+
+/* Telas menores ----------------------------------------------------------- */
+@media (max-width: 60rem) {
+    .scene--night {
+        --perch: min(48vw, 40svh);
+        --star-size: min(58vw, 48svh);
+    }
+
+    .process {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .showcase,
+    .feature,
+    .guarantees,
+    .about,
     .contact {
-        grid-template-columns: 1fr;
-        gap: var(--space-4);
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .resume {
+        grid-template: "title" "sheet" "actions" / minmax(0, 1fr);
+    }
+
+    .resume .feature__actions {
+        margin-top: var(--space-4);
+    }
+
+    .contact__list {
+        grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    }
+
+    .showcase__side {
+        position: static;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(9rem, 14rem);
+        align-items: center;
+        gap: var(--space-3);
+    }
+
+    .guarantees .section-header {
+        margin-bottom: var(--space-4);
+    }
+
+    /* título, foto de ponta a ponta e só então o texto */
+    .feature {
+        gap: 0;
+    }
+
+    .feature__text {
+        display: contents;
+    }
+
+    .feature__text > * {
+        order: 2;
+    }
+
+    .feature__text .section-header {
+        order: 0;
+        margin-bottom: var(--space-3);
+    }
+
+    .feature__media {
+        order: 1;
+        margin-inline: calc(var(--gutter) * -1);
+        margin-bottom: var(--space-3);
+    }
+}
+
+@media (max-width: 45rem) {
+    .hero {
+        min-height: 45rem;
+    }
+
+    .hero__text {
+        padding-top: 6.5rem;
+    }
+
+    .scene--night {
+        --perch: min(68vw, 37svh);
+        --perch-right: 1vw;
+        --star-size: min(76vw, 34svh);
+    }
+
+    .scene--night .scene__star {
+        bottom: 12svh;
+    }
+
+    .scene__front svg {
+        min-height: 9rem;
+    }
+
+    .nightfall {
+        height: 110vh;
+    }
+
+    #services {
+        margin-top: -14vh;
+    }
+
+    .scene--sunrise {
+        --perch: min(76vw, 24rem);
+        --star-size: 88vw;
+        height: 70svh;
+        min-height: 0;
+    }
+
+    .service {
+        grid-template-columns: 5.5rem minmax(0, 1fr);
+    }
+
+    .showcase__side {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* uma etapa por linha, com a lua ao lado */
+    .process {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .process__step {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        column-gap: var(--space-3);
+    }
+
+    .process__step::before {
+        grid-row: span 2;
+    }
+
+    .planet {
+        width: 15rem;
+        margin-inline: auto;
+    }
+
+    /* as peças quebram em quantas fileiras precisarem, sempre de ponta a ponta */
+    .mosaic {
+        flex-flow: row wrap;
+        gap: 0.6rem;
+    }
+
+    .mosaic__row {
+        display: contents;
+    }
+
+    .mosaic__piece {
+        flex-basis: calc(var(--ratio) * 7rem);
+    }
+
+    .skill-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 26rem) {
+    .hero__actions .btn {
+        padding-inline: 1rem;
+    }
+
+    .hero__actions .btn,
+    .feature__actions .btn {
+        flex: 1 1 auto;
+    }
+}
+
+/* Celular muito estreito: os botões ocupam duas linhas */
+@media (max-width: 21.5rem) {
+    .hero {
+        min-height: 51rem;
+    }
+}
+
+/* Celular deitado: o texto fica com a tela e a cidade embaixo */
+@media (max-height: 30rem) and (min-width: 40rem) {
+    .hero__text {
+        padding-top: 5.5rem;
+    }
+
+    .hero__title {
+        font-size: 3.2rem;
+    }
+}
+
+/* Passar o ponteiro só conta onde existe ponteiro de verdade */
+@media (hover: hover) {
+    .mosaic:hover .mosaic__piece:not(:hover) {
+        opacity: 0.62;
+    }
+
+    .mosaic__piece:hover {
+        transform: scale(1.035);
+    }
+
+    .mosaic__palette li:hover,
+    .design-card__palette li:hover {
+        flex-grow: 3.5;
     }
 }

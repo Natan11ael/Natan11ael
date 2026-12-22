@@ -36,16 +36,9 @@ CORES = {
 }
 
 
-def aplicar(paleta):
-    """Troca as cores de destaque: {'azul': ('#hex', (c, m, y, k)), ...}."""
-    for n, v in paleta.items():
-        CORES[n] = tuple(v) if isinstance(v, (list, tuple)) and len(v) == 2 and isinstance(v[0], str) else (v, CORES[n][1])
-
-
 # ---------- formas ----------
-def mover(s, dx=0, dy=0, escala=1, espelho=False):
-    sx = -escala if espelho else escala
-    return [[q[0]] + [v * (sx if i % 2 == 0 else escala) + (dx if i % 2 == 0 else dy) for i, v in enumerate(q[1:])] for q in s]
+def mover(s, dx=0, dy=0, escala=1):
+    return [[q[0]] + [v * escala + (dx if i % 2 == 0 else dy) for i, v in enumerate(q[1:])] for q in s]
 
 
 def limites(*formas):

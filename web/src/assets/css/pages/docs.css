@@ -33,22 +33,19 @@
 
 .docs-nav--mobile {
     display: none;
-    border: 1px solid var(--color-border);
     background: var(--color-bg-elevated);
 }
 
 .docs-nav__title,
 .docs-nav summary {
     margin: 0;
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-family: var(--font-display);
+    font-size: var(--text-md);
+    font-weight: 700;
 }
 
 .docs-nav__title {
     padding: 0.25rem var(--space-2);
-    color: var(--color-accent);
 }
 
 .docs-nav summary {

@@ -40,6 +40,9 @@ backLabel: { pt: Todos os projetos, en: All projects }
   {%- if project.docs.length %}
   <a class="btn" href="{{ project.docs[0].url }}">{% icon "fa:solid/book-open" %} {{ ui.documentation | t(lang) }}</a>
   {%- endif %}
+  {%- if designUrl %}
+  <a class="btn" href="{{ designUrl }}">{% icon "fa:solid/palette" %} {{ ui.designs | t(lang) }}</a>
+  {%- endif %}
   <a class="btn" href="{{ project.repoUrl }}" target="_blank" rel="noopener">{% icon "fa:brands/github" %} {{ ui.viewCode | t(lang) }}</a>
 </p>
 

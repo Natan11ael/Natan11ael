@@ -83,6 +83,6 @@ module.exports = function (eleventyConfig) {
     return [...flagged, ...others].slice(0, limit);
   });
 
-  // Número com dois dígitos para os índices de seção ("01", "02"...).
-  eleventyConfig.addFilter("pad", (n, size = 2) => String(n).padStart(size, "0"));
+  // Parte de uma lista: {{ items | part(1) }} tira o primeiro, {{ items | part(0, 4) }} fica com quatro
+  eleventyConfig.addFilter("part", (items = [], start, end) => items.slice(start, end));
 };

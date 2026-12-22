@@ -1,12 +1,11 @@
 /**
- * {{ githubDesigns }} — designs dos repositórios do GitHub que autorizaram
- * aparecer no site. As regras estão em lib/github-designs.js; a prévia local,
- * em lib/design-preview.js.
+ * {{ githubDesigns }} — assets dos repositórios do GitHub que autorizaram
+ * aparecer no site. As regras estão em lib/github-designs.js.
  */
 const { listRepos, listFiles, readFile, rawUrl } = require("../../lib/github-api");
 const { collectDesigns } = require("../../lib/github-designs");
 const media = require("../../lib/design-media");
-const previews = require("../../lib/design-preview");
+const localRepos = require("../../lib/local-repos");
 const site = require("./site.json");
 
 const encodePath = (file) => file.split("/").map(encodeURIComponent).join("/");
@@ -15,26 +14,38 @@ module.exports = async function () {
   const log = (message) => console.log(`[designs] ${message}`);
   const token = process.env.GITHUB_TOKEN;
   media.reset();
-  const local = previews.load(log);
+
+  // No "npm start", a pasta do projeto neste computador vale mais que o GitHub
+  const local = new Map();
+  const here = (repo) => {
+    if (!local.has(repo.name)) local.set(repo.name, localRepos.active() ? localRepos.find(repo.name) : null);
+    return local.get(repo.name);
+  };
 
   try {
     const designs = await collectDesigns({
-      listRepos: async () => previews.withPreviews(await listRepos(site.githubUser, token), local, site.githubUser),
-      listFiles: (repo) => local.get(repo.name)?.listFiles() ?? listFiles(repo, token),
-      readFile: (repo, file) => local.get(repo.name)?.readFile(file) ?? readFile(repo, file),
-      isPreview: (repo) => local.has(repo.name),
-      // Imagem do GitHub: o plugin de imagens baixa e otimiza. Vídeo, capa de
-      // vídeo e prévia local: o próprio site serve o arquivo (lib/design-media.js).
-      media: (repo, slug) => (file, kind) => {
-        const url = `/assets/designs/${slug}/${encodePath(file)}`;
-        const source = local.get(repo.name);
-        if (source) return { src: media.add(source.path(file), url), optimize: false };
-        if (kind !== "image") return { src: media.add(rawUrl(repo, file), url), optimize: false };
-        return { src: rawUrl(repo, file), optimize: true };
+      listRepos: () => listRepos(site.githubUser, token),
+      listFiles: (repo) => here(repo)?.listFiles() ?? listFiles(repo, token),
+      readFile: (repo, file) => here(repo)?.readFile(file) ?? readFile(repo, file),
+      showPreviews: localRepos.active(),
+      media: (repo, slug) => {
+        const url = (file) => `/assets/designs/${slug}/${encodePath(file)}`;
+        const image = (file) =>
+          here(repo) ? { src: media.add(here(repo).path(file), url(file)), optimize: false } : { src: rawUrl(repo, file), optimize: true };
+        return async ({ kind, file, poster }) => {
+          if (kind === "image") return image(file);
+          const { video, poster: frame, ...size } = await media.light(here(repo)?.path(file) ?? rawUrl(repo, file), (message) => log(`${repo.name}: ${file}, ${message}`));
+          return {
+            ...size,
+            src: media.add(video, url(file)),
+            poster: poster ? image(poster) : frame && { src: media.add(frame, url(`${file}.jpg`)), optimize: false },
+          };
+        };
       },
       languages: site.languages,
       log,
     });
+    await Promise.all(designs.flatMap(({ collage }) => collage.map(async (item) => (item.ratio = await media.ratio(item.src)))));
     log(`${designs.length / site.languages.length} autorizado(s) a aparecer`);
     return designs;
   } catch (error) {

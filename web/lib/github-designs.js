@@ -1,93 +1,105 @@
 /**
- * Coletor de designs do GitHub: logos, paletas, telas, cartões e vídeos que um
- * projeto guarda na pasta de assets. Servem de referência visual para clientes.
+ * Coletor de designs: logos, telas, cartões, banners e vídeos que cada projeto
+ * guarda no próprio repositório, sempre no mesmo lugar.
  *
- * Como nos projetos (lib/github-projects.js), quem decide é o repositório:
- *   - o tópico "kattec-design" (na página do repositório: About > Topics)
- *   - um portfolio.json na raiz com "design": true ou "design": { "show": true }
- * Sem flag, fica de fora. O "design" do portfolio.json manda mais que o tópico,
- * e só o valor exato `true` autoriza. Repositório de cliente segue a mesma regra
- * dos projetos: só aparece com "client": { "approved": true }.
+ *   /assets/              a arte do projeto, com uma pasta por finalidade
+ *                         (logo/, videos/, redes-sociais/, telas/...)
+ *   /assets/config.json   diz se aparece no site, o quê e como
  *
- * O que é coletado, tudo opcional dentro de "design":
- *   folder       pasta dos arquivos; sem ela, a primeira que existir entre
- *                assets/, design/ e designs/
- *   collections  a lista exata do que mostrar, em grupos; sem ela, um grupo por
- *                subpasta, com as imagens e vídeos que houver
- *                (num vídeo, "poster" escolhe a capa; sem ele, vale a imagem
- *                com o mesmo nome: intro.mp4 + intro.jpg)
- *   palette      lista de cores ou um arquivo .json; sem ela, paleta.json,
- *                palette.json, colors.json ou cores.json dentro da pasta
+ * Sem config.json, ou sem "show": true, nada aparece. Só o valor exato `true`
+ * autoriza, então um erro de digitação nunca publica algo sem querer.
+ *
+ * Os tópicos da galeria saem dos nomes das pastas: src/_data/assetTopics.json
+ * guarda os conhecidos, com o título em cada idioma e a ordem. Por isso todo
+ * projeto usa os mesmos tópicos, e cada um filtra um tipo de peça.
+ *
+ * Campos do config.json, todos opcionais menos "show":
+ *   show         true publica
+ *   preview      true = ainda é prévia: aparece só no "npm start"
+ *   title, summary, featured
+ *   cover        imagem do card; sem ela, a primeira
+ *   highlights   as imagens (até cinco) que representam o projeto no mosaico da
+ *                página inicial e no card; sem ele, a capa e as primeiras
+ *   palette      lista de cores ou um .json; sem ela, paleta.json (ou palette,
+ *                cores, colors) em qualquer pasta de assets/
  *   fonts        nomes das fontes
- *   title, summary, cover, featured
+ *   collections  o que mostrar, na ordem. Cada entrada é o nome de uma pasta
+ *                ("logo") ou { folder, items, title, summary }. Sem a lista, vale
+ *                uma coleção por pasta, com tudo o que houver nela
+ *   client       como no portfolio.json: só aparece com approved: true
  *
- * Guia para quem cria o projeto: "Designs" no README.
+ * Guia para quem cria o projeto: "Assets dos projetos" no README.
  */
 const localized = require("./localized");
 const { parseManifest, MANIFEST } = require("./github-projects");
 const { slugify, unique } = require("./slugify");
+const TOPICS = require("../src/_data/assetTopics.json");
 
-const TOPIC = "kattec-design";
-const FOLDERS = ["assets", "design", "designs"];
+const FOLDER = "assets";
+const CONFIG = `${FOLDER}/config.json`;
 const IMAGE = /\.(?:png|jpe?g|webp|avif|gif|svg)$/i;
 const VIDEO = /\.(?:mp4|webm)$/i;
 const PALETTE = /(?:^|\/)(?:paleta|palette|colors|cores)\.json$/i;
 const HEX = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
-// Sem lista no portfolio.json, a pasta inteira entra: estes limites evitam uma
-// galeria com centenas de variações quase iguais.
+// Uma pasta inteira pode ter centenas de variações quase iguais: os limites
+// evitam uma galeria sem fim. Para escolher quais entram, use "items".
 const MAX_COLLECTIONS = 12;
 const MAX_PER_COLLECTION = 24;
 const MAX_ITEMS = 120;
 const MAX_COLORS = 24;
 const MAX_FONTS = 6;
+const MAX_HIGHLIGHTS = 5;
 // Quando o mesmo desenho existe em vários formatos, a foto vem antes do vetor
 const FORMAT_ORDER = ["png", "jpg", "jpeg", "webp", "avif", "gif", "svg", "mp4", "webm"];
 
 const isObject = (value) => Boolean(value) && typeof value === "object" && !Array.isArray(value);
 const natural = (a, b) => a.localeCompare(b, "pt", { numeric: true, sensitivity: "base" });
-const hidden = (file) => /(^|\/)(node_modules|\.[^/]+)\//.test(file);
+const hidden = (file) => /(^|\/)\.[^/]+/.test(file);
 const cleanPath = (value) => value.trim().replace(/^\.?\/+/, "").replace(/\/+$/, "");
 const extension = (file) => file.split(".").pop().toLowerCase();
 const stem = (file) => file.replace(/\.[^./]+$/, "");
 const kindOf = (file) => (IMAGE.test(file) ? "image" : VIDEO.test(file) ? "video" : null);
+const withoutNumber = (name) => name.replace(/^\d+[-_. ]+(?=.)/, "");
 const textList = (value) =>
   Array.isArray(value) ? value.filter((item) => typeof item === "string" && item.trim()).map((item) => item.trim()) : [];
 
 /** "01-cartao_de-visitas.png" -> "Cartao de visitas" */
 function prettify(file) {
-  const text = stem(file.split("/").pop()).replace(/^\d+[-_. ]+(?=.)/, "").replace(/[-_]+/g, " ").trim();
+  const text = withoutNumber(stem(file.split("/").pop())).replace(/[-_]+/g, " ").trim();
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-/** Diz se o design pode aparecer. Mesmas regras de rigor dos projetos. */
-function permission(manifest, topics = []) {
-  if (!manifest) return { allowed: false, reason: "portfolio.json inválido" };
-  const { design } = manifest;
-  const flagged = "design" in manifest ? design === true || (isObject(design) && design.show === true) : topics.includes(TOPIC);
-  if (!flagged) return { allowed: false, reason: '"design" não está ligado' };
-  if ("client" in manifest && manifest.client?.approved !== true) {
-    return { allowed: false, reason: "cliente ainda não autorizou (client.approved)" };
+/** Pasta -> tópico da galeria: { id, title, order }. Nome desconhecido vira o próprio título. */
+function topicOf(folder) {
+  const name = folder.split("/")[0];
+  const id = slugify(withoutNumber(name));
+  const order = TOPICS.findIndex((topic) => topic.folders.includes(id));
+  return order < 0
+    ? { id, title: prettify(name), order: TOPICS.length }
+    : { id: TOPICS[order].folders[0], title: TOPICS[order].title, order };
+}
+
+/** Diz se os assets podem aparecer. `client` do portfolio.json também vale aqui. */
+function permission(config, manifest, showPreviews) {
+  if (!config) return { allowed: false, reason: `${CONFIG} inválido` };
+  if (config.show !== true) return { allowed: false, reason: '"show" não é true' };
+  for (const source of [config, manifest]) {
+    if (!source) return { allowed: false, reason: `${MANIFEST} inválido` };
+    if ("client" in source && source.client?.approved !== true) {
+      return { allowed: false, reason: "cliente ainda não autorizou (client.approved)" };
+    }
+  }
+  if ("preview" in config && config.preview !== false && !showPreviews) {
+    return { allowed: false, reason: 'é uma prévia ("preview")' };
   }
   return { allowed: true };
 }
 
-/** Pasta dos designs, com o nome exato que tem no repositório. */
-function findFolder(settings, files) {
-  const wanted = typeof settings.folder === "string" ? [cleanPath(settings.folder)] : FOLDERS;
-  for (const name of wanted) {
-    const prefix = `${name.toLowerCase()}/`;
-    const file = files.find((path) => path.toLowerCase().startsWith(prefix) && !hidden(path));
-    if (file) return file.slice(0, name.length);
-  }
-  return null;
-}
-
-/** Caminho escrito no portfolio.json -> caminho no repositório (dentro da pasta ou a partir da raiz). */
-function resolve(value, folder, fileSet) {
+/** Caminho escrito no config.json -> caminho no repositório. Vale a partir da coleção, de assets/ ou da raiz. */
+function resolve(value, fileSet, folder = "") {
   if (typeof value !== "string" || /^[a-z]+:/i.test(value)) return null;
   const path = cleanPath(value);
-  if (folder && fileSet.has(`${folder}/${path}`)) return `${folder}/${path}`;
-  return fileSet.has(path) ? path : null;
+  return [folder && `${FOLDER}/${folder}/${path}`, `${FOLDER}/${path}`, path].find((option) => option && fileSet.has(option)) ?? null;
 }
 
 /** Imagem com o mesmo nome do vídeo (intro.mp4 + intro.jpg): vira a capa dele. */
@@ -96,7 +108,6 @@ function posterOf(file, fileSet) {
   return FORMAT_ORDER.filter((ext) => IMAGE.test(`.${ext}`)).map((ext) => `${stem(file)}.${ext}`).find((path) => fileSet.has(path)) ?? null;
 }
 
-/** Item da galeria. `title` vira texto no idioma da página depois. */
 const toItem = (file, fileSet, title = null, poster = null) => ({
   kind: kindOf(file),
   file,
@@ -104,66 +115,76 @@ const toItem = (file, fileSet, title = null, poster = null) => ({
   poster: kindOf(file) === "video" ? poster ?? posterOf(file, fileSet) : null,
 });
 
-/** Grupos escritos à mão em "collections". */
-function listedCollections(settings, folder, fileSet, repo, log) {
-  return settings.collections.filter(isObject).map((group) => {
-    const items = (Array.isArray(group.items) ? group.items : []).flatMap((entry) => {
-      const value = isObject(entry) ? entry.file : entry;
-      const file = resolve(value, folder, fileSet);
-      if (!file) {
-        log(`${repo.name}: "${value}" não existe no repositório`);
-        return [];
-      }
-      if (!kindOf(file)) {
-        log(`${repo.name}: "${value}" não é imagem nem vídeo`);
-        return [];
-      }
-      const poster = isObject(entry) ? resolve(entry.poster, folder, fileSet) : null;
-      return [toItem(file, fileSet, isObject(entry) ? entry.title : null, poster)];
-    });
-    return { title: group.title ?? null, summary: group.summary ?? null, items: items.slice(0, MAX_PER_COLLECTION) };
-  });
-}
-
-/** Sem lista: um grupo por subpasta (os arquivos soltos na pasta formam o primeiro). */
-function folderCollections(folder, files) {
+/** Todas as imagens e vídeos dentro de uma pasta, sem repetir o mesmo desenho em outro formato. */
+function mediaIn(folder, files, fileSet) {
   const prefix = `${folder}/`;
-  const fileSet = new Set(files);
-  const best = new Map(); // mesmo desenho em formatos diferentes: fica um só
+  const best = new Map();
   for (const file of files) {
     if (!file.startsWith(prefix) || hidden(file) || !kindOf(file)) continue;
     const key = stem(file);
     // A imagem com o nome de um vídeo é a capa dele, não um item da galeria
-    if (kindOf(file) === "image" && files.some((other) => kindOf(other) === "video" && stem(other) === key)) continue;
+    if (kindOf(file) === "image" && ["mp4", "webm"].some((ext) => fileSet.has(`${key}.${ext}`))) continue;
     const current = best.get(key);
     if (!current || FORMAT_ORDER.indexOf(extension(file)) < FORMAT_ORDER.indexOf(extension(current))) best.set(key, file);
   }
-
-  const groups = new Map();
-  for (const file of [...best.values()].sort(natural)) {
-    const parts = file.slice(prefix.length).split("/");
-    const key = parts.length > 1 ? parts[0] : "";
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(toItem(file, fileSet));
-  }
-  return [...groups.keys()]
-    .sort((a, b) => (a ? (b ? natural(a, b) : 1) : -1))
-    .map((key) => ({ title: key ? prettify(key) : null, summary: null, items: groups.get(key).slice(0, MAX_PER_COLLECTION) }));
+  return [...best.values()].sort(natural).map((file) => toItem(file, fileSet));
 }
 
-/** Corta grupos vazios e o que passar dos limites, avisando no log. */
-function limit(collections, repo, log) {
-  let left = MAX_ITEMS;
+/** Coleções escolhidas em "collections". */
+function listedCollections(list, files, fileSet, log) {
+  return list.flatMap((value) => {
+    const entry = typeof value === "string" ? { folder: value } : value;
+    if (!isObject(entry)) return [];
+    const folder = typeof entry.folder === "string" ? cleanPath(entry.folder).replace(new RegExp(`^${FOLDER}/`), "") : "";
+    if (folder && !files.some((file) => file.startsWith(`${FOLDER}/${folder}/`))) {
+      log(`a pasta "${folder}" não existe em ${FOLDER}/`);
+      return [];
+    }
+    const topic = folder ? topicOf(folder) : null;
+    const items = !Array.isArray(entry.items)
+      ? folder ? mediaIn(`${FOLDER}/${folder}`, files, fileSet) : []
+      : entry.items.flatMap((item) => {
+          const name = isObject(item) ? item.file : item;
+          const file = resolve(name, fileSet, folder);
+          if (!file || !kindOf(file)) {
+            log(file ? `"${name}" não é imagem nem vídeo` : `"${name}" não existe no repositório`);
+            return [];
+          }
+          return [toItem(file, fileSet, item.title ?? null, resolve(item.poster, fileSet, folder))];
+        });
+    const title = entry.title ?? topic?.title ?? null;
+    return [{ id: topic?.id ?? slugify(localized(title, "pt")), title, summary: entry.summary ?? null, items }];
+  });
+}
+
+/** Sem lista: uma coleção por pasta. Arquivos soltos em assets/ só entram se não houver pastas. */
+function folderCollections(files, fileSet) {
+  const groups = new Map();
+  for (const item of mediaIn(FOLDER, files, fileSet)) {
+    const parts = item.file.slice(FOLDER.length + 1).split("/");
+    if (parts.length < 2) continue;
+    const topic = topicOf(parts[0]);
+    if (!groups.has(topic.id)) groups.set(topic.id, { ...topic, summary: null, items: [] });
+    groups.get(topic.id).items.push(item);
+  }
+  if (!groups.size) return [{ id: "", title: null, summary: null, items: mediaIn(FOLDER, files, fileSet) }];
+  return [...groups.values()].sort((a, b) => a.order - b.order || natural(a.id, b.id));
+}
+
+/** Corta coleções vazias e o que passar dos limites, avisando no log. */
+function limit(collections, log) {
+  const used = new Set();
   const kept = [];
-  for (const group of collections) {
-    if (!group.items.length) continue;
+  let left = MAX_ITEMS;
+  for (const group of collections.filter(({ items }) => items.length)) {
     if (kept.length === MAX_COLLECTIONS || left === 0) {
-      log(`${repo.name}: galeria grande demais, só os primeiros ${MAX_ITEMS - left} itens entram`);
+      log(`galeria grande demais, só os primeiros ${MAX_ITEMS - left} itens entram`);
       break;
     }
-    const items = group.items.slice(0, left);
+    const items = group.items.slice(0, Math.min(MAX_PER_COLLECTION, left));
+    if (items.length < group.items.length) log(`"${group.id}" tem ${group.items.length} itens, entram os primeiros ${items.length}`);
     left -= items.length;
-    kept.push({ ...group, items });
+    kept.push({ id: unique(group.id || "geral", used), title: group.title, summary: group.summary, items });
   }
   return kept;
 }
@@ -185,59 +206,53 @@ function parsePalette(value) {
   return colors.slice(0, MAX_COLORS);
 }
 
-/** Paleta: a do portfolio.json (lista ou arquivo) ou o arquivo com nome padrão. */
-async function findPalette(settings, folder, files, fileSet, repo, readFile, log) {
-  if (Array.isArray(settings.palette) || (isObject(settings.palette) && !settings.palette.file)) {
-    return parsePalette(settings.palette);
-  }
+/** Paleta: a do config.json (lista ou arquivo) ou o arquivo com nome padrão. */
+async function findPalette(config, files, fileSet, read, log) {
+  const { palette } = config;
+  if (Array.isArray(palette) || isObject(palette)) return parsePalette(palette);
   let file = null;
-  if (typeof settings.palette === "string") {
-    file = resolve(settings.palette, folder, fileSet);
-    if (!file) log(`${repo.name}: a paleta "${settings.palette}" não existe no repositório`);
-  } else if (settings.palette !== false && folder) {
-    file = files.filter((path) => path.startsWith(`${folder}/`) && !hidden(path) && PALETTE.test(path)).sort(natural)[0];
+  if (typeof palette === "string") {
+    file = resolve(palette, fileSet);
+    if (!file) log(`a paleta "${palette}" não existe no repositório`);
+  } else if (palette !== false) {
+    file = files.filter((path) => path.startsWith(`${FOLDER}/`) && !hidden(path) && PALETTE.test(path)).sort(natural)[0];
   }
   if (!file) return [];
   try {
-    return parsePalette(JSON.parse((await readFile(repo, file)) ?? "null"));
+    return parsePalette(JSON.parse((await read(file)) ?? "null"));
   } catch {
-    log(`${repo.name}: a paleta "${file}" não é um JSON válido`);
+    log(`a paleta "${file}" não é um JSON válido`);
     return [];
   }
 }
 
-/** Junta tudo no idioma pedido. `media(file, kind)` devolve { src, optimize }. */
-function toDesign({ repo, manifest, settings, collections, palette, slug, lang, media, preview }) {
+/** Junta tudo no idioma pedido. As mídias já chegam prontas (src, tamanho e capa). */
+function toDesign({ repo, config, manifest, collections, cover, highlights, palette, slug, lang }) {
   const text = (value) => localized(value, lang) || null;
+  const local = (item) => ({ ...item, title: text(item.title) || prettify(item.file) });
   const items = collections.flatMap((group) => group.items);
-  const withMedia = (item) => ({
-    ...item,
-    title: text(item.title) || prettify(item.file),
-    ...media(item.file, item.kind),
-    poster: item.poster ? media(item.poster, "poster").src : null,
-  });
   const images = items.filter((item) => item.kind === "image");
-  const chosen = settings.coverFile && kindOf(settings.coverFile) === "image" ? settings.coverFile : null;
-  const cover = chosen ? (images.find((item) => item.file === chosen) ?? toItem(chosen, new Set())) : (images[0] ?? null);
 
   return {
     lang,
     slug,
-    preview,
-    title: text(settings.title) || text(manifest.title) || repo.name,
-    summary: text(settings.summary) || text(manifest.summary) || repo.description || "",
-    repoUrl: repo.html_url ?? null,
-    updated: new Date(repo.pushed_at ?? Date.now()),
-    featured: settings.featured === true,
+    preview: config.preview !== undefined && config.preview !== false,
+    title: text(config.title) || text(manifest.title) || repo.name,
+    summary: text(config.summary) || text(manifest.summary) || repo.description || "",
+    repoUrl: repo.html_url,
+    updated: new Date(repo.pushed_at),
+    featured: config.featured === true,
     palette,
-    fonts: textList(settings.fonts).slice(0, MAX_FONTS),
-    cover: cover && withMedia(cover),
-    // Colagem do card: a capa e as próximas imagens, até quatro
-    collage: [cover, ...images.filter((item) => item.file !== cover?.file)].filter(Boolean).slice(0, 4).map(withMedia),
+    fonts: textList(config.fonts).slice(0, MAX_FONTS),
+    cover: cover && local(cover),
+    // Mosaico da home e colagem do card: os destaques, ou a capa e as próximas
+    collage: (highlights.length ? highlights : [cover, ...images.filter((item) => item.file !== cover?.file)])
+      .filter(Boolean).slice(0, MAX_HIGHLIGHTS).map(local),
     collections: collections.map((group) => ({
+      id: group.id,
       title: text(group.title),
       summary: text(group.summary),
-      items: group.items.map(withMedia),
+      items: group.items.map(local),
     })),
     count: { images: images.length, videos: items.length - images.length },
   };
@@ -247,14 +262,14 @@ function toDesign({ repo, manifest, settings, collections, palette, slug, lang, 
  * Monta a lista de designs autorizados, do atualizado mais recentemente ao mais
  * antigo, uma vez por idioma (campo `lang`).
  *
- * listRepos()                 -> repositórios no formato da API do GitHub
- * listFiles(repo)             -> caminhos dos arquivos (só se autorizado)
- * readFile(repo, file)        -> texto do arquivo, ou null se não existir
- * media(repo, slug)           -> função (file, kind) => { src, optimize }; kind é
- *                                "image", "video" ou "poster" (capa de vídeo)
- * isPreview(repo)             -> true se os arquivos vêm de uma pasta local
+ * listRepos()          -> repositórios no formato da API do GitHub
+ * listFiles(repo)      -> caminhos dos arquivos (só se autorizado)
+ * readFile(repo, file) -> texto do arquivo, ou null se não existir
+ * media(repo, slug)    -> função async (item) => campos da mídia (src, optimize,
+ *                         width, height e, no vídeo, poster)
+ * showPreviews         -> true inclui o que está com "preview": true
  */
-async function collectDesigns({ listRepos, listFiles, readFile, languages, media, isPreview = () => false, log = () => {} }) {
+async function collectDesigns({ listRepos, listFiles, readFile, languages, media, showPreviews = false, log = () => {} }) {
   const repos = (await listRepos()).filter((repo) => !repo.private && !repo.fork);
 
   const used = new Set();
@@ -262,52 +277,64 @@ async function collectDesigns({ listRepos, listFiles, readFile, languages, media
 
   const designs = await Promise.all(
     repos.map(async (repo) => {
-      const text = await readFile(repo, MANIFEST);
-      if (text === null && !repo.topics?.includes(TOPIC)) return [];
+      const say = (message) => log(`${repo.name}: ${message}`);
+      const read = (file) => readFile(repo, file);
+      const text = await read(CONFIG);
+      if (text === null) return [];
 
-      const manifest = parseManifest(text);
-      if (text !== null && manifest && !("design" in manifest) && !repo.topics?.includes(TOPIC)) return [];
-      const { allowed, reason } = permission(manifest, repo.topics);
+      const config = parseManifest(text);
+      const manifest = parseManifest(await read(MANIFEST));
+      const { allowed, reason } = permission(config, manifest, showPreviews);
       if (!allowed) {
-        log(`${repo.name}: fora dos designs, ${reason}`);
+        say(`fora dos designs, ${reason}`);
         return [];
       }
 
       const files = await listFiles(repo);
       const fileSet = new Set(files);
-      const settings = isObject(manifest.design) ? { ...manifest.design } : {};
-      const folder = findFolder(settings, files);
-      if (!folder && !Array.isArray(settings.collections)) {
-        log(`${repo.name}: fora dos designs, sem pasta assets/, design/ ou designs/`);
-        return [];
-      }
-      settings.coverFile = resolve(settings.cover, folder, fileSet);
-
-      const listed = Array.isArray(settings.collections);
+      const listed = Array.isArray(config.collections);
       const collections = limit(
-        listed ? listedCollections(settings, folder, fileSet, repo, log) : folderCollections(folder, files),
-        repo,
-        log,
+        listed ? listedCollections(config.collections, files, fileSet, say) : folderCollections(files, fileSet),
+        say,
       );
-      const palette = await findPalette(settings, folder, files, fileSet, repo, readFile, log);
       if (!collections.length) {
-        log(`${repo.name}: fora dos designs, nenhuma imagem ou vídeo encontrado`);
+        say("fora dos designs, nenhuma imagem ou vídeo encontrado");
         return [];
       }
+      const palette = await findPalette(config, files, fileSet, read, say);
 
       const slug = slugs.get(repo);
-      const preview = isPreview(repo);
-      const total = collections.reduce((sum, group) => sum + group.items.length, 0);
-      log(`${repo.name}: nos designs com ${total} arquivo(s) em ${collections.length} grupo(s)${palette.length ? ` e ${palette.length} cor(es)` : ""}${preview ? " (prévia local)" : ""}`);
-
-      const resolveMedia = media(repo, slug);
-      return languages.map((lang) =>
-        toDesign({ repo, manifest, settings, collections, palette, slug, lang, media: resolveMedia, preview }),
+      const toMedia = media(repo, slug);
+      const ready = await Promise.all(
+        collections.map(async (group) => ({
+          ...group,
+          items: await Promise.all(group.items.map(async (item) => ({ ...item, ...(await toMedia(item)) }))),
+        })),
       );
+
+      const items = ready.flatMap((group) => group.items);
+      // Imagem citada no config.json: a da galeria ou, se não estiver nela, a do projeto
+      const pick = async (name) => {
+        const file = resolve(name, fileSet);
+        if (!file || kindOf(file) !== "image") {
+          if (name) say(`"${name}" não é uma imagem de ${FOLDER}/`);
+          return null;
+        }
+        const item = items.find((other) => other.file === file) ?? toItem(file, fileSet);
+        return item.src ? item : { ...item, ...(await toMedia(item)) };
+      };
+      const cover = (await pick(config.cover)) ?? items.find((item) => item.kind === "image") ?? null;
+      const highlights = (await Promise.all(textList(config.highlights).slice(0, MAX_HIGHLIGHTS).map(pick))).filter(Boolean);
+
+      say(
+        `nos designs com ${items.length} arquivo(s) em ${ready.map(({ id }) => id).join(", ")}` +
+          `${palette.length ? ` e ${palette.length} cor(es)` : ""}${config.preview ? " (prévia)" : ""}`,
+      );
+      return languages.map((lang) => toDesign({ repo, config, manifest, collections: ready, cover, highlights, palette, slug, lang }));
     }),
   );
 
   return designs.flat().sort((a, b) => b.updated - a.updated);
 }
 
-module.exports = { collectDesigns, parsePalette, TOPIC };
+module.exports = { collectDesigns, parsePalette, CONFIG, FOLDER };

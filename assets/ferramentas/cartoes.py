@@ -2,6 +2,7 @@
 import gatos, logos
 from marca import *
 
+PASTA = 'cartoes-de-visita'
 L, A = 90, 50          # tamanho final
 SANGRIA = 3            # sobra que a gráfica corta
 RAIO = 5               # canto arredondado
@@ -18,7 +19,7 @@ def escreve(t, x, y, corpo, cor, peso=500, alinhar='esq', entre=0):
     return (texto(t, x, y, corpo * .3528, f'{G}{peso}', entre, alinhar)[0], cor)
 
 
-MONTAR = [logos.montar]  # os outros pacotes trocam a logo por aqui
+MONTAR = [logos.montar]  # gato_no_k.py troca a logo por aqui
 
 
 def marca(tipo, tema, x, y, largura, ancora='meio'):
@@ -111,24 +112,20 @@ def hexagono():
     return f, v
 
 
-MODELOS = {'1-soneca': soneca, '2-gigante': gigante, '3-faixa': faixa, '4-mesa': mesa, '5-hexagono': hexagono}
+MODELOS = {'soneca': soneca, 'gigante': gigante, 'faixa': faixa, 'mesa': mesa, 'hexagono': hexagono}
 
 
-def tamanho(nome):
-    return L, A
-
-
-def gerar(modelos=MODELOS, raiz='cartao-de-visitas', corte=True):
+def gerar(modelos=MODELOS, corte=True):
     for nome, desenhar in modelos.items():
-        w, h = tamanho(nome); lados = desenhar(); pasta = f'{raiz}/{nome}/'
+        w, h = L, A; lados = desenhar(); pasta = f'{PASTA}/{nome}/'
         pdf(pasta + 'para-a-grafica.pdf', lados, w, h, SANGRIA, 'Cartão de visitas Kattec Softwares')
         for lado, c in zip(('frente', 'verso'), lados):
             # o editável leva a sangria; a imagem mostra o cartão já cortado
             gravar(f'{pasta}{lado}.svg', svg(c, (-SANGRIA, -SANGRIA, w + 2*SANGRIA, h + 2*SANGRIA), 'mm', f'Cartão de visitas, {lado}'))
             gravar(f'{pasta}{lado}.png', png(svg(c, (0, 0, w, h), recorte=ret(0, 0, w, h, RAIO)), w * 16))
-    for nome, (w, h) in (('horizontal', (L, A)),) if corte else ():
-        linha = [(ret(0, 0, w, h, RAIO) + ret(.1, .1, w - .2, h - .2, RAIO - .1), 'azul')]
-        pdf(f'cartao-de-visitas/linha-de-corte/{nome}.pdf', [linha], w, h, SANGRIA, f'Linha de corte, {w} x {h} mm, canto de {RAIO} mm')
+    if corte:
+        linha = [(ret(0, 0, L, A, RAIO) + ret(.1, .1, L - .2, A - .2, RAIO - .1), 'azul')]
+        pdf(f'{PASTA}/linha-de-corte/horizontal.pdf', [linha], L, A, SANGRIA, f'Linha de corte, {L} x {A} mm, canto de {RAIO} mm')
 
 
 if __name__ == '__main__':

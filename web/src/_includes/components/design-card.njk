@@ -10,8 +10,7 @@
   "with context" é obrigatório: as peças usam lang e ui da página.
 
   Imagem do GitHub passa pelo plugin de imagens (WebP nos tamanhos pedidos).
-  Imagem da prévia local vai como está (eleventy:ignore): ela só existe no
-  computador de quem está testando.
+  Imagem de uma pasta local e capa de vídeo vão como estão (eleventy:ignore).
 #}
 {% macro designImage(media, widths="480,960", sizes="100vw", alt="", cls="") %}
 {%- if media.optimize %}
@@ -31,8 +30,8 @@
 {% macro designCard(item, level=3) %}
 {%- set design = item.data.design %}
 <article class="card design-card">
-  <div class="design-card__collage" data-count="{{ design.collage.length }}" aria-hidden="true">
-    {%- for media in design.collage %}
+  <div class="design-card__collage" data-count="{{ (design.collage | part(0, 4)).length }}" aria-hidden="true">
+    {%- for media in design.collage | part(0, 4) %}
     {{ designImage(media, widths=("720" if loop.first else "360"), sizes=("(min-width: 40rem) 24rem, 66vw" if loop.first else "(min-width: 40rem) 12rem, 33vw")) }}
     {%- endfor %}
   </div>
@@ -45,7 +44,7 @@
   {%- endif %}
   <div class="card__body">
     <p class="card__meta">
-      {%- if design.preview %}<span class="badge badge--preview">{{ ui.localPreview | t(lang) }}</span>{% endif %}
+      {%- if design.preview %}<span class="badge badge--preview">{{ ui.preview | t(lang) }}</span>{% endif %}
       <span>{{ designCount(design) }}</span>
     </p>
     <h{{ level }} class="card__title">

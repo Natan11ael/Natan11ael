@@ -13,7 +13,6 @@
   "viewProjects": { "pt": "Ver projetos", "en": "View projects" },
   "getInTouch": { "pt": "Falar comigo", "en": "Get in touch" },
   "socialLinks": { "pt": "Redes sociais", "en": "Social links" },
-  "photoOf": { "pt": "Foto de", "en": "Photo of" },
   "scrollToServices": { "pt": "Ir para Serviços", "en": "Scroll to Services" },
 
   "services": { "pt": "Serviços", "en": "Services" },
@@ -74,7 +73,10 @@
   "imageMany": { "pt": "imagens", "en": "images" },
   "videoOne": { "pt": "vídeo", "en": "video" },
   "videoMany": { "pt": "vídeos", "en": "videos" },
-  "localPreview": { "pt": "Prévia local", "en": "Local preview" },
+  "preview": { "pt": "Prévia", "en": "Preview" },
+  "filterBy": { "pt": "Filtrar por tópico", "en": "Filter by topic" },
+  "everything": { "pt": "Tudo", "en": "All" },
+  "play": { "pt": "Assistir", "en": "Watch" },
   "viewProject": { "pt": "Ver o projeto", "en": "View the project" },
   "enlarge": { "pt": "Ampliar", "en": "Enlarge" },
   "close": { "pt": "Fechar", "en": "Close" },
@@ -117,6 +119,7 @@
     "pt": "Veja aqui ou baixe o PDF.",
     "en": "View it here or download the PDF."
   },
+  "viewResume": { "pt": "Ver currículo", "en": "View resume" },
   "downloadPdf": { "pt": "Baixar PDF", "en": "Download PDF" },
   "openNewTab": { "pt": "Abrir em nova aba", "en": "Open in new tab" },
 
