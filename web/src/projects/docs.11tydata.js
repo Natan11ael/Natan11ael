@@ -16,5 +16,6 @@ module.exports = {
     lang: ({ doc }) => doc?.project.lang,
     title: ({ doc }) => doc && `${doc.title} · ${doc.project.title}`,
     description: ({ doc }) => doc && (doc.summary || doc.project.description),
+    canonicalUrl: ({ doc }) => doc?.canonicalUrl,
   },
 };

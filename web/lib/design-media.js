@@ -16,8 +16,8 @@ const crypto = require("node:crypto");
 const { execFile } = require("node:child_process");
 const fs = require("node:fs/promises");
 const path = require("node:path");
-const { default: Image } = require("@11ty/eleventy-img");
 const ffmpeg = require("ffmpeg-static");
+const sharp = require("sharp");
 
 const CACHE = path.join(__dirname, "..", ".cache", "videos");
 const VERSION = "1"; // mude ao mexer nas opções do ffmpeg: refaz os vídeos guardados
@@ -45,8 +45,8 @@ function add(file, url) {
 /** Largura ÷ altura de uma imagem (src do site ou link), para o mosaico da home. */
 async function ratio(src) {
   try {
-    const stats = await Image(await read(jobs.get(src) ?? src), { statsOnly: true, widths: ["auto"], formats: ["png"] });
-    const [{ width, height }] = stats.png;
+    const meta = await sharp(await read(jobs.get(src) ?? src)).metadata();
+    const { width, height } = meta.autoOrient ?? meta;
     return Number(Math.min(4.2, Math.max(0.7, width / height)).toFixed(3));
   } catch {
     return 1.6;

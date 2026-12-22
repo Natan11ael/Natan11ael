@@ -1,6 +1,6 @@
 {#- Conteúdo do <head>: metadados, SEO, prévias de compartilhamento e CSS. -#}
 {%- if title -%}
-  {%- set pageTitle = (title | t(lang)) + " · " + site.brand -%}
+  {%- set pageTitle = ((seoTitle or title) | t(lang)) + " · " + site.brand -%}
 {%- else -%}
   {%- set pageTitle = site.brand + " · " + site.fullName -%}
 {%- endif -%}
@@ -11,12 +11,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{{ pageTitle }}</title>
 <meta name="description" content="{{ pageDescription }}" />
-<link rel="canonical" href="{{ pageUrl }}" />
+{%- if noindex %}
+<meta name="robots" content="noindex" />
+{%- endif %}
+{#- Texto que só existe num idioma: a página original é a daquele idioma #}
+<link rel="canonical" href="{{ (site.url + canonicalUrl) if canonicalUrl else pageUrl }}" />
 {#- Mostra ao Google que as versões em cada idioma são a mesma página #}
-{%- if page.url and not onlyLang %}
+{%- if page.url and not onlyLang and not canonicalUrl %}
   {%- for code in site.languages %}
 <link rel="alternate" hreflang="{{ site.locales[code] }}" href="{{ site.url }}{{ page.url | localUrl(code) }}" />
   {%- endfor %}
+<link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ page.url | localUrl('en') }}" />
 {%- endif %}
 <meta name="theme-color" content="#fffcfa" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#07071a" media="(prefers-color-scheme: dark)" />
@@ -33,6 +38,11 @@
 {# "bust" muda o endereço quando a imagem muda: WhatsApp e redes guardam a antiga pelo endereço #}
 <meta property="og:image" content="{{ site.url }}{{ site.image | bust }}" />
 <meta name="twitter:card" content="summary" />
+
+{# Nome, logo e redes da marca para o Google (só na página inicial, como ele pede) #}
+{%- if page.url == "/" %}
+{% include "partials/brand-data.njk" %}
+{%- endif %}
 
 {# Troca "no-js" por "js" antes da pintura: o CSS só esconde o menu mobile se houver JS #}
 <script>document.documentElement.classList.replace("no-js", "js");</script>

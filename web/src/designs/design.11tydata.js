@@ -9,6 +9,7 @@ module.exports = {
   eleventyComputed: {
     lang: field("lang"),
     title: field("title"),
+    seoTitle: ({ design }) => design && `${design.title} · Designs`,
     description: field("summary"),
     updated: field("updated"),
     featured: field("featured"),

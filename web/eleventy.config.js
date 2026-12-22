@@ -11,10 +11,14 @@
  *   config/filters.js      filtros usados nos templates ({{ x | filtro }})
  *   config/shortcodes.js   shortcodes ({% icon "fa:brands/github" %})
  */
+const fs = require("node:fs/promises");
+const path = require("node:path");
 const collections = require("./config/collections");
 const filters = require("./config/filters");
 const shortcodes = require("./config/shortcodes");
 const designMedia = require("./lib/design-media");
+const { sitemap } = require("./lib/sitemap");
+const site = require("./src/_data/site.json");
 
 module.exports = async function (eleventyConfig) {
   const { HtmlBasePlugin } = await import("@11ty/eleventy");
@@ -48,6 +52,12 @@ module.exports = async function (eleventyConfig) {
   eleventyConfig.on("eleventy.after", async ({ directories, outputMode }) => {
     if (outputMode !== "fs") return;
     await designMedia.writeAll(directories.output, (message) => console.log(`[designs] ${message}`));
+  });
+
+  // Mapa do site para o Google, com as páginas que acabaram de ser geradas
+  eleventyConfig.on("eleventy.after", async ({ directories, outputMode, results }) => {
+    if (outputMode !== "fs") return;
+    await fs.writeFile(path.join(directories.output, "sitemap.xml"), sitemap(results, site.url));
   });
 
   // Fonte dos títulos, do npm para o próprio site (usada em base.css)

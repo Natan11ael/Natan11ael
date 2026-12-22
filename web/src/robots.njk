@@ -1,0 +1,11 @@
+---
+# Diz aos buscadores o que podem ler e onde está o mapa do site
+# (lib/sitemap.js). O PDF do currículo fica fora da busca por trazer o
+# endereço de casa; a página /resume/ aparece normalmente.
+permalink: /robots.txt
+eleventyExcludeFromCollections: true
+---
+User-agent: *
+Disallow: {{ site.resume }}
+
+Sitemap: {{ site.url }}/sitemap.xml

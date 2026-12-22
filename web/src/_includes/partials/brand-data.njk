@@ -1,0 +1,27 @@
+{#- Dados estruturados (schema.org): nome do site e da marca nos resultados do Google. Tudo vem de site.json. -#}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "{{ site.url }}/#website",
+      "url": "{{ site.url }}/",
+      "name": {{ site.brand | dump | safe }},
+      "alternateName": ["Kattec", "kattec.com.br"],
+      "description": {{ site.description | t(lang) | dump | safe }},
+      "inLanguage": "{{ site.locales[lang] }}",
+      "publisher": { "@id": "{{ site.url }}/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "{{ site.url }}/#organization",
+      "name": {{ site.brand | dump | safe }},
+      "url": "{{ site.url }}/",
+      "logo": "{{ site.url }}/assets/img/marca/icone-{{ site.marca.icone }}.svg",
+      "founder": { "@type": "Person", "name": {{ site.fullName | dump | safe }} },
+      "sameAs": [{% for item in site.social %}"{{ item.url }}"{% if not loop.last %}, {% endif %}{% endfor %}]
+    }
+  ]
+}
+</script>

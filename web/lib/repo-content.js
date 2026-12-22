@@ -55,6 +55,13 @@ function groupByLang(files, languages, folder = "") {
 
 const pick = (group, lang) => group[lang] ?? group.any ?? Object.values(group)[0];
 
+/** Idioma de um texto usado em mais de uma página; sem repetição, undefined. */
+function sharedLang(group, lang, languages) {
+  const file = pick(group, lang);
+  const users = languages.filter((other) => pick(group, other) === file);
+  return users.length > 1 ? users.find((other) => group[other] === file) ?? users[0] : undefined;
+}
+
 /** Endereço da capa: a do portfolio.json ou, sem ela, o arquivo com nome padrão. */
 function findCover(repo, manifest, files, log) {
   let file = files.find((name) => COVER.test(name));
@@ -136,7 +143,7 @@ async function collectContent({ repo, manifest, files, readFile, languages, base
   for (const lang of languages) {
     // Arquivo apagado entre a listagem e a leitura: segue sem ele
     const available = entries.filter(({ group }) => texts.get(pick(group, lang)) !== null);
-    const url = (slug) => `${baseUrl(lang)}docs/${slug ? `${slug}/` : ""}`;
+    const url = (slug, inLang = lang) => `${baseUrl(inLang)}docs/${slug ? `${slug}/` : ""}`;
     const pages = new Map(available.flatMap(({ group, slug }) => Object.values(group).map((file) => [file, url(slug)])));
     for (const file of readmes) pages.set(file, baseUrl(lang));
     if (available.length) pages.set(folder.slice(0, -1), url(available[0].slug)); // link para a pasta
@@ -149,7 +156,11 @@ async function collectContent({ repo, manifest, files, readFile, languages, base
       docs: available.map(({ group, name, section, slug }) => {
         const file = pick(group, lang);
         const { title, summary, html } = render(file);
-        return { title: title || prettify(name), summary, html, section, url: url(slug), sourceUrl: blobUrl(repo, file) };
+        const original = sharedLang(group, lang, languages);
+        return {
+          title: title || prettify(name), summary, html, section, url: url(slug), sourceUrl: blobUrl(repo, file),
+          canonicalUrl: original && url(slug, original), // para o Google não ver texto repetido
+        };
       }),
     };
   }

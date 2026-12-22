@@ -2,6 +2,27 @@
 
 Mudanças relevantes do site publicado em <https://kattec.com.br/>.
 
+## 3.1.0 — 22 de dezembro de 2026
+
+Esta versão prepara o site para aparecer no Google e em outros buscadores.
+
+### Novidades
+
+- Mapa do site (`sitemap.xml`) gerado a cada publicação, com todas as páginas que podem aparecer na busca.
+- Arquivo `robots.txt`, que indica o mapa aos buscadores.
+- Nome, logo e redes da marca em dados estruturados, para o Google identificar a Kattec Softwares.
+
+### Melhorias
+
+- Documentação disponível em um só idioma indicada como página única, para não ser tratada como conteúdo repetido.
+- Versão em inglês indicada para visitantes de outros idiomas.
+- Título próprio na aba para as páginas de design.
+- Página do Blog fora da busca enquanto não houver artigos.
+
+### Privacidade
+
+- PDF do currículo fora dos buscadores, por conter endereço pessoal. A página do currículo continua disponível na busca.
+
 ## 3.0.0 — 22 de dezembro de 2026
 
 Esta versão traz um novo visual para o site inteiro, com a cidade à noite e o gato da marca, e um padrão único para os designs de cada projeto.

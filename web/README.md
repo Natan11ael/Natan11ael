@@ -55,6 +55,23 @@ antigo, `natan11ael.github.io/Natan11ael/`, redireciona sozinho para ele.
 O workflow `.github/workflows/release.yml` publica a release com o título e a
 descrição da tag.
 
+## Google e outros buscadores
+
+O build gera o `sitemap.xml` sozinho, com todas as páginas que podem aparecer na
+busca (`lib/sitemap.js`), e o `robots.txt` aponta para ele. Projeto, design ou
+artigo novo entra no mapa sem nenhum passo a mais.
+
+Ficam fora da busca:
+
+- a página de erro e o Blog enquanto não tiver artigos (`noindex: true`);
+- a documentação que só existe num idioma: a cópia no outro idioma aponta a
+  original (`canonicalUrl`), para o Google não ver texto repetido;
+- o PDF do currículo, que traz o endereço de casa (`src/robots.njk`).
+
+No [Search Console](https://search.google.com/search-console), o mapa é enviado
+uma vez só, em **Sitemaps**. Para saber se uma página está no Google, use a
+**Inspeção de URL**: a pesquisa `site:` mostra só uma parte das páginas.
+
 ## Estrutura
 
 ```
@@ -78,8 +95,9 @@ web/
 │   ├── https-url.js          aceita só links https
 │   ├── localized.js          escolhe o texto em pt ou en (filtro "t")
 │   ├── local-url.js          endereço da página em cada idioma (filtro "localUrl")
+│   ├── sitemap.js            mapa do site para o Google (sitemap.xml)
 │   └── localized-posts.js    gera cada .md nos dois idiomas
-├── test/                     testes do coletor, da documentação e dos endereços
+├── test/                     testes do coletor, da documentação, dos endereços e do mapa
 │
 └── src/                      tudo que vira página
     ├── _data/                dados editáveis sem mexer em HTML
@@ -100,7 +118,7 @@ web/
     │   ├── layouts/
     │   │   ├── base.njk      esqueleto de toda página
     │   │   └── post.njk      página de um projeto/artigo
-    │   ├── partials/         head, header, footer, scene (cidade), whatsapp-button
+    │   ├── partials/         head, brand-data (marca no Google), header, footer, scene (cidade), whatsapp-button
     │   ├── privacy/          texto da política de privacidade (pt e en)
     │   └── components/       macros: card, achievement-card, carousel, contact-card...
     │
@@ -137,6 +155,7 @@ web/
     ├── index.njk             / (Home)
     ├── resume.njk            /resume/
     ├── privacy.njk           /privacy/
+    ├── robots.njk            /robots.txt
     └── 404.njk               página de erro
 ```
 

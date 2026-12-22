@@ -102,6 +102,10 @@ test("usa a versão de cada idioma e repete a única que existir", async () => {
   assert.deepEqual(byLang.pt.docs.map((doc) => doc.title), ["API", "Guia"]);
   assert.deepEqual(byLang.en.docs.map((doc) => doc.title), ["API", "Guide"]);
   assert.equal(byLang.en.docs[1].url, "/en/projects/app/docs/guia/");
+  // Traduzida: cada idioma é uma página própria. Só em português: a original é a de lá
+  assert.equal(byLang.en.docs[1].canonicalUrl, undefined);
+  assert.equal(byLang.en.docs[0].canonicalUrl, "/projects/app/docs/api/");
+  assert.equal(byLang.pt.docs[0].canonicalUrl, "/projects/app/docs/api/");
 });
 
 test("nomes repetidos ganham endereços diferentes", async () => {
