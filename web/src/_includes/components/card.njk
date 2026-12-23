@@ -10,10 +10,14 @@
 
   O link do título "estica" sobre o card inteiro (.card__link::after), então
   o card todo é clicável sem envolver o <article> num <a>.
+
+  Projeto privado (project.closed): o card ocupa dois lugares na grade e ganha um
+  botão que vai direto para o projeto no ar.
 #}
 {% macro card(item, level=3) %}
 {%- set date = item.data.updated or item.date %}
-<article class="card">
+{%- set closed = item.data.project and item.data.project.closed %}
+<article class="card{% if closed %} card--wide{% endif %}">
   <div class="card__media">
     {%- if item.data.image %}
     <img class="card__image" src="{{ item.data.image }}" alt="" eleventy:optional />
@@ -30,7 +34,14 @@
       <a class="card__link" href="{{ item.url }}">{{ item.data.title | t(lang) }}</a>
     </h{{ level }}>
     <p class="card__excerpt">{{ ((item.data.description | t(lang)) or ("" if item.data.project else item.templateContent)) | excerpt(140) }}</p>
+    {%- if closed and item.data.project.demoUrl %}
+    <p class="card__actions">
+      <a class="btn btn--primary btn--sm" href="{{ item.data.project.demoUrl }}" target="_blank" rel="noopener" aria-label="{{ ui.visitSite | t(lang) }}: {{ item.data.title | t(lang) }}">{{ ui.visitSite | t(lang) }}</a>
+      <span class="card__more" aria-hidden="true">{{ ui.readMore | t(lang) }} {% icon "fa:solid/arrow-right" %}</span>
+    </p>
+    {%- else %}
     <span class="card__more" aria-hidden="true">{{ ui.readMore | t(lang) }} {% icon "fa:solid/arrow-right" %}</span>
+    {%- endif %}
   </div>
 </article>
 {% endmacro %}

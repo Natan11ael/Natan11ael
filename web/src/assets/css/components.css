@@ -434,11 +434,65 @@
     transform: translateX(6px);
 }
 
+/* Botão que leva direto ao projeto: fica acima do link que cobre o card */
+.card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
+    margin: auto 0 0;
+    padding-top: var(--space-2);
+}
+
+.card__actions .btn {
+    z-index: 1;
+}
+
+.card__actions .card__more {
+    margin: 0;
+    padding: 0;
+}
+
 /* Grade de cards (páginas Projects e Blog) */
 .card-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
     gap: var(--space-3);
+}
+
+/* Projeto privado: dois lugares na grade, com a capa larga e os botões ao lado do texto */
+@media (min-width: 45rem) {
+    .card-grid .card--wide {
+        grid-column: span 2;
+    }
+
+    .card-grid .card--wide .card__media {
+        flex: 1 0 17.5rem;
+        aspect-ratio: auto;
+        height: 0; /* a imagem preenche a sobra, em vez de esticar o card */
+    }
+
+    .card-grid .card--wide .card__image {
+        object-position: center 12%;
+    }
+
+    .card-grid .card--wide .card__body {
+        flex: none;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: var(--space-1) var(--space-4);
+    }
+
+    .card-grid .card--wide .card__body > :not(.card__actions) {
+        grid-column: 1;
+    }
+
+    .card-grid .card--wide .card__actions {
+        grid-area: 1 / 2 / span 3;
+        align-self: center;
+        margin: 0;
+        padding: 0;
+    }
 }
 
 /* Carrossel --------------------------------------------------------------- */
@@ -638,23 +692,23 @@
 
 /* Formulário: uma carta ----------------------------------------------------
    Borda listrada de correio aéreo, linhas para escrever e um selo. O papel é
-   claro de dia e noturno no tema escuro, para não ofuscar. As cores são refeitas
-   aqui porque o céu em volta muda. */
+   noturno, para não ofuscar. As cores são refeitas aqui porque o céu em volta
+   muda. */
 .form {
-    --color-bg: #fffcfa;
-    --color-text: #120a08;
-    --color-text-muted: #4f444b;
-    --color-accent: #3a54cd;
-    --color-button: #3a54cd;
-    --color-button-hover: #120a08;
-    --color-on-button: #fffcfa;
-    --color-on-button-hover: #fffcfa;
-    --color-field: #ecf0ff;
-    --color-success: #0f6b4c;
-    --color-danger: #b3261e;
-    --form-hover: #dfe6ff;
-    --form-rule: #b9c6f8;
-    --form-mark: #0a0504;
+    --color-bg: #10163c;
+    --color-text: #f6ece6;
+    --color-text-muted: #c3c6e6;
+    --color-accent: #8ea6ff;
+    --color-button: #f6ece6;
+    --color-button-hover: #698afd;
+    --color-on-button: #0a0504;
+    --color-on-button-hover: #0a0504;
+    --color-field: #1a2354;
+    --color-success: #6fe0b0;
+    --color-danger: #ffb0a8;
+    --form-hover: #212d6b;
+    --form-rule: #34428c;
+    --form-mark: #f6ece6;
     position: relative;
     display: grid;
     gap: 1.4rem 1.25rem;
@@ -662,25 +716,6 @@
     background: var(--color-bg);
     box-shadow: var(--shadow-lift);
     color: var(--color-text);
-}
-
-@media (prefers-color-scheme: dark) {
-    .form {
-        --color-bg: #10163c;
-        --color-text: #f6ece6;
-        --color-text-muted: #c3c6e6;
-        --color-accent: #8ea6ff;
-        --color-button: #f6ece6;
-        --color-button-hover: #698afd;
-        --color-on-button: #0a0504;
-        --color-on-button-hover: #0a0504;
-        --color-field: #1a2354;
-        --color-success: #6fe0b0;
-        --color-danger: #ffb0a8;
-        --form-hover: #212d6b;
-        --form-rule: #34428c;
-        --form-mark: #f6ece6;
-    }
 }
 
 .form::before {

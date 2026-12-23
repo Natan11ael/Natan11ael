@@ -63,7 +63,7 @@ function sharedLang(group, lang, languages) {
 }
 
 /** Endereço da capa: a escolhida em "cover" ou, sem ela, o arquivo com nome padrão. */
-function findCover(repo, manifest, files, log) {
+function findCover(repo, manifest, files, image, log) {
   let file = files.find((name) => COVER.test(name));
   if (typeof manifest.cover === "string") {
     if (/^[a-z]+:/i.test(manifest.cover)) return httpsUrl(manifest.cover);
@@ -73,7 +73,7 @@ function findCover(repo, manifest, files, log) {
       return null;
     }
   }
-  return file ? rawUrl(repo, file) : null;
+  return file ? image(repo, file) : null;
 }
 
 /** Pasta da documentação: a escolhida em "docs", ou docs/ ou doc/ na raiz. */
@@ -104,7 +104,7 @@ function byPosition(a, b) {
  * Devolve { cover (endereço), byLang: { pt: { readme, docs }, en: { ... } } }.
  * `baseUrl(lang)` é o endereço da página do projeto em cada idioma.
  */
-async function collectContent({ repo, manifest, files, readFile, languages, baseUrl, log = () => {} }) {
+async function collectContent({ repo, manifest, files, readFile, languages, baseUrl, image = rawUrl, log = () => {} }) {
   const fileSet = new Set(files);
 
   const readmes = manifest.readme === false ? [] : files.filter((file) => /^readme([._-][a-z-]+)?\.md$/i.test(file));
@@ -165,7 +165,7 @@ async function collectContent({ repo, manifest, files, readFile, languages, base
     };
   }
 
-  return { cover: findCover(repo, manifest, files, log), byLang };
+  return { cover: await findCover(repo, manifest, files, image, log), byLang };
 }
 
 module.exports = { collectContent };

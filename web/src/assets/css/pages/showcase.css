@@ -1,0 +1,157 @@
+/* ==========================================================================
+   SHOWCASE — página de um projeto privado: a capa grande, o que foi entregue
+   e uma amostra do design. Usa também o cabeçalho de post.css.
+   ========================================================================== */
+
+.showcase {
+    display: grid;
+    gap: var(--space-5);
+    padding: calc(var(--header-height) + var(--space-5)) 0 var(--space-6);
+}
+
+.showcase .post__title {
+    margin-top: var(--space-2);
+}
+
+.showcase__lead {
+    max-width: 44rem;
+    margin-top: var(--space-2);
+    font-size: 1.3rem;
+    line-height: 1.5;
+}
+
+.showcase .post__actions {
+    margin-top: var(--space-3);
+}
+
+.showcase__cover {
+    margin-block: 0;
+}
+
+.showcase__cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.showcase__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: var(--space-4) clamp(2rem, 6vw, 5.5rem);
+}
+
+.showcase__title {
+    margin-bottom: var(--space-3);
+    font-size: var(--text-xl);
+    letter-spacing: -0.035em;
+}
+
+.showcase__list {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    font-size: var(--text-md);
+    line-height: 1.55;
+    list-style: none;
+}
+
+/* O quadrado da logo no lugar do marcador */
+.showcase__list li {
+    display: grid;
+    grid-template-columns: 0.5rem 1fr;
+    gap: 1rem;
+}
+
+.showcase__list li::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-top: 0.55em;
+    background: var(--color-accent);
+}
+
+.showcase__facts {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    margin: 0;
+}
+
+.showcase__facts dt {
+    font-family: var(--font-display);
+    font-size: var(--text-md);
+    font-weight: 700;
+}
+
+.showcase__facts dd {
+    margin: 0.35rem 0 0;
+    color: var(--color-text-muted);
+}
+
+.showcase__tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Cada imagem ocupa a largura da própria proporção: a altura é uma só */
+.showcase__strip {
+    display: flex;
+    gap: 0.9rem;
+}
+
+.showcase__piece {
+    flex: var(--ratio) 1 0;
+    min-width: 0;
+    overflow: hidden;
+    aspect-ratio: var(--ratio);
+    background: var(--color-bg-elevated);
+}
+
+.showcase__piece picture {
+    display: block;
+    height: 100%;
+}
+
+.showcase__piece img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease);
+}
+
+.showcase__strip:hover img {
+    transform: scale(1.03);
+}
+
+.showcase__more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--space-3);
+    margin: var(--space-2) 0 0;
+}
+
+.showcase__more span {
+    color: var(--color-text-muted);
+}
+
+@media (max-width: 45rem) {
+    .showcase__body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .showcase__strip {
+        flex-wrap: wrap;
+        gap: 0.6rem;
+    }
+
+    .showcase__piece {
+        flex-basis: calc(var(--ratio) * 9rem);
+    }
+}

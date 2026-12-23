@@ -2,50 +2,58 @@
  * {{ githubDesigns }} — assets dos repositórios do GitHub que autorizaram
  * aparecer no site. As regras estão em lib/github-designs.js.
  */
-const { listRepos, listFiles, readFile, rawUrl } = require("../../lib/github-api");
+const fs = require("node:fs");
+const path = require("node:path");
+const { rawUrl } = require("../../lib/github-api");
 const { collectDesigns } = require("../../lib/github-designs");
+const { parseList, LIST } = require("../../lib/github-projects");
 const media = require("../../lib/design-media");
 const localRepos = require("../../lib/local-repos");
+const { openRepositories } = require("../../lib/repositories");
 const site = require("./site.json");
 
+const listFile = path.join(__dirname, "..", "..", "..", LIST);
 const encodePath = (file) => file.split("/").map(encodeURIComponent).join("/");
 
 module.exports = async function () {
   const log = (message) => console.log(`[designs] ${message}`);
-  const token = process.env.GITHUB_TOKEN;
   media.reset();
 
-  // No "npm start", a pasta do projeto neste computador vale mais que o GitHub
-  const local = new Map();
-  const here = (repo) => {
-    if (!local.has(repo.name)) local.set(repo.name, localRepos.active() ? localRepos.find(repo.name) : null);
-    return local.get(repo.name);
-  };
-
   try {
+    const list = parseList(fs.readFileSync(listFile, "utf8"));
+    // No "npm start", a pasta do projeto neste computador vale mais que o GitHub
+    const { listRepos, listFiles, readFile, localPath, copy } = openRepositories({ user: site.githubUser, list, localPublic: true });
+
+    // De onde o arquivo sai: a pasta local, uma cópia (privado) ou o GitHub
+    const originOf = async (repo, file) => localPath(repo, file) ?? (repo.private ? copy(repo, file) : rawUrl(repo, file));
+
     const designs = await collectDesigns({
-      listRepos: () => listRepos(site.githubUser, token),
-      listFiles: (repo) => here(repo)?.listFiles() ?? listFiles(repo, token),
-      readFile: (repo, file) => here(repo)?.readFile(file) ?? readFile(repo, file),
+      list,
+      listRepos,
+      listFiles,
+      readFile,
       showPreviews: localRepos.active(),
       media: (repo, slug) => {
         const url = (file) => `/assets/designs/${slug}/${encodePath(file)}`;
-        const image = (file) =>
-          here(repo) ? { src: media.add(here(repo).path(file), url(file)), optimize: false } : { src: rawUrl(repo, file), optimize: true };
+        const image = async (file) => {
+          const origin = await originOf(repo, file);
+          if (localPath(repo, file)) return { src: media.add(origin, url(file)), optimize: false, origin };
+          return { src: repo.private ? media.optimized(origin) : origin, optimize: true, origin };
+        };
         return async ({ kind, file, poster }) => {
           if (kind === "image") return image(file);
-          const { video, poster: frame, ...size } = await media.light(here(repo)?.path(file) ?? rawUrl(repo, file), (message) => log(`${repo.name}: ${file}, ${message}`));
+          const { video, poster: frame, ...size } = await media.light(await originOf(repo, file), (message) => log(`${repo.name}: ${file}, ${message}`));
           return {
             ...size,
             src: media.add(video, url(file)),
-            poster: poster ? image(poster) : frame && { src: media.add(frame, url(`${file}.jpg`)), optimize: false },
+            poster: poster ? await image(poster) : frame && { src: media.add(frame, url(`${file}.jpg`)), optimize: false },
           };
         };
       },
       languages: site.languages,
       log,
     });
-    await Promise.all(designs.flatMap(({ collage }) => collage.map(async (item) => (item.ratio = await media.ratio(item.src)))));
+    await Promise.all(designs.flatMap(({ collage }) => collage.map(async (item) => (item.ratio = await media.ratio(item.origin)))));
     log(`${designs.length / site.languages.length} autorizado(s) a aparecer`);
     return designs;
   } catch (error) {

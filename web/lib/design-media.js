@@ -19,6 +19,7 @@ const path = require("node:path");
 const ffmpeg = require("ffmpeg-static");
 const sharp = require("sharp");
 
+const SRC = path.join(__dirname, "..", "src");
 const CACHE = path.join(__dirname, "..", ".cache", "videos");
 const VERSION = "1"; // mude ao mexer nas opções do ffmpeg: refaz os vídeos guardados
 const SIDE = 1280; // maior lado do vídeo no site
@@ -42,10 +43,13 @@ function add(file, url) {
   return url;
 }
 
-/** Largura ÷ altura de uma imagem (src do site ou link), para o mosaico da home. */
-async function ratio(src) {
+/** Imagem fora de src/ -> o src de uma <img> que o plugin de imagens otimiza. */
+const optimized = (file) => `/${path.relative(SRC, file).split(path.sep).map(encodeURIComponent).join("/")}`;
+
+/** Largura ÷ altura de uma imagem (link ou arquivo deste computador), para o mosaico da home. */
+async function ratio(origin) {
   try {
-    const meta = await sharp(await read(jobs.get(src) ?? src)).metadata();
+    const meta = await sharp(await read(origin)).metadata();
     const { width, height } = meta.autoOrient ?? meta;
     return Number(Math.min(4.2, Math.max(0.7, width / height)).toFixed(3));
   } catch {
@@ -112,4 +116,4 @@ async function writeAll(outputDir, log = () => {}) {
   if (jobs.size) log(`${jobs.size} arquivo(s) de design no site`);
 }
 
-module.exports = { ratio, reset, add, light, writeAll };
+module.exports = { ratio, reset, add, optimized, light, writeAll };

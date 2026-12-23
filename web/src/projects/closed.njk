@@ -1,0 +1,98 @@
+---
+# Gera /projects/<repositorio>/ e /en/projects/<repositorio>/ para cada projeto
+# privado ("private": true no projects.json). O código não aparece: a página
+# apresenta o projeto e leva direto para ele no ar.
+layout: layouts/base.njk
+pagination:
+  data: githubProjects
+  size: 1
+  alias: project
+  addAllPagesToCollections: true
+permalink: "{{ ('/projects/' + project.slug + '/') | localUrl(project.lang) }}"
+extraCSS:
+  - /assets/css/pages/post.css
+  - /assets/css/pages/showcase.css
+---
+{% from "components/design-card.njk" import designImage, designCount with context %}
+
+<article class="showcase">
+  <header class="container">
+    <a class="post__back" href="{{ "/projects/" | localUrl(lang) }}">{% icon "fa:solid/arrow-left" %} {{ ui.allProjects | t(lang) }}</a>
+    <p class="post__meta">
+      <span class="badge">{{ type }}</span>
+      <time datetime="{{ updated | isoDate }}">{{ updated | readableDate(lang) }}</time>
+    </p>
+    <h1 class="post__title">{{ title }}</h1>
+    <p class="post__lead showcase__lead">{{ description }}</p>
+    {%- if project.demoUrl or designUrl %}
+    <p class="post__actions">
+      {%- if project.demoUrl %}
+      <a class="btn btn--primary" href="{{ project.demoUrl }}" target="_blank" rel="noopener">{{ ui.visitSite | t(lang) }} {% icon "fa:solid/arrow-right" %}</a>
+      {%- endif %}
+      {%- if designUrl %}
+      <a class="btn" href="{{ designUrl }}">{% icon "fa:solid/palette" %} {{ ui.designs | t(lang) }}</a>
+      {%- endif %}
+    </p>
+    {%- endif %}
+  </header>
+
+  {%- if image %}
+  <figure class="showcase__cover container">
+    <img src="{{ image }}" alt="" sizes="(min-width: 80rem) 76rem, 100vw" eleventy:widths="640,1280,1920" eleventy:optional />
+  </figure>
+  {%- endif %}
+
+  <div class="showcase__body container">
+    {%- if project.highlights.length %}
+    <section aria-labelledby="entregue">
+      <h2 class="showcase__title" id="entregue">{{ ui.delivered | t(lang) }}</h2>
+      <ul class="showcase__list">
+        {%- for highlight in project.highlights %}
+        <li>{{ highlight }}</li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
+
+    <dl class="showcase__facts">
+      {%- if project.client %}
+      <div>
+        <dt>{{ ui.madeFor | t(lang) }}</dt>
+        <dd>{{ project.client }}, {{ ui.withPermission | t(lang) }}</dd>
+      </div>
+      {%- endif %}
+      {%- if project.tech.length %}
+      <div>
+        <dt>{{ ui.technologies | t(lang) }}</dt>
+        <dd>
+          <ul class="showcase__tech">
+            {%- for name in project.tech %}
+            <li class="badge">{{ name }}</li>
+            {%- endfor %}
+          </ul>
+        </dd>
+      </div>
+      {%- endif %}
+      <div>
+        <dt>{{ ui.sourceCode | t(lang) }}</dt>
+        <dd>{{ ui.closedSource | t(lang) }}</dd>
+      </div>
+    </dl>
+  </div>
+
+  {%- if design %}
+  {#- A capa já está no topo: aqui entram as outras imagens que representam o design #}
+  <section class="showcase__design container" aria-labelledby="design">
+    <h2 class="showcase__title" id="design">{{ ui.designs | t(lang) }}</h2>
+    <a class="showcase__strip" href="{{ designUrl }}" tabindex="-1" aria-hidden="true">
+      {%- for media in design.collage | part(1) %}
+      <span class="showcase__piece" style="--ratio: {{ media.ratio }}">{{ designImage(media, widths="480,960", sizes="(min-width: 45rem) 30vw, 50vw") }}</span>
+      {%- endfor %}
+    </a>
+    <p class="showcase__more">
+      <a class="link" href="{{ designUrl }}">{{ ui.viewGallery | t(lang) }}</a>
+      <span>{{ designCount(design) }}</span>
+    </p>
+  </section>
+  {%- endif %}
+</article>

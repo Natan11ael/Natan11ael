@@ -122,7 +122,7 @@ Cada vídeo tem ao lado uma imagem `.jpg` com o mesmo nome: o último quadro, us
 
 ## No site
 
-O site usa a logo no cabeçalho e no rodapé, e o gato como ícone da aba. Os arquivos dele ficam em `web/src/assets/img/marca/` e trocam de cor sozinhos com o tema claro ou escuro do aparelho: todas as logos, o gato sozinho em cada pose e os ícones, alguns numa placa azul. Qual aparece é escolhido em `web/src/_data/site.json`; o [README do site](../web/README.md#logo-e-ícone) explica como.
+O site usa a logo no cabeçalho e no rodapé, e o gato como ícone da aba. Os arquivos dele ficam em `web/src/assets/img/marca/`: todas as logos, o gato sozinho em cada pose e os ícones, alguns numa placa azul. O site é escuro, então a logo e o gato vêm nas cores para fundo escuro. Os ícones trocam de cor com o tema do navegador, para aparecer em qualquer aba. Qual aparece é escolhido em `web/src/_data/site.json`; o [README do site](../web/README.md#logo-e-ícone) explica como.
 
 Esta pasta também aparece na seção Designs do site, como exemplo de identidade visual. O que entra e em que ordem está no [`config.json`](config.json).
 

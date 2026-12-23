@@ -181,3 +181,15 @@ test("cada nome de pasta pertence a um tópico só", () => {
   const all = topics.flatMap(({ folders }) => folders);
   assert.equal(new Set(all).size, all.length);
 });
+
+test("design de repositório privado aparece se ele estiver na lista, sem o link do código", async () => {
+  const closed = { private: true, description: "Descrição interna" };
+  const repos = [repo("aberto"), repo("listado", closed), repo("esquecido", closed)];
+  const contents = Object.fromEntries(repos.map(({ name }) => [name, files("assets/logo/a.png")]));
+  const configs = Object.fromEntries(repos.map(({ name }) => [name, { show: true }]));
+  // "show" da lista vale para Projetos; nos Designs quem decide é o config.json
+  const designs = await collect(repos, configs, { contents, list: [{ repo: "Listado", show: false, private: true }] });
+  assert.deepEqual(names(designs), ["aberto", "listado"]);
+  const design = designs.find(({ slug }) => slug === "listado");
+  assert.deepEqual([design.repoUrl, design.summary], [null, ""]);
+});

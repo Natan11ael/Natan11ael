@@ -4,21 +4,26 @@
  */
 const fs = require("node:fs");
 const path = require("node:path");
-const { listRepos, listFiles, readFile } = require("../../lib/github-api");
+const media = require("../../lib/design-media");
+const { rawUrl } = require("../../lib/github-api");
 const { collectProjects, parseList, LIST } = require("../../lib/github-projects");
+const { openRepositories } = require("../../lib/repositories");
 const site = require("./site.json");
 
 const file = path.join(__dirname, "..", "..", "..", LIST);
 
 module.exports = async function () {
   const log = (message) => console.log(`[projetos] ${message}`);
-  const token = process.env.GITHUB_TOKEN;
   try {
+    const list = parseList(fs.readFileSync(file, "utf8"));
+    const { listRepos, listFiles, readFile, copy } = openRepositories({ user: site.githubUser, list });
     const projects = await collectProjects({
-      list: parseList(fs.readFileSync(file, "utf8")),
-      listRepos: () => listRepos(site.githubUser, token),
-      listFiles: (repo) => listFiles(repo, token),
+      list,
+      listRepos,
+      listFiles,
       readFile,
+      // A capa de um privado não tem endereço público: o site usa uma cópia
+      image: async (repo, path) => (repo.private ? media.optimized(await copy(repo, path)) : rawUrl(repo, path)),
       languages: site.languages,
       log,
     });

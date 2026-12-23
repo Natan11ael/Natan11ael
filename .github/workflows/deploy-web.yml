@@ -70,6 +70,10 @@ jobs:
                   # Token automático do Actions, só leitura: evita o limite de
                   # consultas sem login à API do GitHub.
                   GITHUB_TOKEN: ${{ github.token }}
+                  # Token só de leitura dos projetos privados que aparecem no
+                  # site ("Projetos privados" no web/README.md). Sem ele, o site
+                  # sai normalmente, só sem esses projetos.
+                  PRIVATE_REPOS_TOKEN: ${{ secrets.PRIVATE_REPOS_TOKEN }}
 
             - name: Setup Pages (Configurar ambiente do GitHub Pages)
               uses: actions/configure-pages@v5

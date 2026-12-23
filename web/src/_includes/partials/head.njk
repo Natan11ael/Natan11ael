@@ -23,9 +23,9 @@
   {%- endfor %}
 <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ page.url | localUrl('en') }}" />
 {%- endif %}
-<meta name="theme-color" content="#fffcfa" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#07071a" media="(prefers-color-scheme: dark)" />
-{# Ícone da aba: troca de cor com o tema, como a logo (site.json, marca.icone) #}
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#07071a" />
+{# Ícone da aba: troca de cor com o tema do navegador, para aparecer nos dois (site.json, marca.icone) #}
 <link rel="icon" type="image/svg+xml" href="/assets/img/marca/icone-{{ site.marca.icone }}.svg" />
 
 {# Prévia ao compartilhar o link (WhatsApp, LinkedIn, Discord...) #}

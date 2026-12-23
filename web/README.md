@@ -87,6 +87,7 @@ web/
 │   ├── github-designs.js     coletor dos assets: lê o assets/config.json de cada projeto
 │   ├── design-media.js       gera a versão leve e a capa de cada vídeo
 │   ├── local-repos.js        no npm start, lê os assets dos projetos clonados ao lado
+│   ├── repositories.js       decide de onde ler cada projeto: GitHub ou pasta local
 │   ├── github-api.js         busca repositórios e arquivos no GitHub
 │   ├── repo-content.js       acha README, documentação e capa de um projeto
 │   ├── repo-markdown.js      converte o Markdown deles em HTML seguro
@@ -124,11 +125,11 @@ web/
     │
     ├── assets/
     │   ├── css/
-    │   │   ├── tokens.css    cores, fontes, espaçamentos (tema claro/escuro)
+    │   │   ├── tokens.css    cores, fontes e espaçamentos
     │   │   ├── base.css      reset, tipografia, utilitários
     │   │   ├── layout.css    container, seções, cabeçalho, rodapé
     │   │   ├── components.css botões, cards, carrossel, formulário...
-    │   │   └── pages/        home.css, post.css, docs.css (só nas páginas que usam)
+    │   │   └── pages/        home.css, post.css, docs.css, showcase.css (só nas páginas que usam)
     │   ├── js/
     │   │   ├── main.js       menu mobile, sombra do header, destaque da seção
     │   │   ├── carousel.js   setas, pontos e arrastar do carrossel
@@ -150,6 +151,7 @@ web/
     ├── projects/
     │   ├── index.njk         /projects/
     │   ├── github.njk        uma página por projeto do GitHub (automático)
+    │   ├── closed.njk        página dos projetos privados (automático)
     │   ├── docs.njk          documentação desses projetos (automático)
     │   └── posts/            projetos manuais, um .md cada (+ posts.11tydata.js)
     ├── index.njk             / (Home)
@@ -233,7 +235,8 @@ cada página continua vindo do repositório do próprio projeto.
 
 Dá para editar direto pelo site do GitHub: salvar na `main` já publica. Com o
 arquivo quebrado (uma vírgula sobrando, por exemplo), a publicação para e o site
-continua como estava. Privados e forks nunca aparecem, mesmo na lista.
+continua como estava. Forks nunca aparecem, mesmo na lista, e um projeto privado
+só aparece com `"private": true` ([guia](#projetos-privados)).
 
 ### 2. O que o site encontra sozinho
 
@@ -312,6 +315,67 @@ diz o que foi encontrado em cada projeto, ou por que ele ficou de fora.
 > dias sem nenhuma atividade. Se acontecer, abra a aba *Actions* deste
 > repositório, escolha o workflow e clique em **Enable workflow**.
 
+## Projetos privados
+
+Um projeto pode aparecer no site com o código fechado. Ele ganha um card largo,
+com um botão que vai direto para o projeto no ar, e uma página de apresentação.
+Os designs aparecem na galeria normal. README, documentação e endereço do
+repositório nunca aparecem.
+
+### 1. O item no `projects.json`
+
+Tudo o que a página mostra é escrito aqui, porque o site não usa nenhum texto do
+repositório:
+
+```json
+{
+  "repo": "nome-do-repositorio",
+  "show": true,
+  "private": true,
+  "title": "Nome do Projeto",
+  "type": "WEB + APP",
+  "demo": "https://exemplo.com.br/",
+  "cover": "assets/telas/capa.png",
+  "summary": { "pt": "Até 140 letras cabem no card.", "en": "Up to 140 letters fit in the card." },
+  "highlights": { "pt": ["O que foi entregue"], "en": ["What was delivered"] },
+  "tech": ["Node.js", "Rust"]
+}
+```
+
+- `private`: sem ele, o repositório nem é procurado. Em um repositório público,
+  serve para mostrar o projeto sem o link do código.
+- `show`: vale para a página em Projetos. Com `false`, só os designs aparecem, se
+  o `assets/config.json` do projeto deixar.
+- `demo`: o endereço do botão **Acessar o site**.
+- `cover`: uma imagem do próprio repositório, de preferência em 16:9.
+- Projeto de cliente leva também o campo `client`, como em
+  [`portfolio.json`](#3-para-mais-controle-portfoliojson).
+
+O `projects.json` é público: o nome do repositório privado fica visível nele.
+
+### 2. O token de leitura (uma vez)
+
+O GitHub só entrega um repositório privado a quem tem permissão:
+
+1. No GitHub, em **Settings → Developer settings → Personal access tokens →
+   Fine-grained tokens**, crie um token.
+2. Em **Repository access**, escolha **Only select repositories** e marque só os
+   projetos privados que vão aparecer.
+3. Em **Permissions → Repository permissions**, dê **Contents: Read-only**. Mais
+   nada.
+4. No repositório `Natan11ael`, em **Settings → Secrets and variables → Actions**,
+   crie o segredo `PRIVATE_REPOS_TOKEN` com o valor do token.
+
+Para mostrar outro projeto privado depois, edite o token e marque o repositório
+novo. O segredo continua o mesmo.
+
+| Situação | O que acontece |
+|---|---|
+| Sem o segredo, ou token sem acesso ao projeto | O site é publicado sem ele, e o motivo aparece na aba Actions |
+| Token vencido ou apagado | A publicação para, e o site continua como estava |
+
+No `npm start` não precisa de token: o site lê a pasta do projeto neste computador.
+
 ## Assets dos projetos
 
 A seção Designs mostra identidades visuais, telas, banners e vídeos: o que um
@@ -375,16 +439,17 @@ Escolhendo o que entra e em que ordem:
 | `collections` | As pastas que aparecem, na ordem. Só o nome mostra a pasta toda; com `items`, só os arquivos listados. Sem o campo, entram todas as pastas |
 | `client` | Igual ao `portfolio.json`: com ele, só aparece quando `approved` for `true` |
 
-Os caminhos valem a partir da pasta da coleção ou de `assets/`. Forks e
-repositórios privados nunca aparecem.
+Os caminhos valem a partir da pasta da coleção ou de `assets/`. Forks nunca
+aparecem, e repositórios privados só com a autorização explicada em "Projetos
+privados".
 
 ### 2. Os tópicos
 
 O nome da pasta é o tópico, e cada tópico é um filtro na página do projeto. Os
 nomes conhecidos, com título nos dois idiomas e ordem, ficam em
 `src/_data/assetTopics.json`: logo, cartões de visita, banners, redes sociais,
-telas, componentes, ícones, personagens, cenários, ilustrações, fotos, vídeos,
-site e protótipos. Outro nome também funciona e aparece como foi escrito.
+impressos, papelaria, telas, componentes, ícones, personagens, cenários,
+ilustrações, fotos, vídeos, site e protótipos. Outro nome também funciona e aparece como foi escrito.
 
 Separe por **tipo de peça**, não por versão ou entrega: um banner fica em
 `banners/`, mesmo que seja de uma segunda proposta. Dá para enviar o link já
@@ -420,8 +485,9 @@ commit, e mostra também as prévias. O site publicado lê sempre o GitHub.
 ## Logo e ícone
 
 A logo do cabeçalho e do rodapé e o ícone da aba saem dos materiais da marca, em
-`../assets/`. Os arquivos ficam em `src/assets/img/marca/` e trocam de cor
-sozinhos com o tema claro/escuro. A escolha fica em `site.json`:
+`../assets/`. Os arquivos ficam em `src/assets/img/marca/`. O site só tem o tema
+escuro, então a logo vem nas cores para fundo escuro. Só o ícone troca de cor,
+para aparecer em qualquer aba. A escolha fica em `site.json`:
 
 ```json
 "marca": { "cabecalho": "gato", "logo": "dormindo-softwares", "gato": "atento", "icone": "gato-cabeca" }

@@ -5,6 +5,8 @@ const localUrl = require("../../lib/local-url");
 const field = (name) => (data) => data.project?.[name];
 
 module.exports = {
+  // Projeto privado tem página própria: closed.njk
+  pagination: { before: (projects) => projects.filter(({ closed }) => !closed) },
   eleventyComputed: {
     lang: field("lang"),
     title: field("title"),

@@ -1,5 +1,38 @@
 {
   "projects": [
-    { "repo": "Motif", "show": true }
+    { "repo": "Motif", "show": true },
+    {
+      "repo": "gisele-essencial-brasil",
+      "show": true,
+      "private": true,
+      "client": { "name": "Gisele Essencial Brasil", "approved": true },
+      "title": "Gisele Essencial Brasil",
+      "type": "WEB + APP",
+      "demo": "https://giselessencialbrasil.com.br/",
+      "cover": "assets/telas/capa.png",
+      "summary": {
+        "pt": "Lobby de serviços com curadoria: a empresa diz o que precisa e a Gisele indica quem resolve. Site, aplicativo Android e identidade visual.",
+        "en": "A curated services lobby: companies say what they need and Gisele points to who can solve it. Website, Android app and visual identity."
+      },
+      "highlights": {
+        "pt": [
+          "Quadro do lobby com seis andares e 19 serviços: cada um abre o pedido já preenchido",
+          "Página de fornecedores, com um perfil para cada um",
+          "Aplicativo Android em que a Gisele acompanha visitas e mensagens, cadastra fornecedores e atualiza o site",
+          "Contagem de visitas sem cookies e sem guardar quem visitou",
+          "Identidade visual completa: logo, cartões, redes sociais, banners, impressos, vídeos e manual da marca"
+        ],
+        "en": [
+          "Lobby board with six floors and 19 services: each one opens the request form already filled in",
+          "Suppliers page, with a profile for each one",
+          "Android app where Gisele follows visits and messages, registers suppliers and updates the website",
+          "Visit counter with no cookies and no record of who visited",
+          "Full visual identity: logo, business cards, social media, banners, print, videos and a brand manual"
+        ]
+      },
+      "tech": ["HTML", "CSS", "JavaScript", "Node.js", "Rust", "Android"]
+    },
+    { "repo": "Chatter", "show": false },
+    { "repo": "MyAI", "show": false, "private": true }
   ]
 }

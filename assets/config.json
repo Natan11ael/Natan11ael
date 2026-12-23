@@ -71,7 +71,6 @@
       "folder": "site",
       "items": [
         { "file": "inicio-escuro.png", "title": { "pt": "Página inicial, à noite", "en": "Home page at night" } },
-        { "file": "inicio-claro.png", "title": { "pt": "Página inicial, de dia", "en": "Home page by day" } },
         { "file": "servicos.png", "title": { "pt": "Serviços", "en": "Services" } },
         { "file": "contato.png", "title": { "pt": "Contato, em forma de carta", "en": "Contact, as a letter" } },
         { "file": "amanhecer.png", "title": { "pt": "O fim da página, ao amanhecer", "en": "The end of the page, at dawn" } },

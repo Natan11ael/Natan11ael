@@ -3,9 +3,9 @@
  * explicitamente (não depende de tags) e ordena do mais novo ao mais antigo.
  *
  *   collections.posts     -> src/blog/posts/*.md
- *   collections.projects  -> projetos do GitHub (src/projects/github.njk), na
- *                            ordem do projects.json, e depois os manuais
- *                            (src/projects/posts/*.md)
+ *   collections.projects  -> projetos do GitHub (src/projects/github.njk e
+ *                            closed.njk), na ordem do projects.json, e depois
+ *                            os manuais (src/projects/posts/*.md)
  *   collections.designs   -> designs do GitHub (src/designs/design.njk)
  *
  * Com `draft: true` no front matter, o arquivo é um rascunho: não vira página
@@ -26,7 +26,7 @@ module.exports = function (eleventyConfig) {
   );
 
   eleventyConfig.addCollection("projects", (api) => [
-    ...api.getFilteredByGlob("src/projects/github.njk").sort((a, b) => a.data.project.order - b.data.project.order),
+    ...api.getFilteredByGlob(["src/projects/github.njk", "src/projects/closed.njk"]).sort((a, b) => a.data.project.order - b.data.project.order),
     ...api.getFilteredByGlob("src/projects/posts/*.md").filter((item) => item.url).sort(byNewest),
   ]);
 };

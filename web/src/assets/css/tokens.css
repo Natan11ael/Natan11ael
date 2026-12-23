@@ -1,64 +1,63 @@
 /* ==========================================================================
    TOKENS — fonte única de cores, tipografia, espaçamento e medidas.
    Conceito visual "amanhecer": o site é uma cidade vista do telhado onde o gato
-   da marca mora. No tema escuro é noite e o céu clareia com a rolagem; no claro
-   é dia. As cores saem da paleta da marca (preto quente, ultramar e papel).
-   Componentes nunca usam cores fixas: sempre estas variáveis, então o tema
-   escuro só precisa trocar os valores abaixo.
+   da marca mora. É noite, e o céu clareia com a rolagem. O site só tem o tema
+   escuro. As cores saem da paleta da marca (preto quente, ultramar e papel).
+   Componentes nunca usam cores fixas: sempre estas variáveis.
    ========================================================================== */
 
 :root {
-    color-scheme: light dark;
+    color-scheme: dark;
 
-    /* Cores — tema claro */
-    --color-bg: #fffcfa;
-    --color-bg-elevated: #eef1ff;
-    --color-text: #120a08;
-    --color-text-muted: #4f444b;
-    --color-accent: #3a54cd;
-    --color-accent-strong: #2d43a8;
-    --color-on-accent: #fffcfa;
-    --color-button: #3a54cd;
-    --color-button-hover: #120a08;
-    --color-on-button: #fffcfa;
-    --color-on-button-hover: #fffcfa;
-    --color-border: #cfd6f5;
-    --color-success: #117755;
-    --color-danger: #b3261e;
+    /* Cores */
+    --color-bg: #07071a;
+    --color-bg-elevated: #10163c;
+    --color-text: #f6ece6;
+    --color-text-muted: #c3c6e6;
+    --color-accent: #8ea6ff;
+    --color-accent-strong: #b3c3ff;
+    --color-on-accent: #0a0504;
+    --color-button: #f6ece6;
+    --color-button-hover: #698afd;
+    --color-on-button: #0a0504;
+    --color-on-button-hover: #0a0504;
+    --color-border: #2c3870;
+    --color-success: #6fe0b0;
+    --color-danger: #ffb0a8;
 
     /* Céu: três horas do dia, cada uma com o alto e o horizonte (home) */
-    --sky-1a: #fffcfa;
-    --sky-1b: #dfe6ff;
-    --sky-2a: #e6ecff;
-    --sky-2b: #c3d0ff;
-    --sky-3a: #c9d5ff;
-    --sky-3b: #8fa5fb;
-    --star: transparent;
+    --sky-1a: #07071a;
+    --sky-1b: #1a2354;
+    --sky-2a: #10163c;
+    --sky-2b: #25378c;
+    --sky-3a: #172152;
+    --sky-3b: #2d43a8;
+    --star: #f6ece6;
 
     /* Cidade e gato */
-    --city-far: #b3c2fa;
-    --city-near: #9db0f5;
-    --city-front: #2d43a8;
-    --city-ledge: #3a54cd;
-    --city-window: #3a54cd;
-    --city-window-on: #fffcfa;
-    --moon: #698afd;
-    --sun: #fffcfa;
-    --cat: #0a0504;
-    --cat-line: #2f2a33;
+    --city-far: #090d29;
+    --city-near: #060819;
+    --city-front: #050309;
+    --city-ledge: #16121f;
+    --city-window: #0d1026;
+    --city-window-on: #698afd;
+    --moon: #f6ece6;
+    --sun: #f6ece6;
+    --cat: #050309;
+    --cat-line: #262038;
 
     /* Desenhos dos serviços e o planeta */
-    --draw-1: #3a54cd;
-    --draw-2: #fffcfa;
-    --draw-3: #698afd;
-    --draw-4: #2a292e;
+    --draw-1: #698afd;
+    --draw-2: #0f1538;
+    --draw-3: #f6ece6;
+    --draw-4: #8d95c4;
 
     /* Rodapé: continua o preto (ou o azul) da cidade, igual em todas as páginas */
-    --footer-text: #fffcfa;
-    --footer-muted: #ccd5fb;
-    --footer-line: rgb(255 252 250 / 0.2);
+    --footer-text: #f6ece6;
+    --footer-muted: #a9aece;
+    --footer-line: rgb(246 236 230 / 0.14);
 
-    /* Cores da marca WhatsApp, iguais nos dois temas */
+    /* Cores da marca WhatsApp */
     --color-whatsapp: #25d366;
     --color-on-whatsapp: #0b0d10;
 
@@ -91,57 +90,23 @@
     --header-height: 4.5rem;
 
     /* Efeitos */
-    --shadow-lift: 0 18px 34px -20px rgb(18 10 8 / 0.45);
+    --shadow-lift: 0 18px 34px -18px rgb(0 0 0 / 0.8);
     --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     --spring: cubic-bezier(0.3, 1.6, 0.5, 1);
     --duration: 0.25s;
 }
 
-/* Tema escuro — mesmos tokens, outros valores */
-@media (prefers-color-scheme: dark) {
+/* No papel não há fundo escuro: o texto precisa de tinta */
+@media print {
     :root {
-        --color-bg: #07071a;
-        --color-bg-elevated: #10163c;
-        --color-text: #f6ece6;
-        --color-text-muted: #c3c6e6;
-        --color-accent: #8ea6ff;
-        --color-accent-strong: #b3c3ff;
-        --color-on-accent: #0a0504;
-        --color-button: #f6ece6;
-        --color-button-hover: #698afd;
-        --color-on-button: #0a0504;
-        --color-on-button-hover: #0a0504;
-        --color-border: #2c3870;
-        --color-success: #6fe0b0;
-        --color-danger: #ffb0a8;
-
-        --sky-1a: #07071a;
-        --sky-1b: #1a2354;
-        --sky-2a: #10163c;
-        --sky-2b: #25378c;
-        --sky-3a: #172152;
-        --sky-3b: #2d43a8;
-        --star: #f6ece6;
-
-        --city-far: #090d29;
-        --city-near: #060819;
-        --city-front: #050309;
-        --city-ledge: #16121f;
-        --city-window: #0d1026;
-        --city-window-on: #698afd;
-        --moon: #f6ece6;
-        --sun: #f6ece6;
-        --cat: #050309;
-        --cat-line: #262038;
-
-        --draw-1: #698afd;
-        --draw-2: #0f1538;
-        --draw-3: #f6ece6;
-        --draw-4: #8d95c4;
-
-        --footer-text: #f6ece6;
-        --footer-muted: #a9aece;
-        --footer-line: rgb(246 236 230 / 0.14);
-        --shadow-lift: 0 18px 34px -18px rgb(0 0 0 / 0.8);
+        color-scheme: light;
+        --color-bg: #ffffff;
+        --color-bg-elevated: #ffffff;
+        --color-text: #120a08;
+        --color-text-muted: #4f444b;
+        --color-accent: #2d43a8;
+        --color-border: #b9c0dc;
+        --footer-text: #120a08;
+        --footer-muted: #4f444b;
     }
 }

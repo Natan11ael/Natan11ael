@@ -2,6 +2,30 @@
 
 Mudanças relevantes do site publicado em <https://kattec.com.br/>.
 
+## 3.3.0 — 22 de dezembro de 2026
+
+Esta versão permite apresentar projetos de código privado e inclui o segundo projeto do site, Gisele Essencial Brasil.
+
+### Novidades
+
+- Projetos privados no site, indicados com `"private": true` no `projects.json`: página de apresentação própria, sem README, documentação ou endereço do código.
+- Card largo para projetos privados, com botão de acesso direto ao projeto no ar.
+- Projeto Gisele Essencial Brasil em Projetos e em Designs, com telas do site, logo, cartões de visita, redes sociais, banners, impressos, ícones e vídeos.
+- Tópicos Impressos e Papelaria na galeria de designs.
+
+### Melhorias
+
+- Imagens de repositórios privados otimizadas e servidas pelo próprio site.
+- Pré-visualização local de projetos cuja pasta tem nome diferente do repositório.
+
+### Alterações
+
+- Site somente no tema escuro. O tema claro foi removido, e o visual é o mesmo em qualquer aparelho.
+
+### Segurança
+
+- Leitura dos repositórios privados por um token exclusivo, só de leitura e limitado aos projetos escolhidos. Os demais repositórios privados não são consultados nem citados.
+
 ## 3.2.0 — 22 de dezembro de 2026
 
 Esta versão reúne em um único arquivo a escolha dos projetos exibidos no site.

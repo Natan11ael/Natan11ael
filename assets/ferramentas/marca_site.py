@@ -1,4 +1,4 @@
-"""Logo e gato do site: SVGs que trocam de cor sozinhos com o tema claro/escuro do sistema.
+"""Logo e gato do site, nas cores para fundo escuro, e o ícone da aba, que troca de cor com o tema.
 
 Grava em web/src/assets/img/marca/:
   logo-<id>.svg    a logo com o nome, para o cabeçalho e o rodapé
@@ -70,8 +70,8 @@ ICONES = {
 }
 
 
-def estilo(usados):
-    """CSS das classes usadas: cores do tema claro e, no escuro, as do tema escuro."""
+def estilo(usados, dois_temas):
+    """CSS das classes usadas. O site é escuro; só o ícone da aba precisa dos dois temas."""
     def regras(tema):
         r = []
         for papel in PAPEIS:
@@ -81,6 +81,8 @@ def estilo(usados):
         return ''.join(r)
     fixas = ''.join(f'.{papel}{{fill:{CORES[cor][0]}}}' for papel, cor in FIXAS.items() if papel in usados)
     escuro = regras(ESCURO)
+    if not dois_temas:
+        return f'<style>{fixas}{escuro}</style>'
     return f'<style>{fixas}{regras(CLARO)}' + (f'@media (prefers-color-scheme:dark){{{escuro}}}' if escuro else '') + '</style>'
 
 
@@ -104,7 +106,7 @@ def svg_tema(camadas, titulo, quadrado=False, margem=0):
                         f'<stop class="{g1[1:]}"/><stop offset="1" class="{g2[1:]}"/></linearGradient>')
             corpo.append(f'<path fill="url(#d{n})" fill-rule="evenodd" d="{_d(s)}"/>')
     doc = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x:.2f} {y:.2f} {w:.2f} {h:.2f}" role="img" aria-label="{titulo}">\n'
-             f'<title>{titulo}</title>\n{estilo(usados)}\n' + (f'<defs>{"".join(defs)}</defs>\n' if defs else '') + '\n'.join(corpo) + '\n</svg>\n')
+             f'<title>{titulo}</title>\n{estilo(usados, dois_temas=quadrado)}\n' + (f'<defs>{"".join(defs)}</defs>\n' if defs else '') + '\n'.join(corpo) + '\n</svg>\n')
     return doc, (round(w, 2), round(h, 2))
 
 

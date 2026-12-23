@@ -28,10 +28,13 @@
  *                uma coleção por pasta, com tudo o que houver nela
  *   client       como no portfolio.json: só aparece com approved: true
  *
+ * Repositório privado: só se estiver no projects.json com "private": true. A
+ * galeria é a mesma, sem o link para o código.
+ *
  * Guia para quem cria o projeto: "Assets dos projetos" no README.
  */
 const localized = require("./localized");
-const { parseManifest, MANIFEST } = require("./github-projects");
+const { allowedRepos, parseManifest, MANIFEST } = require("./github-projects");
 const { slugify, unique } = require("./slugify");
 const TOPICS = require("../src/_data/assetTopics.json");
 
@@ -238,8 +241,8 @@ function toDesign({ repo, config, manifest, collections, cover, highlights, pale
     slug,
     preview: config.preview !== undefined && config.preview !== false,
     title: text(config.title) || text(manifest.title) || repo.name,
-    summary: text(config.summary) || text(manifest.summary) || repo.description || "",
-    repoUrl: repo.html_url,
+    summary: text(config.summary) || text(manifest.summary) || (!repo.closed && repo.description) || "",
+    repoUrl: repo.closed ? null : repo.html_url,
     updated: new Date(repo.pushed_at),
     featured: config.featured === true,
     palette,
@@ -262,6 +265,7 @@ function toDesign({ repo, config, manifest, collections, cover, highlights, pale
  * Monta a lista de designs autorizados, do atualizado mais recentemente ao mais
  * antigo, uma vez por idioma (campo `lang`).
  *
+ * list                 -> itens do projects.json, que dizem quais privados valem
  * listRepos()          -> repositórios no formato da API do GitHub
  * listFiles(repo)      -> caminhos dos arquivos (só se autorizado)
  * readFile(repo, file) -> texto do arquivo, ou null se não existir
@@ -269,8 +273,8 @@ function toDesign({ repo, config, manifest, collections, cover, highlights, pale
  *                         width, height e, no vídeo, poster)
  * showPreviews         -> true inclui o que está com "preview": true
  */
-async function collectDesigns({ listRepos, listFiles, readFile, languages, media, showPreviews = false, log = () => {} }) {
-  const repos = (await listRepos()).filter((repo) => !repo.private && !repo.fork);
+async function collectDesigns({ list = [], listRepos, listFiles, readFile, languages, media, showPreviews = false, log = () => {} }) {
+  const repos = allowedRepos(await listRepos(), list);
 
   const used = new Set();
   const slugs = new Map(repos.map((repo) => [repo, unique(slugify(repo.name) || "design", used)]));

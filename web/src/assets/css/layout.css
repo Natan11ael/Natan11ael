@@ -393,7 +393,7 @@
     color: var(--footer-muted);
 }
 
-/* O fundo do rodapé é escuro nos dois temas: o gato fica sempre claro */
+/* No rodapé o gato fica quase branco */
 .site-footer .logo__img,
 .site-footer .logo__gato {
     filter: brightness(0) invert(0.95);

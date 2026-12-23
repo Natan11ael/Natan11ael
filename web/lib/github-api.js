@@ -44,12 +44,38 @@ async function listFiles(repo, token) {
   }
 }
 
-/** Texto de um arquivo. Só 404 significa "não existe"; outro erro interrompe. */
-async function readFile(repo, file) {
-  const response = await fetch(rawUrl(repo, file));
-  if (response.status === 404) return null;
-  if (!response.ok) throw new Error(`${repo.name}/${file}: HTTP ${response.status}`);
-  return response.text();
+/** Um repositório privado, ou null se o token não tiver acesso a ele. */
+async function findRepo(user, name, token) {
+  try {
+    return await api(`/repos/${user}/${encodeURIComponent(name)}`, token);
+  } catch (error) {
+    if (error.cause?.status === 404) return null;
+    if (error.cause?.status === 401) throw new Error("o GitHub recusou o PRIVATE_REPOS_TOKEN: ele venceu ou foi apagado");
+    throw error;
+  }
 }
 
-module.exports = { listRepos, listFiles, readFile, rawUrl, blobUrl };
+/** Pede um arquivo. Só 404 significa "não existe" (null); outro erro interrompe. */
+async function request(repo, file, token) {
+  // O endereço direto só funciona nos públicos; o privado é lido pela API, com o token
+  const response = repo.private
+    ? await fetch(`https://api.github.com/repos/${repo.full_name}/contents/${encodePath(file)}?ref=${encodeURIComponent(repo.default_branch)}`, {
+        headers: { accept: "application/vnd.github.raw+json", "user-agent": "eleventy-site", authorization: `Bearer ${token}` },
+      })
+    : await fetch(rawUrl(repo, file));
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`${repo.name}/${file}: HTTP ${response.status}`);
+  return response;
+}
+
+/** Texto de um arquivo, ou null se ele não existir. */
+const readFile = async (repo, file, token) => (await request(repo, file, token))?.text() ?? null;
+
+/** Conteúdo de um arquivo que existe (imagem, vídeo). */
+async function download(repo, file, token) {
+  const response = await request(repo, file, token);
+  if (!response) throw new Error(`${repo.name}/${file}: não existe mais`);
+  return Buffer.from(await response.arrayBuffer());
+}
+
+module.exports = { listRepos, findRepo, listFiles, readFile, download, rawUrl, blobUrl };

@@ -1128,18 +1128,10 @@
 /* Contato ------------------------------------------------------------------
    Aqui o céu já clareou: as cores de apoio mudam para continuar legíveis. */
 .contact-section {
-    --color-text-muted: #2c2741;
-    --color-accent: #2d43a8;
-    --color-bg-elevated: rgb(255 252 250 / 0.6);
+    --color-text-muted: #dfe2f8;
+    --color-accent: #f6ece6;
+    --color-bg-elevated: rgb(7 7 26 / 0.42);
     padding-bottom: 0;
-}
-
-@media (prefers-color-scheme: dark) {
-    .contact-section {
-        --color-text-muted: #dfe2f8;
-        --color-accent: #f6ece6;
-        --color-bg-elevated: rgb(7 7 26 / 0.42);
-    }
 }
 
 .contact {
@@ -1209,6 +1201,8 @@
 
 /* Amanhecer: a última cena, emendada no rodapé ---------------------------- */
 .scene--sunrise {
+    --city-far: #1a286a;
+    --city-near: #111a48;
     --perch: clamp(16rem, min(40vw, 62svh), 34rem);
     --star-size: min(54vw, 66svh);
     position: relative;
@@ -1233,20 +1227,6 @@
 
 .scene--sunrise .lights {
     opacity: 0;
-}
-
-@media (prefers-color-scheme: dark) {
-    .scene--sunrise {
-        --city-far: #1a286a;
-        --city-near: #111a48;
-    }
-}
-
-@media (prefers-color-scheme: light) {
-    .scene--sunrise {
-        --city-far: #7e96f2;
-        --city-near: #5d78e2;
-    }
 }
 
 /* Telas menores ----------------------------------------------------------- */

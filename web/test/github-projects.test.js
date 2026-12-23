@@ -199,3 +199,42 @@ test("falha de rede interrompe em vez de esconder o projeto", async () => {
   };
   await assert.rejects(collect([repo("app")], { app: { show: true } }, { readFile }), /HTTP 500/);
 });
+
+test("privado só aparece com private: true na lista, e nunca cita os outros", async () => {
+  const logs = [];
+  const closed = { private: true, html_url: "https://github.com/dono/segredo" };
+  const projects = await collect(
+    [repo("marcado", closed), repo("sem-marca", closed), repo("fora-da-lista", closed)],
+    { marcado: { show: true, private: true }, "sem-marca": { show: true }, "sem-acesso": { show: true, private: true } },
+    { log: (message) => logs.push(message) },
+  );
+  assert.deepEqual(names(projects), ["marcado"]);
+  assert.ok(logs.some((message) => message.includes('"sem-acesso" é privado e não deu para ler')));
+  assert.ok(!logs.some((message) => message.includes("fora-da-lista")));
+});
+
+test("projeto sem código aberto mostra só o que foi escrito na lista", async () => {
+  const read = [];
+  const secret = { private: true, description: "Descrição interna", homepage: "https://interno.exemplo.com", language: "Rust" };
+  const contents = { app: { "README.md": "# Segredo", "docs/guia.md": "# Guia", "assets/telas/capa.png": "" } };
+  const image = async ({ name }, file) => `/copia/${name}/${file}`;
+  const fields = { show: true, private: true, summary: { en: "Public summary" }, demo: "https://exemplo.com", cover: "assets/telas/capa.png", docs: "docs" };
+  const [project] = await collect([repo("app", secret)], { app: fields }, {
+    contents,
+    image,
+    readFile: async (_, file) => (read.push(file), null),
+  });
+  assert.equal(project.closed, true);
+  assert.equal(project.description, "Public summary");
+  assert.equal(project.demoUrl, "https://exemplo.com/");
+  assert.equal(project.image, "/copia/app/assets/telas/capa.png");
+  assert.deepEqual([project.repoUrl, project.stars, project.readme, project.docs, project.tech], [null, null, "", [], []]);
+  assert.deepEqual(read, ["portfolio.json"]);
+
+  const [bare] = await collect([repo("app", secret)], { app: { show: true, private: true } }, { contents });
+  assert.deepEqual([bare.description, bare.demoUrl], ["", null]);
+
+  // Público marcado como privado: a pessoa escolheu não mostrar o código
+  const [open] = await collect([repo("aberto")], { aberto: { show: true, private: true } });
+  assert.deepEqual([open.closed, open.repoUrl], [true, null]);
+});
