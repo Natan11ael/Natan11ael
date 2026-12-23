@@ -44,6 +44,9 @@ module.exports = async function (eleventyConfig) {
   filters(eleventyConfig);
   shortcodes(eleventyConfig);
 
+  // Mudou a lista de projetos? O "npm start" atualiza sozinho
+  eleventyConfig.addWatchTarget("../projects.json");
+
   // Arquivos copiados como estão para o site final
   eleventyConfig.addPassthroughCopy("src/assets");
 

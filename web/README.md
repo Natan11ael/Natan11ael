@@ -15,8 +15,8 @@ npm test           # confere as regras de permissão dos projetos
 Mudou algo em `config/` ou `lib/`? Pare e rode `npm start` de novo: o servidor
 local não recarrega esses arquivos sozinho.
 
-O deploy é automático: todo push na `main` que altere `web/` ou `assets/` roda
-`.github/workflows/deploy-web.yml` e publica no GitHub Pages. O mesmo workflow
+O deploy é automático: todo push na `main` que altere `web/`, `assets/` ou
+`projects.json` roda `.github/workflows/deploy-web.yml` e publica no GitHub Pages. O mesmo workflow
 roda a cada 3 horas para buscar novidades dos projetos.
 Branches de trabalho (ex.: `v2-comercial`) **não** são publicadas.
 
@@ -83,7 +83,7 @@ web/
 │   ├── filters.js            filtros dos templates (excerpt, datas, featured...)
 │   └── shortcodes.js         {% icon %}, {% drawing %} (SVG embutido) e {% year %}
 ├── lib/
-│   ├── github-projects.js    coletor: aplica a permissão e monta cada projeto
+│   ├── github-projects.js    coletor: lê o projects.json da raiz e monta cada projeto
 │   ├── github-designs.js     coletor dos assets: lê o assets/config.json de cada projeto
 │   ├── design-media.js       gera a versão leve e a capa de cada vídeo
 │   ├── local-repos.js        no npm start, lê os assets dos projetos clonados ao lado
@@ -107,7 +107,7 @@ web/
     │   ├── guarantees.json   garantias ao cliente (pt e en)
     │   ├── quoteForm.json    opções do formulário de orçamento (pt e en)
     │   ├── ui.json           textos fixos: botões, títulos, campos (pt e en)
-    │   ├── githubProjects.js projetos do GitHub autorizados (automático)
+    │   ├── githubProjects.js projetos ligados no projects.json (automático)
     │   ├── githubDesigns.js  assets dos projetos autorizados (automático)
     │   ├── assetTopics.json  tópicos dos assets: pastas, título e ordem
     │   ├── marcaVariantes.json tamanho de cada logo e ícone (gerado pelo assets/ferramentas)
@@ -205,20 +205,35 @@ site. Para o formulário abrir com um serviço já escolhido, use
 
 ## Projetos do GitHub
 
-**Nada aqui no site precisa mudar para um projeto entrar, ser atualizado ou
-sair.** O site lê os repositórios públicos de `githubUser` (em `site.json`),
-acha os que têm a flag e monta as páginas com o que encontrar neles.
+Quem decide quais projetos aparecem, e em que ordem, é um arquivo só: o
+[`projects.json`](../projects.json), na raiz deste repositório. O conteúdo de
+cada página continua vindo do repositório do próprio projeto.
 
-### 1. Ligue a flag, no repositório do projeto
+| | Quem decide | Onde fica |
+|---|---|---|
+| **Projetos** | este repositório | `Natan11ael/projects.json` |
+| **Designs** | cada projeto cuida dos seus | `<projeto>/assets/config.json` ([guia](#assets-dos-projetos)) |
 
-Na página do repositório no GitHub, clique na engrenagem ao lado de **About** e
-adicione em **Topics** o tópico:
+### 1. Ligue o projeto no `projects.json`
 
+```json
+{
+  "projects": [
+    { "repo": "Motif", "show": true },
+    { "repo": "Chatter", "show": false }
+  ]
+}
 ```
-kattec-site
-```
 
-Só isso já publica o projeto. Para tirar do site, remova o tópico.
+- `repo`: o nome do repositório no GitHub, na conta de `githubUser` (`site.json`).
+- `show`: só `true`, sem aspas, publica. `false` tira do site sem apagar a linha.
+- **Prioridade:** a ordem da lista é a ordem no site. O primeiro ocupa o
+  destaque grande da página inicial. Com `"featured": true`, o projeto passa à
+  frente nos destaques.
+
+Dá para editar direto pelo site do GitHub: salvar na `main` já publica. Com o
+arquivo quebrado (uma vírgula sobrando, por exemplo), a publicação para e o site
+continua como estava. Privados e forks nunca aparecem, mesmo na lista.
 
 ### 2. O que o site encontra sozinho
 
@@ -246,8 +261,10 @@ Imagens do próprio repositório aparecem, inclusive GIFs.
 
 ### 3. Para mais controle: `portfolio.json`
 
-Opcional, na raiz do repositório. Com `"show": true` ele autoriza o projeto
-mesmo sem o tópico. Todos os campos são opcionais:
+Opcional, na raiz do repositório do projeto. Todos os campos são opcionais, e os
+mesmos campos valem no item do projeto no `projects.json`. Se o campo estiver
+nos dois, vale o do `projects.json`: serve para ajustar um texto ou descrever um
+projeto sem mexer no repositório dele.
 
 ```json
 {
@@ -280,13 +297,14 @@ mesmo sem o tópico. Todos os campos são opcionais:
   projeto só aparece quando `approved` for `true`. Marque só depois que o
   cliente autorizar.
 
-O arquivo manda mais que o tópico: `"show": false`, ou um JSON com erro de
-digitação, deixa o projeto fora do site. Repositórios privados e forks nunca
-aparecem, com ou sem flag.
+O `portfolio.json` não publica nada sozinho, mas ainda pode esconder: com
+`"show": false`, ou com erro de digitação, o projeto fica fora do site mesmo
+ligado no `projects.json`.
 
 ### 4. Quando aparece
 
-O site se atualiza sozinho a cada 3 horas. Para ver na hora: neste repositório,
+Mudou o `projects.json`? O site é publicado na hora. Mudou algo no repositório
+do projeto? O site se atualiza sozinho a cada 3 horas. Para não esperar: neste repositório,
 *Actions → Deploy do Portfolio (web) → Run workflow*. O log do passo **Build**
 diz o que foi encontrado em cada projeto, ou por que ele ficou de fora.
 

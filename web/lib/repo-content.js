@@ -62,7 +62,7 @@ function sharedLang(group, lang, languages) {
   return users.length > 1 ? users.find((other) => group[other] === file) ?? users[0] : undefined;
 }
 
-/** Endereço da capa: a do portfolio.json ou, sem ela, o arquivo com nome padrão. */
+/** Endereço da capa: a escolhida em "cover" ou, sem ela, o arquivo com nome padrão. */
 function findCover(repo, manifest, files, log) {
   let file = files.find((name) => COVER.test(name));
   if (typeof manifest.cover === "string") {
@@ -76,7 +76,7 @@ function findCover(repo, manifest, files, log) {
   return file ? rawUrl(repo, file) : null;
 }
 
-/** Pasta da documentação: a do portfolio.json, ou docs/ ou doc/ na raiz. */
+/** Pasta da documentação: a escolhida em "docs", ou docs/ ou doc/ na raiz. */
 function docsFolder(manifest, files) {
   if (manifest.docs === false) return null;
   if (typeof manifest.docs === "string") {

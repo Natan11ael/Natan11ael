@@ -1,12 +1,15 @@
 /**
  * Coletor de projetos do GitHub.
  *
- * Quem decide se um projeto aparece no site é o próprio repositório, com uma
- * destas flags:
- *   - o tópico "kattec-site" (na página do repositório: About > Topics)
- *   - um portfolio.json na raiz com "show": true
- * Sem flag, o projeto fica de fora. Este código não guarda lista de projetos
- * permitidos: adicionar, mudar ou tirar um projeto nunca exige mexer no site.
+ * Quem decide quais projetos aparecem, e em que ordem, é o projects.json na raiz
+ * deste repositório (Natan11ael):
+ *
+ *   { "projects": [{ "repo": "Motif", "show": true }] }
+ *
+ * Cada item aceita também os campos do portfolio.json, o arquivo opcional que o
+ * projeto pode ter na própria raiz. O que estiver no projects.json vale mais.
+ * O portfolio.json não publica nada sozinho, mas "show": false nele ainda
+ * esconde o projeto.
  *
  * O que é coletado de cada projeto: lib/repo-content.js.
  * Guia para quem cria o projeto: "Projetos do GitHub" no README.
@@ -17,7 +20,7 @@ const httpsUrl = require("./https-url");
 const { collectContent } = require("./repo-content");
 const { slugify, unique } = require("./slugify");
 
-const TOPIC = "kattec-site";
+const LIST = "projects.json";
 const MANIFEST = "portfolio.json";
 
 const textList = (value) =>
@@ -35,28 +38,52 @@ function parseManifest(text) {
 }
 
 /**
- * Diz se o projeto pode aparecer. O portfolio.json manda mais que o tópico:
- * "show": false esconde, e arquivo quebrado também, para um erro de digitação
- * nunca publicar algo sem querer. Pelo mesmo motivo, só o valor exato `true`
- * autoriza ("sim" e "true" entre aspas, não).
+ * Texto do projects.json -> itens da lista, na ordem do site. Arquivo quebrado
+ * interrompe: no deploy, o site continua no ar com a última lista boa.
  */
-function permission(manifest, topics = []) {
-  if (!manifest) return { allowed: false, reason: "portfolio.json inválido" };
-  const flagged = "show" in manifest ? manifest.show === true : topics.includes(TOPIC);
-  if (!flagged) return { allowed: false, reason: '"show" não é true' };
-  if ("client" in manifest && manifest.client?.approved !== true) {
+function parseList(text) {
+  const list = parseManifest(text)?.projects;
+  if (!Array.isArray(list)) throw new Error(`${LIST} inválido: confira as vírgulas e aspas, e a lista "projects"`);
+  return list;
+}
+
+/**
+ * Diz se o projeto pode aparecer. Só o valor exato `true` autoriza ("sim" e
+ * "true" entre aspas, não), e um portfolio.json quebrado esconde, para um erro
+ * de digitação nunca publicar algo sem querer.
+ */
+function permission(entry, manifest) {
+  if (entry.show !== true) return { allowed: false, reason: `"show" não é true no ${LIST}` };
+  if (!manifest) return { allowed: false, reason: `${MANIFEST} inválido` };
+  if ("show" in manifest && manifest.show !== true) return { allowed: false, reason: `"show" não é true no ${MANIFEST}` };
+  if ([entry, manifest].some((source) => "client" in source && source.client?.approved !== true)) {
     return { allowed: false, reason: "cliente ainda não autorizou (client.approved)" };
   }
   return { allowed: true };
 }
 
-/** Junta os dados do repositório, do portfolio.json e dos arquivos encontrados. */
-function toProject({ repo, manifest, content, slug, lang }) {
+/** Itens da lista -> [{ entry, repo }], só com repositórios públicos do usuário, sem repetir. */
+function findRepos(list, repos, log) {
+  const found = new Map();
+  for (const entry of list) {
+    const name = typeof entry?.repo === "string" ? entry.repo.trim() : "";
+    // O GitHub não diferencia maiúsculas no nome do repositório
+    const repo = repos.find((other) => other.name.toLowerCase() === name.toLowerCase());
+    if (!repo) log(`"${name}" está no ${LIST}, mas não é um repositório público seu (fork não vale)`);
+    else if (found.has(repo)) log(`${repo.name}: repetido no ${LIST}, vale o primeiro`);
+    else found.set(repo, { entry, repo });
+  }
+  return [...found.values()];
+}
+
+/** Junta os dados do repositório, dos dois JSON e dos arquivos encontrados. */
+function toProject({ repo, manifest, content, slug, order, lang }) {
   const { readme, docs } = content.byLang[lang];
   const description = localized(manifest.summary, lang) || repo.description || readme?.summary || "";
   return {
     lang,
     slug,
+    order,
     title: localized(manifest.title, lang) || repo.name,
     type: typeof manifest.type === "string" ? manifest.type : "PROJECT",
     description,
@@ -78,32 +105,31 @@ function toProject({ repo, manifest, content, slug, lang }) {
 }
 
 /**
- * Monta a lista de projetos autorizados, do atualizado mais recentemente ao
- * mais antigo. Cada projeto aparece uma vez por idioma (campo `lang`).
+ * Monta os projetos autorizados, na ordem do projects.json (campo `order`).
+ * Cada projeto aparece uma vez por idioma (campo `lang`).
  *
+ * list                   -> itens do projects.json (parseList)
  * listRepos()            -> repositórios no formato da API do GitHub
  * listFiles(repo)        -> caminhos dos arquivos (só é chamado se autorizado)
  * readFile(repo, file)   -> texto do arquivo, ou null se não existir
  */
-async function collectProjects({ listRepos, listFiles, readFile, languages, log = () => {} }) {
-  // Fork copia os arquivos do original, inclusive a permissão: não vale como autorização.
+async function collectProjects({ list, listRepos, listFiles, readFile, languages, log = () => {} }) {
+  // Fork é trabalho de outra pessoa: nunca entra, mesmo que esteja na lista.
   const repos = (await listRepos()).filter((repo) => !repo.private && !repo.fork);
 
   const used = new Set();
   const slugs = new Map(repos.map((repo) => [repo, unique(slugify(repo.name) || "projeto", used)]));
 
   const projects = await Promise.all(
-    repos.map(async (repo) => {
-      const text = await readFile(repo, MANIFEST);
-      if (text === null && !repo.topics?.includes(TOPIC)) return []; // sem nenhuma flag
-
-      const manifest = parseManifest(text);
-      const { allowed, reason } = permission(manifest, repo.topics);
+    findRepos(list, repos, log).map(async ({ entry, repo }, order) => {
+      const own = parseManifest(await readFile(repo, MANIFEST));
+      const { allowed, reason } = permission(entry, own);
       if (!allowed) {
         log(`${repo.name}: fora do site, ${reason}`);
         return [];
       }
 
+      const manifest = { ...own, ...entry };
       const slug = slugs.get(repo);
       const content = await collectContent({
         repo,
@@ -119,11 +145,11 @@ async function collectProjects({ listRepos, listFiles, readFile, languages, log 
       const found = [readme && "README", docs.length && `${docs.length} página(s) de documentação`, content.cover && "capa"];
       log(`${repo.name}: no site com ${found.filter(Boolean).join(", ") || "os dados do repositório"}`);
 
-      return languages.map((lang) => toProject({ repo, manifest, content, slug, lang }));
+      return languages.map((lang) => toProject({ repo, manifest, content, slug, order, lang }));
     }),
   );
 
-  return projects.flat().sort((a, b) => b.updated - a.updated);
+  return projects.flat();
 }
 
-module.exports = { collectProjects, parseManifest, TOPIC, MANIFEST };
+module.exports = { collectProjects, parseList, parseManifest, LIST, MANIFEST };

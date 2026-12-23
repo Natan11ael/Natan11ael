@@ -1,6 +1,8 @@
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 const { test } = require("node:test");
-const { collectProjects } = require("../lib/github-projects");
+const { collectProjects, parseList, LIST } = require("../lib/github-projects");
 
 const repo = (name, extra = {}) => ({
   name,
@@ -17,10 +19,12 @@ const repo = (name, extra = {}) => ({
   ...extra,
 });
 
-// manifests: { nomeDoRepo: objeto | texto }. Ausente = repositório sem portfolio.json.
+// entries:   { nomeDoRepo: campos }, os itens do projects.json, na ordem.
+// manifests: { nomeDoRepo: objeto | texto }, o portfolio.json de cada repositório.
 // contents:  { nomeDoRepo: { caminho: texto } }, os outros arquivos do repositório.
-const collect = (repos, manifests, { contents = {}, ...options } = {}) =>
+const collect = (repos, entries, { manifests = {}, contents = {}, ...options } = {}) =>
   collectProjects({
+    list: Object.entries(entries).map(([name, fields]) => ({ repo: name, ...fields })),
     languages: ["en"],
     listRepos: async () => repos,
     listFiles: async ({ name }) => Object.keys(contents[name] ?? {}),
@@ -34,40 +38,74 @@ const collect = (repos, manifests, { contents = {}, ...options } = {}) =>
 
 const names = (projects) => projects.map((project) => project.slug);
 
-test("só aparece o projeto que autoriza", async () => {
-  const repos = ["sem-arquivo", "negado", "vazio", "autorizado"].map((name) => repo(name));
-  const projects = await collect(repos, { negado: { show: false }, vazio: {}, autorizado: { show: true } });
-  assert.deepEqual(names(projects), ["autorizado"]);
+test("só aparece o projeto ligado no projects.json", async () => {
+  const repos = ["fora-da-lista", "desligado", "sem-show", "ligado"].map((name) => repo(name));
+  const projects = await collect(repos, { desligado: { show: false }, "sem-show": {}, ligado: { show: true } });
+  assert.deepEqual(names(projects), ["ligado"]);
 });
 
-test("valor parecido com true ou JSON quebrado não autoriza", async () => {
-  const repos = ["texto", "numero", "quebrado", "nulo"].map((name) => repo(name));
+test("valor parecido com true não autoriza", async () => {
   const logs = [];
-  const projects = await collect(
-    repos,
-    { texto: { show: "true" }, numero: { show: 1 }, quebrado: "{ show: true", nulo: "null" },
-    { log: (message) => logs.push(message) },
-  );
+  const projects = await collect([repo("texto"), repo("numero")], { texto: { show: "true" }, numero: { show: 1 } }, { log: (message) => logs.push(message) });
   assert.deepEqual(projects, []);
-  assert.equal(logs.length, 4);
+  assert.equal(logs.length, 2);
 });
 
-test("o tópico kattec-site autoriza sem precisar de arquivo", async () => {
-  const repos = [repo("com-topico", { topics: ["cpp", "kattec-site"] }), repo("outro", { topics: ["cpp"] })];
-  assert.deepEqual(names(await collect(repos, {})), ["com-topico"]);
+test("as flags do repositório não publicam sozinhas", async () => {
+  const repos = [repo("com-topico", { topics: ["kattec-site"] }), repo("com-portfolio")];
+  assert.deepEqual(await collect(repos, {}, { manifests: { "com-portfolio": { show: true } } }), []);
 });
 
-test("o portfolio.json manda mais que o tópico", async () => {
-  const topics = ["kattec-site"];
-  const repos = ["bloqueado", "quebrado", "cliente", "so-dados"].map((name) => repo(name, { topics }));
-  const projects = await collect(repos, {
-    bloqueado: { show: false },
-    quebrado: "{ show: true",
-    cliente: { client: { name: "Loja X" } },
-    "so-dados": { title: "Só dados" },
+test("o portfolio.json do projeto ainda pode esconder", async () => {
+  const on = { show: true };
+  const repos = ["bloqueado", "quebrado", "nulo", "cliente", "so-dados"].map((name) => repo(name));
+  const projects = await collect(repos, { bloqueado: on, quebrado: on, nulo: on, cliente: on, "so-dados": on }, {
+    manifests: {
+      bloqueado: { show: false },
+      quebrado: "{ show: true",
+      nulo: "null",
+      cliente: { client: { name: "Loja X" } },
+      "so-dados": { title: "Só dados" },
+    },
   });
   assert.deepEqual(names(projects), ["so-dados"]);
-  assert.equal(projects[0].title, "Só dados");
+});
+
+test("os dados do portfolio.json valem, e os do projects.json valem mais", async () => {
+  const [project] = await collect([repo("app")], { app: { show: true, type: "GAME" } }, {
+    manifests: { app: { show: true, title: "Meu app", type: "APP", tech: ["GML"] } },
+  });
+  assert.deepEqual([project.title, project.type, project.tech], ["Meu app", "GAME", ["GML"]]);
+});
+
+test("a ordem do projects.json é a ordem do site", async () => {
+  const repos = [repo("antigo"), repo("novo", { pushed_at: "2026-12-01T00:00:00Z" }), repo("meio")];
+  const projects = await collect(repos, { meio: { show: true }, antigo: { show: true }, novo: { show: true } }, { languages: ["pt", "en"] });
+  assert.deepEqual(names(projects), ["meio", "meio", "antigo", "antigo", "novo", "novo"]);
+  assert.deepEqual(projects.map(({ order }) => order), [0, 0, 1, 1, 2, 2]);
+});
+
+test("nome errado ou repetido é avisado e não derruba os outros", async () => {
+  const logs = [];
+  const show = true;
+  const list = [{ repo: "nao-existe", show }, { show }, null, { repo: "APP", show }, { repo: "app", show, title: "Outro" }];
+  const projects = await collect([repo("App")], {}, { list, log: (message) => logs.push(message) });
+  assert.deepEqual(projects.map(({ title }) => title), ["App"]);
+  assert.equal(logs.filter((line) => line.includes("não é um repositório público")).length, 3);
+  assert.equal(logs.filter((line) => line.includes("repetido")).length, 1);
+});
+
+test("projects.json quebrado interrompe em vez de esvaziar o site", () => {
+  for (const text of ['{ "projects": [ }', "[]", "{}", '{ "projects": {} }']) assert.throws(() => parseList(text), /projects\.json inválido/);
+  assert.deepEqual(parseList('{ "projects": [] }'), []);
+});
+
+test("o projects.json deste repositório é válido", () => {
+  const list = parseList(fs.readFileSync(path.join(__dirname, "..", "..", LIST), "utf8"));
+  for (const entry of list) {
+    assert.equal(typeof entry.repo, "string");
+    assert.equal(typeof entry.show, "boolean", `${entry.repo}: "show" é true ou false, sem aspas`);
+  }
 });
 
 test("não lista os arquivos de quem não autorizou", async () => {
@@ -114,7 +152,7 @@ test("repositório privado ou fork nunca aparece", async () => {
   assert.deepEqual(projects, []);
 });
 
-test("usa os dados do repositório quando o portfolio.json só autoriza", async () => {
+test("usa os dados do repositório quando o projects.json só autoriza", async () => {
   const [project] = await collect([repo("Meu_App.2", { homepage: "https://app.exemplo.com" })], {
     "Meu_App.2": { show: true },
   });
@@ -155,15 +193,9 @@ test("links que não são https são ignorados", async () => {
   assert.equal(project.image, null);
 });
 
-test("ordena pelo atualizado mais recentemente", async () => {
-  const repos = [repo("antigo"), repo("novo", { pushed_at: "2026-12-01T00:00:00Z" })];
-  const projects = await collect(repos, { antigo: { show: true }, novo: { show: true } });
-  assert.deepEqual(names(projects), ["novo", "antigo"]);
-});
-
 test("falha de rede interrompe em vez de esconder o projeto", async () => {
   const readFile = async () => {
     throw new Error("HTTP 500");
   };
-  await assert.rejects(collect([repo("app")], {}, { readFile }), /HTTP 500/);
+  await assert.rejects(collect([repo("app")], { app: { show: true } }, { readFile }), /HTTP 500/);
 });

@@ -2,6 +2,25 @@
 
 Mudanças relevantes do site publicado em <https://kattec.com.br/>.
 
+## 3.2.0 — 22 de dezembro de 2026
+
+Esta versão reúne em um único arquivo a escolha dos projetos exibidos no site.
+
+### Novidades
+
+- Lista de projetos no arquivo `projects.json`, na raiz do repositório: define quais projetos do GitHub aparecem e em que ordem de prioridade.
+- Ajuste de título, resumo, tecnologias e demais dados de um projeto pela própria lista, sem alterar o repositório dele.
+- Publicação automática a cada mudança na lista.
+
+### Melhorias
+
+- Projetos exibidos na ordem da lista, e não mais pela data da última atualização.
+- Erro de digitação na lista interrompe a publicação e mantém no ar a última versão válida.
+
+### Alterações
+
+- O tópico `kattec-site` e o arquivo `portfolio.json` deixam de publicar um projeto por conta própria. O `portfolio.json` continua válido para descrever o projeto ou mantê-lo fora do site.
+
 ## 3.1.0 — 22 de dezembro de 2026
 
 Esta versão prepara o site para aparecer no Google e em outros buscadores.
