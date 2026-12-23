@@ -33,6 +33,34 @@
       "tech": ["HTML", "CSS", "JavaScript", "Node.js", "Rust", "Android"]
     },
     { "repo": "Chatter", "show": false },
-    { "repo": "MyAI", "show": false, "private": true }
+    {
+      "repo": "MyAI",
+      "show": true,
+      "private": true,
+      "title": "MyAI",
+      "type": "GAME + AI",
+      "cover": "assets/redes-sociais/capa.png",
+      "summary": {
+        "pt": "Jogo casual em que você treina uma rede neural de verdade e coloca seu modelo para competir em gincanas. Primeira versão em desenvolvimento.",
+        "en": "A casual game where you train a real neural network and enter your model in challenges. First version in development."
+      },
+      "highlights": {
+        "pt": [
+          "Rede neural escrita do zero em JavaScript, sem biblioteca de IA",
+          "Treino por evolução: 120 agentes por geração, e os dez melhores dão origem aos próximos",
+          "Cada agente percebe a arena por sete raios, que medem a distância até paredes e objetivo",
+          "Num treino real, os agentes que chegaram ao objetivo passaram de 0 para 76 em 25 gerações",
+          "Identidade visual completa: logo, ícones, telas e redes sociais"
+        ],
+        "en": [
+          "Neural network written from scratch in JavaScript, with no AI library",
+          "Evolutionary training: 120 agents per generation, and the top ten seed the next one",
+          "Each agent senses the arena through seven rays that measure the distance to walls and goal",
+          "In a real training run, agents reaching the goal went from 0 to 76 in 25 generations",
+          "Full visual identity: logo, icons, screens and social media"
+        ]
+      },
+      "tech": ["JavaScript", "WebGL", "Node.js", "SQLite"]
+    }
   ]
 }
