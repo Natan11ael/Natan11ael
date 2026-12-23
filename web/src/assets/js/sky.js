@@ -5,8 +5,8 @@
  *   2. No fim da página o sol sobe um pouco. A cidade nunca sai do lugar.
  *   3. As estrelas somem com a abertura e voltam aos poucos, quando o escuro da
  *      cidade já clareou até a cor do céu.
- *   4. As estrelas só oscilam enquanto a abertura está na tela, e o gato e o
- *      planeta param quando ninguém os vê.
+ *   4. As estrelas só brilham no alto da página, e o gato e o planeta param
+ *      quando ninguém os vê.
  *
  * Sem JS a página fica à noite, com tudo no lugar. Com movimento reduzido, o céu
  * ainda muda de cor, mas o sol já aparece no alto.
@@ -18,8 +18,8 @@
 
     const calm = matchMedia("(prefers-reduced-motion: reduce)");
     const header = document.querySelector(".site-header__sky");
-    const [, dawn, day] = sky.querySelectorAll("i");
-    const stars = sky.querySelector("[data-stars]");
+    const [night, dawn, day] = sky.querySelectorAll("i");
+    const stars = sky.querySelector("[data-stars] .stars");
     const nightfall = document.querySelector("[data-nightfall]");
     const sunrise = document.querySelector('[data-scene="sunrise"]');
     const sun = sunrise.querySelector("[data-star]");
@@ -55,6 +55,9 @@
         const b = ease(range(shown, at.dayTo - at.view * 1.1, at.dayTo - at.view * 0.15));
         dawn.style.opacity = a;
         day.style.opacity = b;
+        // Coberta por inteiro, a hora de trás não precisa ser desenhada
+        night.style.visibility = a === 1 || b === 1 ? "hidden" : "";
+        dawn.style.visibility = b === 1 ? "hidden" : "";
         header.style.setProperty("--dawn", a);
         header.style.setProperty("--day", b);
 
@@ -62,7 +65,7 @@
         // entra na tela (as de cima ainda ficam atrás do escuro)
         const leaving = 1 - range(shown, at.nightfall * 0.25, at.nightfall * 0.6);
         const arriving = ease(range(shown, at.nightfall - at.nightfallHeight * 0.14, at.nightfall + at.nightfallHeight * 0.4));
-        stars.style.opacity = Math.max(leaving, arriving) * (1 - range(shown, at.dawnFrom, at.dawnTo));
+        stars.style.opacity = 0.85 * Math.max(leaving, arriving) * (1 - range(shown, at.dawnFrom, at.dawnTo));
 
         if (shown + at.view > at.sunrise) {
             const t = calm.matches ? 1 : range(shown + at.view, at.sunrise + at.view * 0.1, at.sunrise + at.sunriseHeight);
@@ -78,7 +81,16 @@
     window.addEventListener("resize", measure);
     measure();
 
-    new IntersectionObserver(([entry]) => sky.classList.toggle("is-twinkling", entry.isIntersecting)).observe(hero);
+    // Uma estrela por vez muda um pouco de brilho: o navegador redesenha só aquele ponto,
+    // e não a tela inteira a cada quadro, como faria com uma animação contínua
+    const glowing = [...stars.querySelectorAll("[data-glow]")];
+    let twinkle = 0;
+    new IntersectionObserver(([entry]) => {
+        clearInterval(twinkle);
+        if (entry.isIntersecting && !calm.matches) twinkle = setInterval(() => {
+            glowing[Math.floor(Math.random() * glowing.length)].style.opacity = (0.45 + Math.random() * 0.55).toFixed(2);
+        }, 450);
+    }).observe(hero);
 
     // O que se mexe sozinho só trabalha enquanto aparece
     const onScreen = new IntersectionObserver((entries) =>

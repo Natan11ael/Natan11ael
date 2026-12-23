@@ -30,11 +30,14 @@ const n = (value) => Number(value.toFixed(1));
 function stars(layers = 3, perLayer = 30) {
   const next = random(20261222);
   for (let i = 0; i < 9; i++) next();
-  return Array.from({ length: layers }, () => {
-    const dots = Array.from({ length: perLayer }, (_, i) =>
-      `<circle cx="${n(next() * 100)}%" cy="${n(next() * 100)}%" r="${i % 8 ? 1 : 1.8}"/>`).join("");
-    return `<svg class="stars" aria-hidden="true" focusable="false">${dots}</svg>`;
-  }).join("");
+  // Um desenho só: várias camadas do tamanho da tela pesam em cada quadro da rolagem.
+  // As grandes (data-glow) mudam de brilho uma por vez, em sky.js.
+  let dots = "";
+  for (let i = 0; i < layers * perLayer; i++) {
+    const x = n(next() * 100), y = n(next() * 100), big = i % perLayer % 8 === 0;
+    dots += `<circle cx="${x}%" cy="${y}%" r="${big ? 1.8 : 1}"${big ? " data-glow" : ""}/>`;
+  }
+  return `<svg class="stars" aria-hidden="true" focusable="false">${dots}</svg>`;
 }
 
 /* Cidade ao fundo ----------------------------------------------------------- */
